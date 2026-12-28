@@ -229,9 +229,9 @@ fn adapters_match_get_net_adapter() {
         })
         .collect()
     };
-    // An adapter that TCP/IP is not bound to, such as the second one of an Azure VM, does not count.
+    // An adapter without any address, such as the second one of an Azure VM, does not count.
     let expected = powershell(
-        "$ip = (Get-NetIPInterface).ifIndex
+        "$ip = (Get-NetIPAddress).InterfaceIndex
          Get-NetAdapter | Where-Object { $_.Status -eq 'Up' -and $_.ifIndex -in $ip } | ForEach-Object {
          $dns = (Get-DnsClientServerAddress -InterfaceIndex $_.ifIndex -AddressFamily IPv4).ServerAddresses -join ','
          Row $_.Name $_.InterfaceDescription ('' + $_.HardwareInterface).ToLower() $dns }",
