@@ -43,11 +43,8 @@ $rows = foreach ($package in $packages) {
 }
 $scanHead = if ($env:VT_API_KEY) { '<th>VirusTotal</th>' }
 
-$previous = git describe --tags --abbrev=0 "$Tag^" 2>$null
-$changes = if ($previous) {
-    git log --no-merges --format='- %s' "$previous..$Tag"
-    "`n**All changes:** https://github.com/$repository/compare/$previous...$Tag"
-} else { '- First public beta of the Rust and Flutter app.' }
+$changes = npx --yes git-cliff@2.14.2 --latest --strip all | Select-Object -Skip 1
+if ($LASTEXITCODE) { throw 'git-cliff failed.' }
 
 @"
 ## Downloads
@@ -65,7 +62,9 @@ $($rows -join "`n")
 
 ## What's changed
 
-$($changes -join "`n")
+$("$($changes -join "`n")".Trim())
+
+[Full changelog](https://github.com/$repository/blob/main/CHANGELOG.md)
 
 <details>
 <summary>Signature and checks</summary>
@@ -77,4 +76,3 @@ $($changes -join "`n")
 
 </details>
 "@
-$global:LASTEXITCODE = 0

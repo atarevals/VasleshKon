@@ -1,0 +1,29 @@
+# git-cliff writes CHANGELOG.md and the text of each release from the commits.
+[changelog]
+header = "# Changelog\n"
+body = """
+
+## {% if version %}{{ version | trim_start_matches(pat="v") }} ({{ timestamp | date(format="%Y-%m-%d") }}){% else %}Unreleased{% endif %}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim }}
+{% for commit in commits %}
+- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | upper_first }}\
+{% endfor %}
+{% endfor %}"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+tag_pattern = "v[0-9].*"
+# The first commits came before the commit style.
+commit_preprocessors = [
+    { pattern = "^Add VasleshKon for Windows$", replace = "feat(app): VasleshKon for Windows, rewritten in Rust and Flutter" },
+    { pattern = "^Add signed Setup, MSIX.*$", replace = "feat(release): Setup, MSIX and portable packages, signed and built on GitHub" },
+]
+commit_parsers = [
+    { message = "^feat", group = "<!-- 0 -->New" },
+    { message = "^fix", group = "<!-- 1 -->Fixed" },
+    { message = "^perf", group = "<!-- 2 -->Faster" },
+    { message = ".*", skip = true },
+]
