@@ -1,9 +1,8 @@
-//! Runs the connection test (B-016) that `vk_core::diagnose` describes. It starts nothing and
-//! binds no port.
+//! Connection tests. Only the standalone media check opens a temporary loopback listener.
 
 use std::fs;
 use std::io::{self, ErrorKind};
-use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4, ToSocketAddrs};
+use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4, TcpListener, ToSocketAddrs, UdpSocket};
 use std::path::PathBuf;
 use std::thread;
 use std::time::{Duration, Instant};
@@ -18,14 +17,15 @@ use vk_core::discord::BODY_LIMIT;
 use vk_core::methods::{Method, MethodState, parse_saved, strategies};
 use vk_core::ports::Observer;
 use vk_core::resolver::{DnsState, Plan, RESOLVERS};
-use vk_core::services::Service;
+use vk_core::services::{DISCORD_UPLOAD, Service};
 use vk_core::session::Probe;
 use vk_core::status::Facts;
 
-use crate::backend::save_method;
-use crate::lookup::{Resolvers, Times, http_fetch, https_fetch};
+use crate::backend::{Network, save_method};
+use crate::lookup::{Resolvers, Times, attachment_probe, dnspro_upload, http_fetch, https_fetch};
 use crate::observe::WindowsObserver;
 use crate::tls::{TlsClient, Versions};
+use crate::transport::{Backend, Proxy, Settings};
 
 const TRACE_TIMES: Times = Times {
     whole: Duration::from_millis(2500),
@@ -101,6 +101,8 @@ pub fn setup(services: Vec<Service>) -> Setup {
 /// Runs the test, giving `print` each line as it is known. Returns the exit code, or `None`
 /// once `print` returns false, which cancels.
 pub fn run(reach: &Reach, setup: Setup, mut print: impl FnMut(&str) -> bool) -> Option<u8> {
+    let include_uploads = setup.script_checks
+        && (setup.services.is_empty() || setup.services.contains(&Service::Discord));
     let mut test = Diagnose::new(setup);
     let mut methods = MethodState::default();
     let saved = fs::read(reach.data.join("VasleshKon-strategy.txt"));
@@ -112,7 +114,16 @@ pub fn run(reach: &Reach, setup: Setup, mut print: impl FnMut(&str) -> bool) -> 
     let mut event = Event::Start;
     loop {
         event = match test.next(event, &mut methods) {
-            Action::Done(code) => return Some(code),
+            Action::Done(code) => {
+                if !include_uploads {
+                    return Some(code);
+                }
+                if !print("# Discord attachments") {
+                    return None;
+                }
+                let (line, failed) = check_uploads(reach);
+                return print(line).then_some(if failed && code == 0 { 6 } else { code });
+            }
             Action::Print(line) => {
                 if !print(&line) {
                     return None;
@@ -179,6 +190,196 @@ pub fn update_tls(reach: &Reach) -> Vec<String> {
             comparison_row(label, method, direct, local)
         })
         .to_vec()
+}
+
+// RFC 8489 Binding requests. Never print the mapped address or reuse a transaction ID.
+fn stun_sample(socket: &UdpSocket) -> io::Result<u128> {
+    let mut request = [0u8; 20];
+    request[1] = 1;
+    request[4..8].copy_from_slice(&0x2112a442u32.to_be_bytes());
+    request[8..].copy_from_slice(&crate::lookup::random_bytes::<12>()?);
+    let start = Instant::now();
+    socket.send(&request)?;
+    let mut buf = [0; 1500];
+    loop {
+        let left = Duration::from_millis(1500)
+            .checked_sub(start.elapsed())
+            .filter(|t| !t.is_zero())
+            .ok_or(ErrorKind::TimedOut)?;
+        socket.set_read_timeout(Some(left))?;
+        let n = socket.recv(&mut buf)?;
+        if n >= 20
+            && buf[..2] == [1, 1]
+            && buf[4..20] == request[4..]
+            && usize::from(u16::from_be_bytes([buf[2], buf[3]])) + 20 == n
+        {
+            return Ok(start.elapsed().as_millis());
+        }
+    }
+}
+
+fn udp_path(host: &str, port: u16) -> io::Result<Vec<u128>> {
+    let target = (host, port)
+        .to_socket_addrs()?
+        .find(|addr| matches!(addr,SocketAddr::V4(a) if vk_core::resolver::is_public(*a.ip())))
+        .ok_or_else(|| io::Error::other("No public IPv4 address"))?;
+    let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))?;
+    socket.connect(target)?;
+    let mut times = Vec::new();
+    for i in 0..5 {
+        if i != 0 {
+            thread::sleep(Duration::from_millis(250));
+        }
+        match stun_sample(&socket) {
+            Ok(ms) => times.push(ms),
+            Err(e) if matches!(e.kind(), ErrorKind::TimedOut | ErrorKind::WouldBlock) => {}
+            Err(e) => return Err(e),
+        }
+    }
+    times.sort_unstable();
+    Ok(times)
+}
+
+pub fn check_udp(mut print: impl FnMut(&str)) -> bool {
+    print("[i] UDP baseline via public STUN servers. Discord voice uses different endpoints.");
+    thread::scope(|scope| {
+        let tests = [("stun.cloudflare.com", 3478), ("stun.l.google.com", 19302)]
+            .map(|(host, port)| (host, port, scope.spawn(move || udp_path(host, port))));
+        let mut ok = true;
+        for (host, port, job) in tests {
+            let result = job
+                .join()
+                .unwrap_or_else(|_| Err(io::Error::other("Probe stopped")));
+            let (passed, report) = match result {
+                Ok(times) if times.is_empty() => (false, "0/5 replies, all timed out".into()),
+                Ok(times) => {
+                    let n = times.len();
+                    (
+                        n == 5,
+                        format!("{n}/5 replies, min/max {}/{} ms", times[0], times[n - 1]),
+                    )
+                }
+                Err(err) => (false, err.to_string()),
+            };
+            let mark = if passed { "[+]" } else { "[!]" };
+            print(&format!("{mark} {host}:{port} {report}"));
+            ok &= passed;
+        }
+        ok
+    })
+}
+
+#[cfg(test)]
+#[test]
+fn stun_ignores_stale_responses() {
+    let server = UdpSocket::bind("127.0.0.1:0").unwrap();
+    let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+    client.connect(server.local_addr().unwrap()).unwrap();
+    server
+        .set_read_timeout(Some(Duration::from_secs(2)))
+        .unwrap();
+    thread::scope(|scope| {
+        scope.spawn(|| {
+            let mut buf = [0; 20];
+            let (n, addr) = server.recv_from(&mut buf).unwrap();
+            assert_eq!(n, 20);
+            assert_eq!(&buf[..8], &[0, 1, 0, 0, 0x21, 0x12, 0xa4, 0x42]);
+            buf[0] = 1;
+            buf[9] ^= 1;
+            server.send_to(&buf, addr).unwrap();
+            thread::sleep(Duration::from_millis(40));
+            buf[9] ^= 1;
+            server.send_to(&buf, addr).unwrap();
+        });
+        assert!(stun_sample(&client).unwrap() >= 30);
+    });
+}
+
+/// No saved settings, system DNS changes or access to the user's Discord profile.
+struct MediaProbe(Network);
+
+impl Backend for MediaProbe {
+    fn lookup(&self, host: &str, order: &[usize]) -> Option<(usize, vk_core::resolver::Answer)> {
+        (self.0.lookup)(host, order)
+    }
+    fn probe(&self, host: &str, address: SocketAddrV4, mode: Mode) -> Probe {
+        self.0
+            .tls
+            .probe(host, address, Method::Manual(mode), Versions::Tls12And13)
+    }
+    fn save(&self, _: Mode) {}
+    fn reload(&self) -> Option<Mode> {
+        None
+    }
+    fn log(&self, _: &str) {}
+}
+
+/// Exercise Auto on public content without installing the service or requiring a signed attachment.
+pub fn check_media(mut print: impl FnMut(&str)) -> io::Result<bool> {
+    let network = Network::real()?;
+    let tls = network.tls.clone();
+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
+    let local = SocketAddrV4::new(Ipv4Addr::LOCALHOST, listener.local_addr()?.port());
+    let settings = Settings {
+        mode: Mode::Auto,
+        services: vec![Service::Discord],
+        dns: Dns::Auto,
+        server_port: 443,
+        voice_proxied: false,
+    };
+    let _proxy = Proxy::start(listener, settings, MediaProbe(network))?;
+    let host = "cdn.discordapp.com";
+    let request = format!(
+        "GET /embed/avatars/0.png HTTP/1.1\r\nHost: {host}\r\nUser-Agent: VasleshKon\r\nConnection: close\r\n\r\n"
+    );
+    let start = Instant::now();
+    let reply = https_fetch(&tls, local, host, &request, MANIFEST_TIMES, 128 * 1024);
+    let ms = start.elapsed().as_millis();
+    let (ok, result) = match reply {
+        Ok((code, body)) => (
+            vk_core::diagnose::avatar_ok(code, &body),
+            format!("HTTP {code}, {} bytes", body.len()),
+        ),
+        Err(e) => (false, crate::reason(&e)),
+    };
+    let mark = if ok { "[+]" } else { "[!]" };
+    print(&format!("{mark} Public PNG ({host}): {result}, {ms} ms"));
+
+    // The preview service requires a signed link. Its HTTP status for a public
+    // path says nothing about attachment permissions.
+    let preview = "media.discordapp.net";
+    match tls.probe(preview, local, Method::Plain, Versions::Tls12And13) {
+        Probe::Passed(ms) => {
+            print(&format!(
+                "[+] {preview}: verified HTTPS response in {ms} ms (no signed preview tested)."
+            ));
+            Ok(ok)
+        }
+        _ => {
+            print("[!] No verified HTTPS response from media.discordapp.net.");
+            Ok(false)
+        }
+    }
+}
+
+/// A standalone check that never starts a service or changes the saved connection method.
+pub fn check_uploads(reach: &Reach) -> (&'static str, bool) {
+    let address = (reach.system_resolve)(DISCORD_UPLOAD).first().copied();
+    let reply = address
+        .and_then(|ip| attachment_probe(&reach.tls, (reach.route)(SocketAddrV4::new(ip, 443))));
+    if reach.dns == Dns::Auto
+        && address.is_some_and(vk_core::resolver::is_public)
+        && reply
+            .as_ref()
+            .is_some_and(vk_core::diagnose::attachment_restricted)
+        && dnspro_upload(&reach.tls).is_some()
+    {
+        return (
+            "[i] Google Storage declined the direct route. DNSPro passed the attachment check. Connect with DNS set to Auto to use it. No file was uploaded.",
+            false,
+        );
+    }
+    vk_core::diagnose::attachment_report(reply)
 }
 
 /// Asks every resolver on its own, all at once.

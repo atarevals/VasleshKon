@@ -9,6 +9,26 @@ use vk_core::services::Service;
 use vk_core::status::JsonValue;
 
 #[test]
+fn the_upload_check_is_available_without_setup() {
+    assert_eq!(
+        parse(&["upload-check"]).unwrap().action,
+        Action::UploadCheck
+    );
+}
+
+#[test]
+fn media_and_voice_checks_are_standalone_actions() {
+    assert_eq!(parse(&["voice-qos"]).unwrap().action, Action::VoiceQos);
+    assert_eq!(
+        parse(&["voice-driver"]).unwrap().action,
+        Action::VoiceDriver
+    );
+    assert_eq!(parse(&["udp-check"]).unwrap().action, Action::UdpCheck);
+    assert_eq!(parse(&["media-check"]).unwrap().action, Action::MediaCheck);
+    assert_eq!(parse(&["voice-check"]).unwrap().action, Action::VoiceCheck);
+}
+
+#[test]
 fn nothing_means_status_with_every_default() {
     assert_eq!(parse::<&str>(&[]), Ok(Invocation::default()));
     assert_eq!(Invocation::default().action, Action::Status);
@@ -249,7 +269,7 @@ fn status_names_what_is_wrong() {
         [
             "[!] Windows service needs repair.",
             "[!] Conflicting app running: GoodbyeDPI, Zapret",
-            "[!] Proxy stopped. Discord, Roblox and Wattpad cannot connect. Press [3] to start.",
+            "[!] Proxy stopped. Selected services cannot connect. Press [3] to start.",
         ]
     );
     // A leftover scheduled task is not a service to repair, and nothing routed is not a stop.
@@ -418,7 +438,11 @@ fn the_menus_run_what_the_batch_file_runs() {
         "Discord",
         "Roblox",
         "Wattpad",
-        "Discord,Roblox,Wattpad",
+        "Discord,Roblox,Wattpad,YouTube,Kick,Twitch,FiveM",
+        "YouTube",
+        "Kick",
+        "Twitch",
+        "FiveM",
     ];
     for (number, list) in (1..).zip(services) {
         let expected = parse(&["install", "-Services", list]).unwrap();
@@ -457,7 +481,7 @@ fn the_menus_run_what_the_batch_file_runs() {
         (Menu::Main, "+1"),
         (Menu::Main, "10"),
         (Menu::Services, "0"),
-        (Menu::Services, "6"),
+        (Menu::Services, "10"),
         (Menu::Method, "14"),
         (Menu::Method, "0"),
         (Menu::Dns, "3"),

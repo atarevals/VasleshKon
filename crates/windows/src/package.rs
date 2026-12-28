@@ -43,7 +43,7 @@ fn is_plain(name: &str) -> bool {
         && !name.contains(|c: char| c.is_control() || r#"\:*?"<>|"#.contains(c))
 }
 
-fn sha256(bytes: &[u8]) -> io::Result<String> {
+pub(crate) fn sha256(bytes: &[u8]) -> io::Result<String> {
     let mut hash = [0; 32];
     let length = u32::try_from(bytes.len()).map_err(io::Error::other)?;
     // SAFETY: both buffers are valid for the lengths given, and no secret is used.

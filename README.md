@@ -116,6 +116,8 @@ The script checks the tools, builds everything and writes a ZIP with its SHA-256
 
 ## Credits
 
+- [WinDivert 2.2.2-A](https://github.com/basil00/WinDivert/releases/tag/v2.2.2) by Basil Projects. Unchanged x64 runtime for automatic Discord media priority recovery on Windows, under LGPLv3. [Corresponding source](https://github.com/basil00/WinDivert/tree/v2.2.2). The trial package includes the license in `voice/WinDivert-LICENSE.txt`.
+
 <details>
 <summary>EMYDPI, Flutter, Rust crates and other work VasleshKon builds on</summary>
 

@@ -48,6 +48,7 @@ fn certificates() -> (Vec<u8>, Arc<ServerConfig>) {
         "updates.discord.com",
         "stable.dl2.discordapp.net",
         "gateway.discord.gg",
+        "discord-attachments-uploads-prd.storage.googleapis.com",
         "cdn.discordapp.com",
         "media.discordapp.net",
         "1.1.1.1",
@@ -95,7 +96,7 @@ fn read_head(stream: &mut impl Read) -> Option<String> {
 }
 
 /// Stands for every HTTPS server, and for the local proxy.
-fn https_server(config: Arc<ServerConfig>) -> SocketAddrV4 {
+fn https_server(config: Arc<ServerConfig>, restricted: bool) -> SocketAddrV4 {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let address = local(listener.local_addr().unwrap());
     thread::spawn(move || {
@@ -104,7 +105,23 @@ fn https_server(config: Arc<ServerConfig>) -> SocketAddrV4 {
             thread::spawn(move || {
                 let mut stream = StreamOwned::new(connection, socket.unwrap());
                 if let Some(head) = read_head(&mut stream) {
-                    let reply = respond(&head, "https://dl2.discordapp.net/x");
+                    let reply = if head.starts_with("GET /attachments/connectivity-check ") {
+                        let details = if restricted {
+                            "This service is not available in your location"
+                        } else {
+                            "Access denied"
+                        };
+                        let body = format!(
+                            "<Error><Code>AccessDenied</Code><Details>{details}</Details></Error>"
+                        );
+                        format!(
+                            "HTTP/1.1 403 Forbidden\r\nContent-Length: {}\r\n\r\n{body}",
+                            body.len()
+                        )
+                        .into_bytes()
+                    } else {
+                        respond(&head, "https://dl2.discordapp.net/x")
+                    };
                     let _ = stream.write_all(&reply);
                     stream.conn.send_close_notify();
                     let _ = stream.flush();
@@ -203,7 +220,7 @@ fn folder(name: &str) -> PathBuf {
 
 fn reach(name: &str, facts: fn() -> Facts) -> Reach {
     let (root, config) = certificates();
-    let https = https_server(config);
+    let https = https_server(config, name == "restricted");
     let bridge = bridge_server();
     let dns = dns_server();
     let tls = TlsClient::with_only_root(&root).unwrap();
@@ -234,6 +251,22 @@ fn reach(name: &str, facts: fn() -> Facts) -> Reach {
 }
 
 #[test]
+fn an_explicit_location_denial_fails_the_discord_upload_check() {
+    let reach = reach("restricted", facts);
+    let mut lines = Vec::new();
+    let code = run(&reach, setup(vec![Service::Discord]), |line| {
+        lines.push(line.to_owned());
+        true
+    });
+    assert_eq!(code, Some(6));
+    assert!(
+        lines
+            .iter()
+            .any(|line| line.contains("unavailable in your location"))
+    );
+}
+
+#[test]
 fn a_healthy_computer_passes_and_saves_a_method() {
     let reach = reach("healthy", facts);
     let mut lines = Vec::new();
@@ -247,6 +280,7 @@ fn a_healthy_computer_passes_and_saves_a_method() {
         "[i] Provider: EXAMPLE-NET, US (AS64500)",
         "[+] Discord · updates.discord.com: working · ",
         "[+] Discord HTTPS tests passed. Method: ",
+        "[i] Discord attachment server responded",
         "[i] TLS 1.2 HEAD · direct test (",
         "[i] TLS 1.3 HEAD · direct test (",
         "[+] Received the Discord update manifest through the local TLS 1.3 bridge (",

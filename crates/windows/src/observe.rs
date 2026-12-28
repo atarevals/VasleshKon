@@ -570,6 +570,10 @@ pub(crate) fn listeners() -> Fact<Vec<Listener>> {
 
 /// Every process by name, then PID, like Get-Process.
 fn processes() -> Fact<Vec<Process>> {
+    process_list(true)
+}
+
+pub(crate) fn process_list(with_commands: bool) -> Fact<Vec<Process>> {
     // SAFETY: no pointers are passed.
     let snapshot = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
     if snapshot == INVALID_HANDLE_VALUE {
@@ -588,7 +592,7 @@ fn processes() -> Fact<Vec<Process>> {
         let pid = entry.th32ProcessID;
         // SAFETY: the system terminates the name.
         let image = unsafe { from_wide(entry.szExeFile.as_ptr()) };
-        let is_powershell = image.eq_ignore_ascii_case("powershell.exe");
+        let is_powershell = with_commands && image.eq_ignore_ascii_case("powershell.exe");
         let name = match image
             .len()
             .checked_sub(4)

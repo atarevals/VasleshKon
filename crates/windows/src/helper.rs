@@ -42,7 +42,11 @@ pub fn run(args: &[&str]) -> io::Result<ExitCode> {
     let target = Target::real()?;
     let ledger = target.prepare_storage()?.join(setup::LEDGER);
     let user = caller.user.clone();
-    serve(caller, Setup { user }, &ledger)?;
+    // Keep the optional driver in the elevated desktop helper, not LocalService.
+    let monitor = crate::voice::watch_desktop(&user);
+    let result = serve(caller, Setup { user }, &ledger);
+    drop(monitor);
+    result?;
     // The window of a portable copy is gone. It removed its work before, unless it crashed.
     if WindowsObserver::from_env().is_ok_and(|observer| observer.portable_installed()) {
         setup::carry_out(

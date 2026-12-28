@@ -17,6 +17,12 @@ pub enum Action {
     Status,
     StatusJson,
     Test,
+    UploadCheck,
+    MediaCheck,
+    VoiceCheck,
+    UdpCheck,
+    VoiceQos,
+    VoiceDriver,
     Log,
     ClearLog,
     FixDiscord,
@@ -26,7 +32,7 @@ pub enum Action {
     Menu,
 }
 
-const ACTIONS: [(&str, Action); 13] = [
+const ACTIONS: [(&str, Action); 19] = [
     ("install", Action::Install),
     ("uninstall", Action::Uninstall),
     ("start", Action::Start),
@@ -34,6 +40,12 @@ const ACTIONS: [(&str, Action); 13] = [
     ("status", Action::Status),
     ("statusjson", Action::StatusJson),
     ("test", Action::Test),
+    ("upload-check", Action::UploadCheck),
+    ("media-check", Action::MediaCheck),
+    ("voice-check", Action::VoiceCheck),
+    ("udp-check", Action::UdpCheck),
+    ("voice-qos", Action::VoiceQos),
+    ("voice-driver", Action::VoiceDriver),
     ("log", Action::Log),
     ("clearlog", Action::ClearLog),
     ("fixdiscord", Action::FixDiscord),
@@ -267,9 +279,7 @@ pub fn status_report(fields: &[(&str, JsonValue)]) -> Vec<(Tone, String)> {
         bad(format!("Conflicting app running: {}", conflicts.join(", ")));
     }
     if (hosts || dns) && !proxy {
-        bad(
-            "Proxy stopped. Discord, Roblox and Wattpad cannot connect. Press [3] to start.".into(),
-        );
+        bad("Proxy stopped. Selected services cannot connect. Press [3] to start.".into());
     }
     report
 }
@@ -408,7 +418,7 @@ pub fn port_question(owner: &PortOwner) -> &'static str {
 pub fn menu_header(version: &str) -> String {
     let rule = "=".repeat(50);
     format!(
-        "{rule}\n         VasleshKon v{version} - Discord + Roblox + Wattpad\n\
+        "{rule}\n         VasleshKon v{version} - Connection manager\n\
          Only selected services use the local proxy.\n\
          Other sites and DNS settings stay unchanged.\n  \
          github.com/atarevals/VasleshKon\n{rule}"
@@ -461,12 +471,12 @@ impl Menu {
                  [2] Uninstall completely\n  [3] Start proxy      (also restarts Discord)\n  \
                  [4] Stop proxy\n  [5] Connection test  (find a working method)\n  \
                  [6] View log\n  [7] Select method    (advanced)\n  \
-                 [8] Select services  (Discord / Roblox / Wattpad)\n  \
+                 [8] Select services\n  \
                  [9] Cloudflare DNS   (enable or reset 1.1.1.1)\n  [0] Exit"
             }
             Self::Services => {
                 "Which services should use VasleshKon?\n  [1] Discord + Roblox\n  \
-                 [2] Discord only\n  [3] Roblox only\n  [4] Wattpad only\n  [5] All services\n  \
+                 [2] Discord only\n  [3] Roblox only\n  [4] Wattpad only\n  [5] All services\n  [6] YouTube\n  [7] Kick\n  [8] Twitch\n  [9] FiveM\n  \
                  [0] Back"
             }
             Self::Method => {
@@ -521,13 +531,17 @@ impl Menu {
             (Self::Main, Some(8)) => Choice::Show(Self::Services),
             (Self::Main, Some(9)) => Choice::Show(Self::Dns),
             (Self::Main, Some(0)) => Choice::Exit,
-            (Self::Services, Some(n @ 1..=5)) => {
+            (Self::Services, Some(n @ 1..=9)) => {
                 let services = [
                     "Discord,Roblox",
                     "Discord",
                     "Roblox",
                     "Wattpad",
-                    "Discord,Roblox,Wattpad",
+                    "Discord,Roblox,Wattpad,YouTube,Kick,Twitch,FiveM",
+                    "YouTube",
+                    "Kick",
+                    "Twitch",
+                    "FiveM",
                 ];
                 install(Mode::Auto, services[n - 1])
             }
