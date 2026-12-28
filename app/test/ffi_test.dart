@@ -33,10 +33,12 @@ String _buildOtherAbi() {
       '#[unsafe(no_mangle)] pub extern "C" fn vk_abi_version() -> u32 { 99 }',
     );
   final library = '${folder.path}\\vk_client.dll';
+  // Only the GNU toolchains know this flag. They need it to link without a separate MinGW.
+  final host = '${Process.runSync('rustc', ['-vV']).stdout}';
   final build = Process.runSync('rustc', [
     '--edition=2024',
     '--crate-type=cdylib',
-    '-Clink-self-contained=yes',
+    if (host.contains('windows-gnu')) '-Clink-self-contained=yes',
     '-o',
     library,
     source.path,
