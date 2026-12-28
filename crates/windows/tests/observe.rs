@@ -231,7 +231,7 @@ fn adapters_match_get_net_adapter() {
     };
     let expected = powershell(
         "Get-NetAdapter | Where-Object Status -eq 'Up' | ForEach-Object {
-         $dns = (Get-DnsClientServerAddress -InterfaceIndex $_.ifIndex -AddressFamily IPv4).ServerAddresses -join ','
+         $dns = (Get-DnsClientServerAddress -InterfaceIndex $_.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue).ServerAddresses -join ','
          Row $_.Name $_.InterfaceDescription ('' + $_.HardwareInterface).ToLower() $dns }",
     );
     let rows = up(&WindowsObserver::from_env().unwrap().observe());

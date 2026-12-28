@@ -86,7 +86,7 @@ jobs:
         run: cargo clippy --locked -p vk-windows --all-targets --features sandbox-test -- -D warnings
 
       - name: Rust tests
-        run: cargo test --locked --workspace
+        run: cargo test --locked --workspace --no-fail-fast
 
       - name: Generated types match the contract
         run: pwsh -NoProfile -File tools/generate.ps1 -Check
