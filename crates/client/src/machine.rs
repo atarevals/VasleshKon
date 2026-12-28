@@ -2,7 +2,7 @@
 
 use std::io;
 
-use vk_core::{links::Link, ports::Observer, reports::Clock, services::Service};
+use vk_core::{draft::Draft, links::Link, ports::Observer, reports::Clock, services::Service};
 
 use crate::operations::Diagnosis;
 
@@ -41,6 +41,14 @@ pub trait Machine: Observer + Send + Sync + 'static {
         })
     }
 
+    /// Whether everything goes away again when the user disconnects.
+    fn portable(&self) -> bool {
+        false
+    }
+
+    /// Keeps the choices of a portable copy beside it.
+    fn remember(&self, _draft: &Draft) {}
+
     /// Shows a page in the user's browser.
     fn open(&self, _link: Link) -> io::Result<()> {
         Err(io::ErrorKind::Unsupported.into())
@@ -54,9 +62,10 @@ mod windows {
     use std::path::{Path, PathBuf};
     use std::time::{SystemTime, UNIX_EPOCH};
 
+    use vk_core::draft::Draft;
     use vk_core::{config::Dns, links::Link, log::TAIL_BYTES, reports::Clock, services::Service};
     use vk_windows::diagnose::{self, Reach};
-    use vk_windows::{control, links, observe::WindowsObserver, updates};
+    use vk_windows::{control, helper, links, observe::WindowsObserver, updates};
 
     use super::Machine;
     use crate::operations::Diagnosis;
@@ -129,6 +138,18 @@ mod windows {
 
         fn windows_version(&self) -> String {
             control::windows_version().to_string()
+        }
+
+        fn portable(&self) -> bool {
+            WindowsObserver::portable(self)
+        }
+
+        // Done here and not in the helper: an elevated program must not write into the user's folder.
+        // A read-only folder only costs the choices.
+        fn remember(&self, draft: &Draft) {
+            if let (Some(path), Some(config)) = (self.portable_config(), helper::config_of(draft)) {
+                let _ = std::fs::write(path, config.to_file_text());
+            }
         }
 
         // The client runs unelevated, so the browser does too.

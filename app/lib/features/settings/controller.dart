@@ -168,8 +168,11 @@ class DraftController extends Controller {
       mode: _mode ?? base.mode,
       dns: _dns ?? base.dns,
       bridge: _bridge ?? base.bridge,
-      tray: _tray ?? base.tray,
-      manualConnect: _manualConnect ?? base.manualConnect,
+      // A portable copy leaves no sign-in task. After a crash its service has to
+      // start at boot, because the routes still lead to it.
+      tray: !_status.portable && (_tray ?? base.tray),
+      manualConnect:
+          !_status.portable && (_manualConnect ?? base.manualConnect),
       problemsOnlyLog: _problemsOnly ?? base.problemsOnlyLog,
     );
   }
@@ -242,9 +245,13 @@ class DraftController extends Controller {
   /// The Status page with the draft laid over the engine's state.
   StatusViewModel statusModel(StatusViewModel status) {
     if (_catalog == null || _status.snapshot == null) return status;
+    final idle = _status.portableIdle;
     return status.copyWith(
       selected: _draftServices,
-      setup: _setup,
+      // Connect takes the choices along, so none of them is waiting.
+      applied: idle ? _draftServices : null,
+      canStart: idle ? canSetup : null,
+      setup: idle ? SetupButton.none : _setup,
       canSetup: canSetup,
       canSelect: !_status.busy,
       draftProblem: _problem,
@@ -264,15 +271,17 @@ class DraftController extends Controller {
     final canChange = actions.canApply && idle;
     final changedFields = _state?.changed.isNotEmpty ?? false;
     final install = _setup == SetupButton.install;
+    final portable = _status.portable;
     return SettingsViewModel(
       available: true,
       version: catalog.version.isEmpty ? '' : 'Version ${catalog.version}',
       busy: !idle,
-      canApply: canSetup && (install || changedFields),
+      canApply: canSetup && ((install && !portable) || changedFields),
       canSystemDns: canChange,
       canClearLog: canChange,
       canFixDiscord: actions.canFixDiscord && idle,
       canUninstall: actions.canRemove && idle,
+      portable: portable,
       on: {
         if (choices.bridge) SettingsSwitch.bridge,
         if (choices.tray) SettingsSwitch.tray,
@@ -286,6 +295,7 @@ class DraftController extends Controller {
       systemDnsCloudflare: snapshot.routes.systemDnsCloudflare,
       hint: switch (_setup) {
         SetupButton.none => SettingsHint.none,
+        SetupButton.install when portable => SettingsHint.portable,
         SetupButton.install => SettingsHint.notInstalled,
         // A half-finished setup is not installed, as the original saw it.
         _ when snapshot.phase == Phase.PHASE_REPAIR_NEEDED =>
@@ -293,7 +303,7 @@ class DraftController extends Controller {
         _ when changedFields => SettingsHint.unsaved,
         _ => SettingsHint.applied,
       },
-      setup: _setup,
+      setup: _status.portableIdle ? SetupButton.none : _setup,
       problem: _problem,
       restartsDiscord: _state?.restartsDiscord ?? false,
       readOnly: !actions.canApply,

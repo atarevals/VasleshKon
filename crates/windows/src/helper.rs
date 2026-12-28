@@ -43,6 +43,15 @@ pub fn run(args: &[&str]) -> io::Result<ExitCode> {
     let ledger = target.prepare_storage()?.join(setup::LEDGER);
     let user = caller.user.clone();
     serve(caller, Setup { user }, &ledger)?;
+    // The window of a portable copy is gone. It removed its work before, unless it crashed.
+    if WindowsObserver::from_env().is_ok_and(|observer| observer.portable_installed()) {
+        setup::carry_out(
+            Target::real()?,
+            request(Kind::Remove, ServiceConfig::default(), String::new()),
+            &Nobody,
+            &mut |_, _| {},
+        )?;
+    }
     // Now that the ledger is closed, which a removal could not delete with its folder.
     target.tidy();
     Ok(ExitCode::SUCCESS)
@@ -154,7 +163,7 @@ pub fn installed_now() -> String {
 }
 
 /// The settings a draft stands for. `None` if a name is unknown or no service is chosen.
-fn config_of(draft: &Draft) -> Option<ServiceConfig> {
+pub fn config_of(draft: &Draft) -> Option<ServiceConfig> {
     if draft.services.is_empty() {
         return None;
     }
@@ -172,6 +181,34 @@ fn config_of(draft: &Draft) -> Option<ServiceConfig> {
     })
 }
 
+fn request(kind: Kind, config: ServiceConfig, user: String) -> Request {
+    Request {
+        kind,
+        config,
+        flags: Flags::default(),
+        user,
+        installed: installed_now(),
+        change_profiles: false,
+    }
+}
+
+/// Nobody watches or answers.
+struct Nobody;
+
+impl Ui for Nobody {
+    fn heading(&self, _: &str) {}
+    fn line(&self, _: &Line) {}
+    fn ask_conflicts(&self, _: Vec<String>) -> Reply {
+        Reply::Cancel
+    }
+    fn ask_port(&self, _: &PortOwner) -> Reply {
+        Reply::Port(false)
+    }
+    fn is_cancelled(&self) -> bool {
+        false
+    }
+}
+
 struct Setup {
     user: String,
 }
@@ -185,14 +222,7 @@ impl Setup {
     ) -> Result<(), v1::Failure> {
         let unavailable = |e: io::Error| failure(v1::ErrorCode::PermissionDenied, &reason(&e));
         let target = Target::real().map_err(unavailable)?;
-        let request = Request {
-            kind,
-            config,
-            flags: Flags::default(),
-            user: self.user.clone(),
-            installed: installed_now(),
-            change_profiles: false,
-        };
+        let request = request(kind, config, self.user.clone());
         let outcome = setup::carry_out(target, request, operation, &mut |_, _| {})
             .map_err(|e| failure(v1::ErrorCode::Internal, &reason(&e)))?;
         failure_of(&outcome).map_or(Ok(()), Err)

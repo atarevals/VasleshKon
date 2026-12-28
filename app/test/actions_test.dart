@@ -221,6 +221,41 @@ Question _question(QuestionKind kind, [String id = 'q1']) =>
     Question(id: id, kind: kind, names: ['GoodbyeDPI', 'Zapret']);
 
 void main() {
+  testWidgets('a portable copy connects and removes everything again', (
+    tester,
+  ) async {
+    final idle = _state(Phase.PHASE_NOT_INSTALLED)..portable = true;
+    final running = _state(Phase.PHASE_RUNNING, mode: 'auto')..portable = true;
+    running.actions.canStop = true;
+    final engine = await _launch(tester, idle);
+    expect(find.text('Install'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('power')));
+    await tester.pump();
+    final draft = engine.sent.single.apply.draft;
+    expect(draft.services, [Service.SERVICE_DISCORD]);
+    expect(draft.tray, isFalse, reason: 'no sign-in task');
+    expect(draft.manualConnect, isFalse);
+    engine.accept();
+    engine.snapshot = running;
+    engine.emit(confirmed: running);
+    await _settle(tester);
+
+    await _tap(tester, 'Settings');
+    expect(find.text('Auto start'), findsNothing);
+    expect(find.text('Auto connect'), findsNothing);
+    await _tap(tester, 'Maintenance');
+    expect(find.text('Uninstall'), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await _settle(tester);
+
+    await tester.tap(find.byKey(const ValueKey('power')));
+    await tester.pump();
+    expect(engine.of(Command_Action.remove), hasLength(1));
+    expect(engine.of(Command_Action.stop), isEmpty);
+  });
+
   testWidgets('nothing can change while can_apply is false', (tester) async {
     final engine = await _launch(
       tester,

@@ -40,6 +40,7 @@ fn failure() -> Failure {
 
 fn snapshot() -> Snapshot {
     Snapshot {
+        portable: false,
         epoch: "w1".into(),
         seq: 6,
         revision: 9,

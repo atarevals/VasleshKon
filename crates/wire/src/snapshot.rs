@@ -11,7 +11,7 @@ use crate::v1;
 // Structs are taken apart and enums matched in full, so a core addition fails to compile here.
 
 /// Pass an empty `active_operation` when nothing is running. The state owner fills
-/// `latest_event`, and sets `can_apply` when it can change the machine.
+/// `latest_event` and `portable`, and sets `can_apply` when it can change the machine.
 pub fn to_snapshot(
     status: Status,
     epoch: &str,
@@ -51,6 +51,7 @@ pub fn to_snapshot(
         latest_event: String::new(),
         // A running setup leaves the same traces on disk as an interrupted one.
         setup_unfinished: setup_unfinished && active_operation.is_empty(),
+        portable: false,
     }
 }
 

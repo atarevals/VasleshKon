@@ -39,6 +39,7 @@ enum SettingsAction {
 enum SettingsHint {
   none(''),
   notInstalled('Install to apply your choices.'),
+  portable('Connect to use your choices.'),
   repairFirst('Repair from the Status page to apply your choices.'),
   unsaved('You have unsaved changes.'),
   applied('All settings applied.');
@@ -147,6 +148,7 @@ class SettingsViewModel {
     this.canSystemDns = false,
     this.canClearLog = false,
     this.canRestore = false,
+    this.portable = false,
   });
 
   final bool available;
@@ -184,6 +186,9 @@ class SettingsViewModel {
   final bool canSystemDns;
   final bool canClearLog;
   final bool canRestore;
+
+  /// Has no start with Windows and nothing to uninstall.
+  final bool portable;
 }
 
 enum _Tab {
@@ -356,14 +361,20 @@ class _SettingsViewState extends State<SettingsView> {
 
   List<Widget> _general() => [
     for (final setting in SettingsSwitch.values)
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        shape: Border(bottom: BorderSide(color: context.line)),
-        title: Text(setting.title, style: _titleStyle),
-        subtitle: Text(setting.description, style: _descriptionStyle(context)),
-        value: _model.on.contains(setting),
-        onChanged: _enabled ? (on) => widget.onSwitch(setting, on) : null,
-      ),
+      if (!_model.portable ||
+          (setting != SettingsSwitch.tray &&
+              setting != SettingsSwitch.autoConnect))
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          shape: Border(bottom: BorderSide(color: context.line)),
+          title: Text(setting.title, style: _titleStyle),
+          subtitle: Text(
+            setting.description,
+            style: _descriptionStyle(context),
+          ),
+          value: _model.on.contains(setting),
+          onChanged: _enabled ? (on) => widget.onSwitch(setting, on) : null,
+        ),
   ];
 
   Widget _choices(
@@ -462,14 +473,15 @@ class _SettingsViewState extends State<SettingsView> {
       button: 'Restore',
       onPressed: _press(SettingsAction.restoreDefaults, _model.canRestore),
     ),
-    _ActionRow(
-      title: 'Uninstall VasleshKon',
-      description:
-          'Removes the service and restores routing and Discord settings.',
-      button: 'Uninstall',
-      danger: true,
-      onPressed: _press(SettingsAction.uninstall, _model.canUninstall),
-    ),
+    if (!_model.portable)
+      _ActionRow(
+        title: 'Uninstall VasleshKon',
+        description:
+            'Removes the service and restores routing and Discord settings.',
+        button: 'Uninstall',
+        danger: true,
+        onPressed: _press(SettingsAction.uninstall, _model.canUninstall),
+      ),
   ];
 }
 

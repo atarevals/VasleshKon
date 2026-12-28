@@ -337,7 +337,8 @@ class _PagesState extends State<Pages> {
     return StatusView(
       detailsOnly: details,
       model: _draft?.statusModel(status) ?? status,
-      onStart: () => _status?.start(),
+      onStart: () =>
+          _status?.portableIdle ?? false ? _draft?.apply() : _status?.start(),
       onStop: () => _status?.stop(),
       onRetry: () => _status?.refresh(),
       onCancel: () => _status?.cancel(),

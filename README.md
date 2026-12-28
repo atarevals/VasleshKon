@@ -57,10 +57,10 @@ Get one of these from [Releases](https://github.com/atarevals/VasleshKon/release
 | File | For |
 | --- | --- |
 | `VasleshKon-Windows-Setup-x64.exe` | Most people. Adds a Start menu entry and an uninstaller. |
-| `VasleshKon-Windows-Portable-x64.zip` | Extract and open `vasleshkon.exe`. |
+| `VasleshKon-Windows-Portable-x64.zip` | No installation. Extract, open `vasleshkon.exe` and press the power button. Disconnecting or closing the app undoes everything. |
 | `VasleshKon-Windows-Setup-x64.msix` | Needs our certificate trusted first; see the release notes. |
 
-Then click **Install** in the app, approve the Windows prompt and press the power button.
+With Setup or the MSIX, click **Install** in the app once and approve the Windows prompt. After that the power button connects.
 
 You need 64-bit Windows 10 (1809 or later) or Windows 11. Testing so far has been on Windows 11.
 

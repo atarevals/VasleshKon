@@ -353,6 +353,9 @@ pub struct Snapshot {
     /// while active_operation is set, because a running setup looks the same on disk.
     #[prost(bool, tag = "15")]
     pub setup_unfinished: bool,
+    /// A portable copy: connecting sets everything up, and disconnecting or exiting removes it again.
+    #[prost(bool, tag = "16")]
+    pub portable: bool,
 }
 /// A route that could not be read is false here and named in Snapshot.unknown_facts.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]

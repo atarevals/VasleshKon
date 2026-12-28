@@ -10,8 +10,8 @@ Everything the [README](../README.md) leaves out: setup details, console command
 
 ## Install
 
-1. Extract the package anywhere. Setup copies the whole app to `%ProgramFiles%\VasleshKon\App`, so you can delete the ZIP and the extracted folder afterwards.
-2. Open `vasleshkon.exe` or double-click `VasleshKon.bat`.
+1. Run `VasleshKon-Windows-Setup-x64.exe`. It puts the app in `%ProgramFiles%\VasleshKon\App`.
+2. Open VasleshKon.
 3. Click **Install** and approve the Windows prompt. Discord and Roblox are selected by default. You can change the selection before setup in **Advanced settings → Details**.
 
 Click a service icon to toggle it, then choose **Apply changes**. Click the orange power icon in the center to connect. Once connected, click the green Vaslesh Kon logo to disconnect. Hover over an icon to see its name.
@@ -19,6 +19,14 @@ Click a service icon to toggle it, then choose **Apply changes**. Click the oran
 Right-click the tray icon or the logo in the top bar and choose **Advanced settings**. You can also use the sliders button or press Ctrl+, to access settings, connection tests, details, logs and help. Press Esc to return home.
 
 The console does the same: in an administrator window, run `VasleshKon.bat install`. Add `-Services Discord,Roblox,Wattpad` to include Wattpad.
+
+## Portable
+
+The portable ZIP has no Install button. The power button connects and asks for administrator rights once each time you open the app, because Windows needs them for the hosts file and DNS.
+
+While you are connected, a copy of the app and its service are in `%ProgramFiles%\VasleshKon`. They, the hosts entries and the DNS rule go away when you disconnect or exit, and also if the window crashes. The log stays there. After a power cut the connection keeps working until you open the app and exit it.
+
+Your choices are saved in `settings.conf` beside the app. There is no start with Windows. If VasleshKon is already installed on the PC, the portable app only controls that installation.
 
 ## Repair
 

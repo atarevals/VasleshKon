@@ -121,6 +121,10 @@ impl<O: Machine> Dispatcher<O> {
         let Some(changer) = &self.changer else {
             return read_only();
         };
+        let choices = match &command.action {
+            Some(Action::Apply(apply)) if self.observer.portable() => apply.draft.clone(),
+            _ => None,
+        };
         let expected = command.expected_revision;
         let check = |last: &mut Last| {
             look(&*self.observer, true, last);
@@ -147,7 +151,13 @@ impl<O: Machine> Dispatcher<O> {
             .state
             .start_change(command, changer.clone(), check, confirm)
         {
-            Ok(operation_id) => Answer::Accepted(v1::Accepted { operation_id }),
+            Ok(operation_id) => {
+                // Not before: the saved choices are part of the state the command was checked against.
+                if let Some(draft) = choices.and_then(from_draft) {
+                    self.observer.remember(&draft);
+                }
+                Answer::Accepted(v1::Accepted { operation_id })
+            }
             Err(failure) => Answer::Failure(failure),
         }
     }
@@ -311,6 +321,7 @@ fn show(
     let id = active.filter(|_| phase.is_some()).map_or("", |a| &a.id);
     let mut snapshot = v1::Snapshot {
         latest_event: log::latest(&log::rows(&observer.log_tail())),
+        portable: observer.portable(),
         ..to_snapshot(status, epoch, last.seq, last.revision, id)
     };
     if let Some(active) = active {

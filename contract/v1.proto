@@ -316,6 +316,8 @@ message Snapshot {
   // An interrupted setup left work behind. Explains PHASE_REPAIR_NEEDED in the UI. Always false
   // while active_operation is set, because a running setup looks the same on disk.
   bool setup_unfinished = 15;
+  // A portable copy: connecting sets everything up, and disconnecting or exiting removes it again.
+  bool portable = 16;
 }
 
 // A route that could not be read is false here and named in Snapshot.unknown_facts.

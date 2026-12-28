@@ -1108,6 +1108,7 @@ const Snapshot$json = {
     {'1': 'unknown_facts', '3': 13, '4': 3, '5': 9, '10': 'unknownFacts'},
     {'1': 'latest_event', '3': 14, '4': 1, '5': 9, '10': 'latestEvent'},
     {'1': 'setup_unfinished', '3': 15, '4': 1, '5': 8, '10': 'setupUnfinished'},
+    {'1': 'portable', '3': 16, '4': 1, '5': 8, '10': 'portable'},
   ],
 };
 
@@ -1123,7 +1124,7 @@ final $typed_data.Uint8List snapshotDescriptor = $convert.base64Decode(
     'ZrLnYxLkF2YWlsYWJsZUFjdGlvbnNSB2FjdGlvbnMSKQoQYWN0aXZlX29wZXJhdGlvbhgMIAEo'
     'CVIPYWN0aXZlT3BlcmF0aW9uEiMKDXVua25vd25fZmFjdHMYDSADKAlSDHVua25vd25GYWN0cx'
     'IhCgxsYXRlc3RfZXZlbnQYDiABKAlSC2xhdGVzdEV2ZW50EikKEHNldHVwX3VuZmluaXNoZWQY'
-    'DyABKAhSD3NldHVwVW5maW5pc2hlZA==');
+    'DyABKAhSD3NldHVwVW5maW5pc2hlZBIaCghwb3J0YWJsZRgQIAEoCFIIcG9ydGFibGU=');
 
 @$core.Deprecated('Use routesDescriptor instead')
 const Routes$json = {

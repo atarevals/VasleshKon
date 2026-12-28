@@ -2662,6 +2662,7 @@ class Snapshot extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? unknownFacts,
     $core.String? latestEvent,
     $core.bool? setupUnfinished,
+    $core.bool? portable,
   }) {
     final result = Snapshot._();
     if (epoch != null) result.epoch = epoch;
@@ -2679,6 +2680,7 @@ class Snapshot extends $pb.GeneratedMessage {
     if (unknownFacts != null) result.unknownFacts.addAll(unknownFacts);
     if (latestEvent != null) result.latestEvent = latestEvent;
     if (setupUnfinished != null) result.setupUnfinished = setupUnfinished;
+    if (portable != null) result.portable = portable;
     return result;
   }
 
@@ -2722,6 +2724,7 @@ class Snapshot extends $pb.GeneratedMessage {
     ..pPS(13, _omitFieldNames ? '' : 'unknownFacts')
     ..aOS(14, _omitFieldNames ? '' : 'latestEvent')
     ..aOB(15, _omitFieldNames ? '' : 'setupUnfinished')
+    ..aOB(16, _omitFieldNames ? '' : 'portable')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2878,6 +2881,16 @@ class Snapshot extends $pb.GeneratedMessage {
   $core.bool hasSetupUnfinished() => $_has(14);
   @$pb.TagNumber(15)
   void clearSetupUnfinished() => $_clearField(15);
+
+  /// A portable copy: connecting sets everything up, and disconnecting or exiting removes it again.
+  @$pb.TagNumber(16)
+  $core.bool get portable => $_getBF(15);
+  @$pb.TagNumber(16)
+  set portable($core.bool value) => $_setBool(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasPortable() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearPortable() => $_clearField(16);
 }
 
 /// A route that could not be read is false here and named in Snapshot.unknown_facts.

@@ -33,6 +33,15 @@ const TASK_KEY: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\T
 /// Below the program folder. Only administrators may write it, but everyone may read it.
 pub const SETUP_JOURNAL: &str = r"Setup\journal.txt";
 
+/// Only the portable ZIP has this file.
+const PORTABLE: &str = "portable.txt";
+
+/// The folder of this program, if it came from a portable ZIP.
+fn portable_folder() -> Option<PathBuf> {
+    let folder = std::env::current_exe().ok()?.parent()?.to_owned();
+    folder.join(PORTABLE).is_file().then_some(folder)
+}
+
 /// Reads the live machine with query rights only. Works without elevation.
 pub struct WindowsObserver {
     pub install_dir: PathBuf,
@@ -49,6 +58,36 @@ impl WindowsObserver {
             service_name: "VasleshKonProxy".into(),
             legacy_task_name: "VasleshKon".into(),
         })
+    }
+
+    /// The folder the setup copies the package to.
+    fn app(&self) -> PathBuf {
+        self.install_dir.join("App")
+    }
+
+    /// A portable copy made the installation, so nobody expects it to stay.
+    pub fn portable_installed(&self) -> bool {
+        self.app().join(PORTABLE).is_file()
+    }
+
+    /// Also true for a window from a portable ZIP while nothing is installed.
+    pub fn portable(&self) -> bool {
+        self.portable_installed() || (!self.app().exists() && portable_folder().is_some())
+    }
+
+    /// Where a portable copy keeps its choices while nothing is installed.
+    pub fn portable_config(&self) -> Option<PathBuf> {
+        portable_folder().map(|folder| folder.join("settings.conf"))
+    }
+
+    fn config(&self) -> Fact<Option<String>> {
+        match (
+            read_text(&self.install_dir.join("service.conf"))?,
+            self.portable_config(),
+        ) {
+            (None, Some(saved)) if self.portable() => read_text(&saved),
+            (config, _) => Ok(config),
+        }
     }
 
     fn legacy_task(&self) -> Fact<Option<String>> {
@@ -71,7 +110,7 @@ impl Observer for WindowsObserver {
             expected_exe: exe.to_string_lossy().into_owned(),
             service: proxy_service(&self.service_name),
             exe_present,
-            config: read_text(&self.install_dir.join("service.conf")),
+            config: self.config(),
             hosts: read_text(&self.system_root.join(r"System32\drivers\etc\hosts"))
                 .map(Option::unwrap_or_default),
             dns_rules: dns_rules(),
@@ -619,6 +658,24 @@ fn command_line(pid: u32) -> Fact<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_a_marked_installation_is_portable() {
+        let root = std::env::current_exe()
+            .unwrap()
+            .with_file_name("portable-test");
+        let _ = fs::remove_dir_all(&root);
+        let observer = WindowsObserver {
+            install_dir: root.clone(),
+            ..WindowsObserver::from_env().unwrap()
+        };
+        assert!(!observer.portable(), "this program has no marker");
+        fs::create_dir_all(root.join("App")).unwrap();
+        assert!(!observer.portable());
+        fs::write(root.join("App").join(PORTABLE), "").unwrap();
+        assert!(observer.portable() && observer.portable_installed());
+        fs::remove_dir_all(&root).unwrap();
+    }
 
     /// Stands in for rules, which cannot be created on a development machine.
     /// Installed programs use the same shape: one subkey each, with a DisplayName.

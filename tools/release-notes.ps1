@@ -58,7 +58,9 @@ if ($LASTEXITCODE) { throw 'git-cliff failed.' }
 $($rows -join "`n")
 </table>
 
-**Not sure?** Take **Setup**. **مطمئن نیستید؟** نسخهٔ **Setup** را بگیرید.
+**Not sure?** Take **Setup**. **Portable** needs no installation and removes its changes when you close it.
+
+**مطمئن نیستید؟** نسخهٔ **Setup** را بگیرید. نسخهٔ **Portable** نیازی به نصب ندارد و با بستن برنامه تغییراتش را برمی‌گرداند.
 
 ## What's changed
 

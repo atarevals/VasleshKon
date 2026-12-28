@@ -139,6 +139,16 @@ class StatusController extends ChangeNotifier {
     _refresh();
   }
 
+  /// Connecting sets a portable copy up. Disconnecting or exiting removes it.
+  bool get portable => _snapshot?.portable ?? false;
+
+  /// Nothing is set up, and only Connect is missing.
+  bool get portableIdle =>
+      portable && _snapshot!.phase == Phase.PHASE_NOT_INSTALLED;
+
+  bool get _mustStop =>
+      model.canStop || (portable && (_snapshot?.actions.canRemove ?? false));
+
   void start() {
     if (_snapshot?.actions.canStart ?? false) {
       _act(Command(start: Start()), StatusPhase.starting);
@@ -153,11 +163,11 @@ class StatusController extends ChangeNotifier {
     if (!live || busy || _disposed || previous == _reads) return false;
     bool stopped() =>
         live &&
-        !model.canStop &&
+        !_mustStop &&
         (model.phase == StatusPhase.stopped ||
             model.phase == StatusPhase.notInstalled ||
             model.phase == StatusPhase.repairNeeded);
-    if (!model.canStop) return stopped();
+    if (!_mustStop) return stopped();
     final done = Completer<bool>();
     void check() {
       if (!busy && !done.isCompleted) {
@@ -179,6 +189,7 @@ class StatusController extends ChangeNotifier {
   }
 
   void stop() {
+    if (portable) return remove();
     if (_snapshot?.actions.canStop ?? false) {
       _act(Command(stop: Stop()), StatusPhase.stopping);
     }
@@ -632,7 +643,9 @@ class StatusController extends ChangeNotifier {
     };
     final routes = snapshot.routes;
     return StatusViewModel(
-      phase: (accepted ? _pending!.progress : null) ?? _phaseOf(snapshot.phase),
+      phase:
+          (accepted ? _pending!.progress : null) ??
+          (portableIdle ? StatusPhase.stopped : _phaseOf(snapshot.phase)),
       busy: busy,
       canCancel: canCancel && !testing,
       lines: [for (final line in _lines) entryFor(line)],
@@ -647,7 +660,10 @@ class StatusController extends ChangeNotifier {
       },
       // The draft decides whether setup is possible.
       canSetup: false,
-      canStart: idle && snapshot.actions.canStart,
+      canStart:
+          idle &&
+          (snapshot.actions.canStart ||
+              (portableIdle && snapshot.actions.canApply)),
       canStop: idle && snapshot.actions.canStop,
       selected: services,
       applied: services,

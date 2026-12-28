@@ -98,6 +98,9 @@ function New-Package([string]$bundle, [string]$rust, [string]$runtime, [string]$
         & "$PSScriptRoot/sign.ps1" ($programs | Where-Object { (Get-AuthenticodeSignature $_).Status -eq 'NotSigned' })
     }
 
+    # Makes the app clean up after itself. installers.ps1 leaves it out.
+    [IO.File]::WriteAllText("$app/portable.txt", "This is the portable VasleshKon. Disconnecting or closing the app undoes its Windows changes.`n")
+
     # For the setup, which copies these files and has to notice an incomplete extraction.
     [IO.File]::WriteAllText("$app/MANIFEST.sha256", (@(Get-HashLines $app) -join "`n") + "`n")
 
@@ -155,7 +158,7 @@ function Test-Package([string]$work) {
         if ((Get-FileHash "$out/$path").Hash -ne $hash) { throw "good: wrong hash for $path." }
     }
     if ($lines.Count -ne @(Get-ChildItem $out -Recurse -File).Count) { throw 'good: the manifest misses a file.' }
-    foreach ($file in @('LICENSE', 'THIRD-PARTY-NOTICES.txt', 'README.md', 'VasleshKon.bat') + $runtimeFiles + $programs) {
+    foreach ($file in @('LICENSE', 'THIRD-PARTY-NOTICES.txt', 'README.md', 'VasleshKon.bat', 'portable.txt') + $runtimeFiles + $programs) {
         if (-not (Test-Path "$out/VasleshKon/$file")) { throw "good: $file was not shipped." }
     }
     $listed = @(Get-Content "$out/VasleshKon/MANIFEST.sha256")

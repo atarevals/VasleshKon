@@ -10,6 +10,13 @@ $root = Split-Path $PSScriptRoot
 $release = (New-Item -ItemType Directory "$Output\release").FullName
 Copy-Item "$Output\VasleshKon-$Version-windows-x64.zip" "$release\VasleshKon-Windows-Portable-x64.zip"
 
+# What gets installed is not portable.
+Copy-Item $App "$Output\installed" -Recurse
+$App = "$Output\installed"
+Remove-Item "$App\portable.txt"
+$list = Get-Content "$App\MANIFEST.sha256" | Where-Object { $_ -notlike '*  portable.txt' }
+[IO.File]::WriteAllText("$App\MANIFEST.sha256", ($list -join "`n") + "`n")
+
 $iscc = @($env:ISCC, "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 if (-not $iscc) { throw 'Inno Setup 6 is missing. Install it or set ISCC to the path of ISCC.exe.' }
 $makeappx = Get-Item "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" |
