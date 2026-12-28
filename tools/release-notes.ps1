@@ -43,7 +43,7 @@ $rows = foreach ($package in $packages) {
 }
 $scanHead = if ($env:VT_API_KEY) { '<th>VirusTotal</th>' }
 
-$changes = npx --yes git-cliff@2.14.2 --latest --strip all | Select-Object -Skip 1
+$changes = npx --yes git-cliff@2.14.2 --latest --strip all | Where-Object { $_ -notlike '## *' }
 if ($LASTEXITCODE) { throw 'git-cliff failed.' }
 
 @"
