@@ -19,7 +19,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: |
+      - name: Compare
+        run: |
           for file in Cargo.toml app/pubspec.yaml; do
             grep -qE "^version(: | = \")${GITHUB_REF_NAME#v}\"?$" "$file" || { echo "::error::$file is not at ${GITHUB_REF_NAME#v}"; exit 1; }
           done

@@ -1,4 +1,4 @@
-name: Windows build and tests
+name: Windows
 
 # Builds and tests. It publishes nothing and installs nothing as a service.
 # release.yml calls it with `release`, which signs the programs and keeps the packages.
@@ -20,6 +20,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   FLUTTER_VERSION: '3.50.4'
@@ -55,13 +59,32 @@ jobs:
           $channel = (Select-String -Path rust-toolchain.toml -Pattern '^channel = "(.+)"').Matches[0].Groups[1].Value
           rustup toolchain install "$channel-x86_64-pc-windows-msvc" --profile minimal --component rustfmt,clippy
 
+      # Releases build without caches.
+      - name: Rust cache
+        if: ${{ !inputs.release }}
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Flutter cache
+        id: flutter
+        if: ${{ !inputs.release }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/flutter
+            ~/AppData/Local/Pub/Cache
+          key: flutter-${{ env.FLUTTER_COMMIT }}-${{ env.PROTOC_PLUGIN_VERSION }}-${{ hashFiles('app/pubspec.lock') }}
+
       - name: Flutter at the pinned commit
+        if: steps.flutter.outputs.cache-hit != 'true'
         run: |
           $flutter = "$env:RUNNER_TEMP\flutter"
           git clone --quiet --depth 1 --branch $env:FLUTTER_VERSION https://github.com/flutter/flutter.git $flutter
           $head = git -C $flutter rev-parse HEAD
           if ($head -ne $env:FLUTTER_COMMIT) { throw "Flutter $env:FLUTTER_VERSION is $head, expected $env:FLUTTER_COMMIT" }
-          "$flutter\bin" >> $env:GITHUB_PATH
+
+      - name: Flutter on PATH
+        run: |
+          "$env:RUNNER_TEMP\flutter\bin" >> $env:GITHUB_PATH
           "$env:LOCALAPPDATA\Pub\Cache\bin" >> $env:GITHUB_PATH
 
       - name: protoc with a checked hash
