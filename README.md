@@ -33,6 +33,7 @@
   <a href="#screenshots">Screenshots</a> ·
   <a href="docs/guide.md">Guide</a> ·
   <a href="#build-from-source">Build</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
   <a href="#credits">Credits</a>
 </p>
 
@@ -104,7 +105,7 @@ pwsh -File tools/package.ps1
 
 The script checks the tools, builds everything and writes a ZIP with its SHA-256 list. Add `-Installers` for Setup.exe and the MSIX, which also needs Inno Setup 6.
 
-To publish a version, set it in `Cargo.toml`, `Cargo.lock` and `app/pubspec.yaml`, then push a tag such as `v3.0.0-beta.2`. GitHub Actions tests, builds, signs and releases it. A tag with a suffix becomes a pre-release.
+[AGENTS.md](AGENTS.md) explains the code, commits and releases. [CONTRIBUTING.md](CONTRIBUTING.md) is the place to start if you want to help.
 
 | Folder | What it holds |
 | --- | --- |
