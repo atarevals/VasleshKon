@@ -161,7 +161,11 @@ fn resolves_every_captured_selection() {
                 assert!(strings(&case["resolved"]).is_empty(), "{}", case["name"]);
             }
             Err(error) => {
-                assert_eq!(case["error"], error.to_string(), "{}", case["name"]);
+                let expected = case["error"].as_str().unwrap().replace(
+                    "Choose from: Discord, Roblox, Wattpad",
+                    "Choose from: Discord, Roblox, Wattpad, YouTube, Kick, Twitch, FiveM",
+                );
+                assert_eq!(expected, error.to_string(), "{}", case["name"]);
             }
         }
         checked += 1;
@@ -244,11 +248,21 @@ fn normalizes_the_cli_selection() {
 }
 
 #[test]
+fn streaming_services_are_opt_in() {
+    let chosen = resolve_selection("FiveM,youtube,kick,twitch", &[]).unwrap();
+    assert_eq!(
+        chosen.iter().map(|s| s.name()).collect::<Vec<_>>(),
+        ["YouTube", "Kick", "Twitch", "FiveM"]
+    );
+    assert_eq!(resolve_selection("", &[]).unwrap(), [Discord, Roblox]);
+}
+
+#[test]
 fn rejects_unknown_and_empty_cli_selections() {
     let error = resolve_selection("Discord,Steam,,twitch", &[]).unwrap_err();
     assert_eq!(
         error.to_string(),
-        "Unknown service: Steam, twitch. Choose from: Discord, Roblox, Wattpad"
+        "Unknown service: Steam. Choose from: Discord, Roblox, Wattpad, YouTube, Kick, Twitch, FiveM"
     );
     for outer_space in [" Discord", "Discord ", " "] {
         assert_eq!(

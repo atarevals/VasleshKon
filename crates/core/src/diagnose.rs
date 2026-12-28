@@ -16,6 +16,50 @@ use crate::status::{
     BridgeState, Facts, Startup, conflicting, evaluate, port_blocker, process_label,
 };
 
+/// Only count explicit ping replies. Voice transport statistics can use a
+/// timeout sentinel when the client has no round-trip measurement yet.
+pub fn voice_report(log: &str) -> Option<String> {
+    let (mut sent, mut timeouts) = (0, 0);
+    let mut replies = Vec::new();
+    for line in log.lines() {
+        if line.contains("Sending ping to ") {
+            sent += 1;
+        } else if line.contains("Ping timeout from: ") {
+            timeouts += 1;
+        } else if line.contains("Ping received from ")
+            && let Some((_, value)) = line.rsplit_once(", rtt: ")
+            && let Ok(ms) = value.trim().parse::<u32>()
+        {
+            replies.push(ms);
+        }
+    }
+    if replies.is_empty() && sent == 0 && timeouts == 0 {
+        return None;
+    }
+    replies.sort_unstable();
+    let n = replies.len();
+    let timing = if n == 0 {
+        "no RTT samples".to_string()
+    } else {
+        let median = u32::midpoint(replies[(n - 1) / 2], replies[n / 2]);
+        format!(
+            "min/median/max {}/{median}/{} ms",
+            replies[0],
+            replies[n - 1]
+        )
+    };
+    Some(format!(
+        "[i] Discord voice log (recent history, all endpoints): {sent} probes, {n} replies, {timeouts} timeouts, {timing}"
+    ))
+}
+
+/// The status alone is not enough. Reject error pages and truncated public PNGs.
+pub fn avatar_ok(status: u16, body: &[u8]) -> bool {
+    status == 200
+        && body.starts_with(b"\x89PNG\r\n\x1a\n")
+        && body.ends_with(b"\0\0\0\0IEND\xaeB`\x82")
+}
+
 const BRIDGE: &str = "http://127.0.0.1:44380/";
 const UPDATE_HOST: &str = "updates.discord.com";
 const TRACE_ADDRESSES: [Ipv4Addr; 2] = [Ipv4Addr::new(1, 1, 1, 1), Ipv4Addr::new(1, 0, 0, 1)];
@@ -40,6 +84,14 @@ const WITHOUT_OOB: [Method; 13] = [
 /// The host whose methods are compared, and every host that then has to answer.
 fn hosts(service: Service) -> &'static [&'static str] {
     match service {
+        Service::YouTube => &["www.youtube.com", "i.ytimg.com", "youtubei.googleapis.com"],
+        Service::Kick => &["kick.com", "api.kick.com", "files.kick.com"],
+        Service::Twitch => &["www.twitch.tv", "gql.twitch.tv", "usher.ttvnw.net"],
+        Service::FiveM => &[
+            "fivem.net",
+            "servers-frontend.fivem.net",
+            "runtime.fivem.net",
+        ],
         Service::Discord => &[
             "discord.com",
             "updates.discord.com",
@@ -50,6 +102,46 @@ fn hosts(service: Service) -> &'static [&'static str] {
         ],
         Service::Roblox => &["www.roblox.com", "auth.roblox.com", "gamejoin.roblox.com"],
         Service::Wattpad => &["www.wattpad.com", "api.wattpad.com", "img.wattpad.com"],
+    }
+}
+
+/// The same unsigned object request returns 403 both for normal access control
+/// and for a regional refusal. Never treat a generic failure as a location block.
+pub fn attachment_restricted((status, body): &(u16, Vec<u8>)) -> bool {
+    *status == 403
+        && String::from_utf8_lossy(body)
+            .to_ascii_lowercase()
+            .contains("not available in your location")
+}
+
+pub fn attachment_route_usable(response: &(u16, Vec<u8>)) -> bool {
+    let (status, body) = response;
+    let xml = String::from_utf8_lossy(body);
+    *status == 403
+        && !attachment_restricted(response)
+        && xml.contains("<Code>AccessDenied</Code>")
+        && xml.contains("Anonymous caller does not have storage.objects.get access")
+}
+
+/// The check never sends a file or a signed URL. An anonymous 403 alone is normal.
+pub fn attachment_report(reply: Option<(u16, Vec<u8>)>) -> (&'static str, bool) {
+    match reply {
+        Some(ref response) if attachment_restricted(response) => (
+            "[!] Discord uploads may fail. Google Storage says the service is unavailable in your location. Try a different network.",
+            true,
+        ),
+        Some((429 | 500..=599, _)) => (
+            "[!] The Discord attachment server is busy or unavailable. Try again later.",
+            true,
+        ),
+        Some(_) => (
+            "[i] Discord attachment server responded. No file was uploaded.",
+            false,
+        ),
+        None => (
+            "[!] Could not reach the Discord attachment server. Check your connection and try again.",
+            true,
+        ),
     }
 }
 

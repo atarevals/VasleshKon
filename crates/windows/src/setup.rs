@@ -962,7 +962,7 @@ impl Carrier<'_> {
     }
 
     fn route_hosts(&self) -> io::Result<()> {
-        let services = &self.request.config.services;
+        let services = &Service::connected(&self.request.config.services);
         let names: Vec<_> = services.iter().map(|service| service.name()).collect();
         self.ui
             .heading(&format!("Routing: {}", names.join(" and ")));
@@ -1045,7 +1045,7 @@ impl Carrier<'_> {
 
     fn route_dns(&self) -> io::Result<()> {
         self.ui.heading("Service DNS rules");
-        let services = &self.request.config.services;
+        let services = &Service::connected(&self.request.config.services);
         let system = &dns_policy::Windows;
         let number = (random() % 1_000_000) as u32;
         let works = dns_policy::set_rules(system, services)

@@ -263,16 +263,28 @@ class Service extends $pb.ProtobufEnum {
       Service._(2, _omitEnumNames ? '' : 'SERVICE_ROBLOX');
   static const Service SERVICE_WATTPAD =
       Service._(3, _omitEnumNames ? '' : 'SERVICE_WATTPAD');
+  static const Service SERVICE_YOUTUBE =
+      Service._(4, _omitEnumNames ? '' : 'SERVICE_YOUTUBE');
+  static const Service SERVICE_KICK =
+      Service._(5, _omitEnumNames ? '' : 'SERVICE_KICK');
+  static const Service SERVICE_TWITCH =
+      Service._(6, _omitEnumNames ? '' : 'SERVICE_TWITCH');
+  static const Service SERVICE_FIVEM =
+      Service._(7, _omitEnumNames ? '' : 'SERVICE_FIVEM');
 
   static const $core.List<Service> values = <Service>[
     SERVICE_UNSPECIFIED,
     SERVICE_DISCORD,
     SERVICE_ROBLOX,
     SERVICE_WATTPAD,
+    SERVICE_YOUTUBE,
+    SERVICE_KICK,
+    SERVICE_TWITCH,
+    SERVICE_FIVEM,
   ];
 
   static final $core.List<Service?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 3);
+      $pb.ProtobufEnum.$_initByValueList(values, 7);
   static Service? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

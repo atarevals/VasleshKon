@@ -168,13 +168,19 @@ const Service$json = {
     {'1': 'SERVICE_DISCORD', '2': 1},
     {'1': 'SERVICE_ROBLOX', '2': 2},
     {'1': 'SERVICE_WATTPAD', '2': 3},
+    {'1': 'SERVICE_YOUTUBE', '2': 4},
+    {'1': 'SERVICE_KICK', '2': 5},
+    {'1': 'SERVICE_TWITCH', '2': 6},
+    {'1': 'SERVICE_FIVEM', '2': 7},
   ],
 };
 
 /// Descriptor for `Service`. Decode as a `google.protobuf.EnumDescriptorProto`.
 final $typed_data.Uint8List serviceDescriptor = $convert.base64Decode(
     'CgdTZXJ2aWNlEhcKE1NFUlZJQ0VfVU5TUEVDSUZJRUQQABITCg9TRVJWSUNFX0RJU0NPUkQQAR'
-    'ISCg5TRVJWSUNFX1JPQkxPWBACEhMKD1NFUlZJQ0VfV0FUVFBBRBAD');
+    'ISCg5TRVJWSUNFX1JPQkxPWBACEhMKD1NFUlZJQ0VfV0FUVFBBRBADEhMKD1NFUlZJQ0VfWU9V'
+    'VFVCRRAEEhAKDFNFUlZJQ0VfS0lDSxAFEhIKDlNFUlZJQ0VfVFdJVENIEAYSEQoNU0VSVklDRV'
+    '9GSVZFTRAH');
 
 @$core.Deprecated('Use startupDescriptor instead')
 const Startup$json = {

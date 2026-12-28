@@ -85,6 +85,12 @@ pub fn rule_for(services: &[Service]) -> Rule {
         .iter()
         .flat_map(|service| service.zones())
         .flat_map(|zone| [(*zone).to_owned(), format!(".{zone}")])
+        .chain(
+            services
+                .iter()
+                .flat_map(|s| s.exact_names())
+                .map(|name| (*name).to_owned()),
+        )
         .collect();
     let names: Vec<_> = services.iter().map(|service| service.name()).collect();
     Rule {

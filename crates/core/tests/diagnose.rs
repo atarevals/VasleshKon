@@ -10,8 +10,49 @@ use vk_core::services::Service;
 use vk_core::session::Probe;
 use vk_core::status::{Facts, Listener, Process, ProxyService, Unreadable};
 
+#[test]
+fn voice_timeouts_are_not_latency_samples() {
+    let stats=voice_report("Sending ping to example, seq: 1\nPing timeout from: example, seq: 1\nPing received from example, seq: 2, rtt: 61\nPing received from example, seq: 3, rtt: 72\nPing received from example, seq: 4, rtt: 64\n").unwrap();
+    assert!(stats.contains("3 replies"));
+    assert!(stats.contains("1 timeouts"));
+    assert!(stats.contains("61/64/72 ms"));
+    assert!(!stats.contains("example"));
+    assert!(
+        voice_report("Ping timeout from: example, seq: 1")
+            .unwrap()
+            .contains("no RTT")
+    );
+    assert!(voice_report("Transport stats for user: 1, rtt: 5000").is_none());
+}
+
+#[test]
+fn media_check_rejects_error_pages_and_incomplete_images() {
+    let png = b"\x89PNG\r\n\x1a\n...\0\0\0\0IEND\xaeB`\x82";
+    assert!(avatar_ok(200, png));
+    assert!(!avatar_ok(200, &png[..10]));
+    assert!(!avatar_ok(200, b"access denied"));
+    assert!(!avatar_ok(401, png));
+}
+
 const SERVER: Ipv4Addr = Ipv4Addr::new(162, 159, 128, 233);
 const SECOND: Ipv4Addr = Ipv4Addr::new(162, 159, 135, 232);
+
+#[test]
+fn the_attachment_route_needs_positive_evidence_at_both_ends() {
+    let blocked = (
+        403,
+        b"<Error><Details>This service is not available in your location</Details></Error>"
+            .to_vec(),
+    );
+    let normal = (403, b"<Error><Code>AccessDenied</Code><Details>Anonymous caller does not have storage.objects.get access</Details></Error>".to_vec());
+    assert!(attachment_restricted(&blocked));
+    assert!(!attachment_restricted(&normal));
+    assert!(attachment_route_usable(&normal));
+    assert!(!attachment_route_usable(&blocked));
+    assert!(!attachment_route_usable(&(403, b"Access denied".to_vec())));
+    assert!(!attachment_route_usable(&(200, b"login".to_vec())));
+    assert!(!attachment_route_usable(&(500, normal.1)));
+}
 
 type Probes = Box<dyn Fn(&str, Ipv4Addr, Method, Tls) -> Probe>;
 

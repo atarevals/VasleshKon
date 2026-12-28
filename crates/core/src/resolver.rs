@@ -6,7 +6,7 @@ use std::time::Duration;
 
 use crate::config::Dns;
 use crate::methods::is_update_host;
-use crate::services::Service;
+use crate::services::{DISCORD_UPLOAD, Service};
 
 pub const TYPE_A: u16 = 1;
 
@@ -222,34 +222,18 @@ pub fn embedded_address(host: &str) -> Option<Ipv4Addr> {
     Some(Ipv4Addr::from(ip)).filter(|&ip| is_routable(ip))
 }
 
-fn service_of(host: &str) -> Service {
-    if in_zone(host, "wattpad.com") {
-        Service::Wattpad
-    } else if host.ends_with("blox.com") {
-        Service::Roblox
-    } else {
-        Service::Discord
-    }
-}
-
 fn in_zone(host: &str, zone: &str) -> bool {
     host.strip_suffix(zone)
         .is_some_and(|rest| rest.is_empty() || rest.ends_with('.'))
 }
 
-/// Whether a lower-case host belongs to a selected service. Wider than `Service::zones`:
-/// the original also accepts all of blox.com and one legacy upload host.
+/// Whether a lower-case host belongs to a selected service.
 pub fn is_allowed(host: &str, services: &[Service]) -> bool {
-    const EXTRA: [&str; 2] = [
-        "blox.com",
-        "discord-attachments-uploads-prd.storage.googleapis.com",
-    ];
-    Service::ALL
-        .into_iter()
-        .flat_map(Service::zones)
-        .chain(&EXTRA)
-        .any(|zone| in_zone(host, zone))
-        && services.contains(&service_of(host))
+    services.iter().any(|service| {
+        service.exact_names().contains(&host)
+            || service.zones().iter().any(|zone| in_zone(host, zone))
+            || (*service == Service::Roblox && in_zone(host, "blox.com"))
+    })
 }
 
 /// Answers one query of the local listener. `None` means the packet is ignored.
@@ -411,27 +395,35 @@ impl DnsState {
         network: u64,
         now: Duration,
     ) -> Option<Vec<Ipv4Addr>> {
+        if network != self.network {
+            return None;
+        }
         if let Some((winner, answer)) = reply {
             self.winner = winner;
-            // A negative answer is passed on but not cached.
-            if answer.ips.is_empty() {
+            if answer.ips.is_empty() || (host == DISCORD_UPLOAD && answer.ttl == 0) {
+                // A negative refresh must not leave the old entry marked as refreshing forever.
+                if self
+                    .entries
+                    .get(host)
+                    .is_some_and(|entry| entry.expires <= now)
+                {
+                    self.entries.remove(host);
+                }
                 return Some(answer.ips);
             }
-            if network == self.network {
-                let lifetime = Duration::from_secs(answer.ttl.clamp(60, 1800).into());
-                let entry = Entry {
-                    ips: answer.ips.clone(),
-                    expires: now + lifetime,
-                    refreshing: false,
-                };
-                self.entries.insert(host.to_owned(), entry);
-                return Some(answer.ips);
-            }
+            let lifetime = Duration::from_secs(answer.ttl.clamp(60, 1800).into());
+            let entry = Entry {
+                ips: answer.ips.clone(),
+                expires: now + lifetime,
+                refreshing: false,
+            };
+            self.entries.insert(host.to_owned(), entry);
+            return Some(answer.ips);
         }
         if let Some(entry) = self.entries.get_mut(host) {
             entry.refreshing = false;
         }
-        (service_of(host) == Service::Discord && !is_voice_host(host))
+        (is_allowed(host, &[Service::Discord]) && !is_voice_host(host) && host != DISCORD_UPLOAD)
             .then(|| DISCORD_FALLBACK.to_vec())
     }
 

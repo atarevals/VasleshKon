@@ -9,7 +9,7 @@ use vk_wire::{catalog, from_draft, to_draft_state, to_line, to_log_view, to_ques
 #[test]
 fn the_catalog_lists_every_choice_in_order() {
     let catalog = catalog();
-    assert_eq!(catalog.services, [1, 2, 3]);
+    assert_eq!(catalog.services, [1, 2, 3, 4, 5, 6, 7]);
     assert_eq!(catalog.modes.len(), 20);
     assert_eq!(catalog.modes[..2], ["auto", "splitsni"]);
     assert_eq!(
@@ -27,7 +27,7 @@ fn a_draft_names_only_known_services() {
     draft.services = vec![2, 1, 2];
     let core = from_draft(draft.clone()).unwrap();
     assert_eq!(core.services, [Service::Roblox, Service::Discord]);
-    for bad in [0, 4, -1] {
+    for bad in [0, 8, -1] {
         draft.services = vec![1, bad];
         assert_eq!(from_draft(draft.clone()), None, "{bad}");
     }

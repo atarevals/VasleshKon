@@ -161,14 +161,33 @@ fn foreign() -> Rule {
 }
 
 #[test]
-fn the_rule_is_the_original_one_and_foreign_rules_stay() {
+fn only_discord_selects_the_exact_attachment_host() {
+    let host = "discord-attachments-uploads-prd.storage.googleapis.com";
+    let rule = rule_for(&[Service::Discord]);
+    assert!(rule.namespaces.iter().any(|name| name == host));
+    assert!(
+        !rule
+            .namespaces
+            .iter()
+            .any(|name| name.ends_with("googleapis.com") && name != host)
+    );
+    assert!(
+        !rule_for(&[Service::Roblox])
+            .namespaces
+            .iter()
+            .any(|name| name == host)
+    );
+}
+
+#[test]
+fn the_rule_includes_exact_names_and_foreign_rules_stay() {
     let rule = rule_for(&[Service::Discord, Service::Roblox]);
     assert_eq!(rule.comment, "VasleshKon");
     assert_eq!(rule.display_name, "VasleshKon:Discord,Roblox");
     assert_eq!(rule.servers, ["127.53.53.53"]);
     assert_eq!(rule.namespaces[..2], ["discord.com", ".discord.com"]);
     let zones = Service::Discord.zones().len() + Service::Roblox.zones().len();
-    assert_eq!(rule.namespaces.len(), 2 * zones);
+    assert_eq!(rule.namespaces.len(), 2 * zones + 1);
 
     let fake = Fake::new(Vec::new());
     fake.0.borrow_mut().rules.push(foreign());

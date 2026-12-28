@@ -126,7 +126,11 @@ fn every_enum_variant_maps() {
         [
             v1::Service::Discord,
             v1::Service::Roblox,
-            v1::Service::Wattpad
+            v1::Service::Wattpad,
+            v1::Service::Youtube,
+            v1::Service::Kick,
+            v1::Service::Twitch,
+            v1::Service::Fivem
         ]
     );
 }

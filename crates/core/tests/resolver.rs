@@ -169,10 +169,24 @@ fn scope_follows_the_selected_services() {
         "blox.com",
         "discord-attachments-uploads-prd.storage.googleapis.com",
         "img.wattpad.com",
+        "r1.example.googlevideo.com",
+        "youtubei.googleapis.com",
+        "usher.ttvnw.net",
+        "api.kick.com",
+        "servers-frontend.fivem.net",
     ] {
         assert!(is_allowed(host, &all), "{host}");
     }
-    for host in ["notdiscord.com", "discord.com.evil.net", "googleapis.com"] {
+    for host in [
+        "notdiscord.com",
+        "discord.com.evil.net",
+        "googleapis.com",
+        "mail.google.com",
+        "fake.youtubei.googleapis.com",
+        "notkick.com",
+        "twitch.tv.invalid",
+        "other.cfx.re",
+    ] {
         assert!(!is_allowed(host, &all), "{host}");
     }
     assert!(!is_allowed("www.roblox.com", &[Service::Discord]));
@@ -218,6 +232,54 @@ fn local_answers_loop_back_except_for_voice() {
 }
 
 #[test]
+fn discord_uploads_use_only_the_dedicated_host_and_never_discord_edge_ips() {
+    let host = "discord-attachments-uploads-prd.storage.googleapis.com";
+    let discord = [Service::Discord];
+    assert!(Service::Discord.domains().contains(&host));
+    assert!(is_allowed(host, &discord));
+    assert!(!is_allowed(host, &[Service::Roblox]));
+    for other in [
+        "storage.googleapis.com",
+        "example.storage.googleapis.com",
+        &format!("other.{host}"),
+    ] {
+        assert!(!is_allowed(other, &discord));
+    }
+    let mut state = DnsState::new(Dns::Auto);
+    assert_eq!(state.finish(host, None, 0, at(0)), None);
+}
+
+#[test]
+fn failed_upload_route_discovery_does_not_pin_a_denied_route() {
+    let host = vk_core::services::DISCORD_UPLOAD;
+    let mut state = DnsState::new(Dns::Auto);
+    let response = state.finish(host, Some((0, answer(0, &[PUBLIC]))), 0, at(0));
+    assert_eq!(response, Some(vec![ip(PUBLIC)]));
+    assert_eq!(state.plan(host, at(1)), Plan::Query);
+}
+
+#[test]
+fn negative_refresh_cannot_pin_an_expired_gateway_forever() {
+    let host = "gateway.discord.gg";
+    let mut state = DnsState::new(Dns::Auto);
+    state.finish(host, Some((0, answer(60, &[PUBLIC]))), 0, at(0));
+    assert!(matches!(state.plan(host, at(60)), Plan::UseAndRefresh(_)));
+    state.finish(host, Some((0, answer(60, &[]))), 0, at(61));
+    assert_eq!(state.plan(host, at(62)), Plan::Query);
+}
+
+#[test]
+fn old_network_replies_cannot_change_resolver_or_interrupt_a_new_refresh() {
+    let mut state = DnsState::new(Dns::Auto);
+    state.network_changed();
+    state.finish(VOICE, Some((0, answer(60, &[PUBLIC]))), 1, at(0));
+    assert!(matches!(state.plan(VOICE, at(60)), Plan::UseAndRefresh(_)));
+    state.finish(VOICE, Some((8, answer(60, &[PUBLIC]))), 0, at(61));
+    assert_eq!(state.resolver_order()[0], 0);
+    assert!(matches!(state.plan(VOICE, at(62)), Plan::Use(_)));
+}
+
+#[test]
 fn lifetimes_are_clamped_and_stale_entries_refresh_once() {
     for (ttl, lifetime) in [(0, 60), (59, 60), (300, 300), (86_400, 1800)] {
         let mut state = DnsState::new(Dns::Auto);
@@ -255,6 +317,14 @@ fn silence_falls_back_for_discord_but_a_negative_answer_does_not() {
     assert_eq!(state.finish(VOICE, None, 0, at(0)), None);
     assert_eq!(state.finish("www.roblox.com", None, 0, at(0)), None);
 
+    for host in [
+        "www.youtube.com",
+        "api.kick.com",
+        "usher.ttvnw.net",
+        "servers-frontend.fivem.net",
+    ] {
+        assert_eq!(state.finish(host, None, 0, at(0)), None);
+    }
     let negative = state.finish("discord.com", Some((0, answer(300, &[]))), 0, at(0));
     assert_eq!(negative, Some(Vec::new()));
     assert_eq!(state.plan("discord.com", at(0)), Plan::Query);

@@ -70,6 +70,10 @@ pub(crate) fn to_service(service: Service) -> v1::Service {
         Service::Discord => v1::Service::Discord,
         Service::Roblox => v1::Service::Roblox,
         Service::Wattpad => v1::Service::Wattpad,
+        Service::YouTube => v1::Service::Youtube,
+        Service::Kick => v1::Service::Kick,
+        Service::Twitch => v1::Service::Twitch,
+        Service::FiveM => v1::Service::Fivem,
     }
 }
 

@@ -715,6 +715,10 @@ pub enum Service {
     Discord = 1,
     Roblox = 2,
     Wattpad = 3,
+    Youtube = 4,
+    Kick = 5,
+    Twitch = 6,
+    Fivem = 7,
 }
 impl Service {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -727,6 +731,10 @@ impl Service {
             Self::Discord => "SERVICE_DISCORD",
             Self::Roblox => "SERVICE_ROBLOX",
             Self::Wattpad => "SERVICE_WATTPAD",
+            Self::Youtube => "SERVICE_YOUTUBE",
+            Self::Kick => "SERVICE_KICK",
+            Self::Twitch => "SERVICE_TWITCH",
+            Self::Fivem => "SERVICE_FIVEM",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -736,6 +744,10 @@ impl Service {
             "SERVICE_DISCORD" => Some(Self::Discord),
             "SERVICE_ROBLOX" => Some(Self::Roblox),
             "SERVICE_WATTPAD" => Some(Self::Wattpad),
+            "SERVICE_YOUTUBE" => Some(Self::Youtube),
+            "SERVICE_KICK" => Some(Self::Kick),
+            "SERVICE_TWITCH" => Some(Self::Twitch),
+            "SERVICE_FIVEM" => Some(Self::Fivem),
             _ => None,
         }
     }
