@@ -1,0 +1,23 @@
+[package]
+name = "vk-client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "vk_client"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+prost.workspace = true
+serde_json.workspace = true
+vk-core.workspace = true
+vk-wire.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+vk-windows.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,398 @@
+[
+    {
+        "after":  "status-fresh",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[],\"hosts\":false,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":false,\"taskexists\":false,\"taskproblem\":\"\",\"mode\":\"\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[],\"hosts\":false,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":false,\"taskexists\":false,\"taskproblem\":\"\",\"mode\":\"\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "install",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "status-installed",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "status-installed, ordinary user",
+        "result":  {
+                       "elevated":  false,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "DNS rule with comment \u0027VasleshKon\u0027",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":true,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  false,
+                       "mismatches":  [
+                                          "dns: original Boolean false, rust Boolean true"
+                                      ]
+                   },
+        "expected":  "dns: original Boolean false, rust Boolean true"
+    },
+    {
+        "after":  "DNS rule with comment \u0027VasleshKon\u0027, ordinary user",
+        "result":  {
+                       "elevated":  false,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":true,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  false,
+                       "mismatches":  [
+                                          "dns: original Boolean false, rust Boolean true"
+                                      ]
+                   },
+        "expected":  "dns: original Boolean false, rust Boolean true"
+    },
+    {
+        "after":  "DNS rule with comment \u0027someone else\u0027",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "DNS rules removed",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "install-again",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "stop",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "status-stopped",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "start",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "stop-for-conflict",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "status-port-busy",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"powershell (PID <PID>)\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"powershell (PID <PID>)\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "install-port-busy",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"powershell (PID <PID>)\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"powershell (PID <PID>)\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "start-after-conflict",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "uninstall",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[],\"hosts\":false,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":false,\"taskexists\":false,\"taskproblem\":\"\",\"mode\":\"\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[],\"hosts\":false,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":false,\"taskexists\":false,\"taskproblem\":\"\",\"mode\":\"\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    },
+    {
+        "after":  "status-removed",
+        "result":  {
+                       "elevated":  true,
+                       "original":  {
+                                        "exitCode":  0,
+                                        "stdout":  "{\"services\":[],\"hosts\":false,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":false,\"taskexists\":false,\"taskproblem\":\"\",\"mode\":\"\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                                        "stderr":  ""
+                                    },
+                       "rust":  {
+                                    "exitCode":  0,
+                                    "stdout":  "{\"services\":[],\"hosts\":false,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":false,\"taskexists\":false,\"taskproblem\":\"\",\"mode\":\"\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\n",
+                                    "stderr":  ""
+                                },
+                       "fields":  17,
+                       "sameText":  true,
+                       "mismatches":  [
+
+                                      ]
+                   },
+        "expected":  ""
+    }
+]

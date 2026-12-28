@@ -1,0 +1,1263 @@
+{
+    "environment":  {
+                        "os":  "10.0.28000.0",
+                        "edition":  "Microsoft Windows 11 Enterprise",
+                        "powershell":  "5.1.28000.3779",
+                        "is64Bit":  true,
+                        "elevated":  true,
+                        "user":  "<MACHINE-SID>-504",
+                        "adaptersUp":  0
+                    },
+    "before":  {
+                   "service":  {
+
+                               },
+                   "tasks":  [
+
+                             ],
+                   "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+                   "hostsBackup":  false,
+                   "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                   "nrpt":  [
+
+                            ],
+                   "acl":  {
+                               "install":  null,
+                               "data":  null,
+                               "exe":  null,
+                               "config":  null
+                           },
+                   "config":  {
+
+                              },
+                   "installedFiles":  [
+
+                                      ],
+                   "appFiles":  [
+                                    ".gitattributes",
+                                    ".gitignore",
+                                    "CHANGELOG.md",
+                                    "HOW-IT-WORKS.md",
+                                    "README.md",
+                                    "VasleshKon.bat",
+                                    "VasleshKon.ico",
+                                    "VasleshKon.ps1",
+                                    "VasleshKon-gui.ps1",
+                                    "VasleshKon-proxy.cs",
+                                    "VasleshKon-proxy.ps1",
+                                    "VasleshKon-service.cs",
+                                    "VasleshKon-service-install.ps1"
+                                ],
+                   "processes":  [
+
+                                 ],
+                   "tcp":  [
+
+                           ],
+                   "udp":  [
+
+                           ]
+               },
+    "steps":  [
+                  {
+                      "name":  "status-fresh",
+                      "arguments":  "-Action statusjson",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  7717,
+                      "stdout":  "{\"services\":[],\"hosts\":false,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":false,\"taskexists\":false,\"taskproblem\":\"\",\"mode\":\"\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                      "stderr":  "",
+                      "json":  {
+                                   "services":  [
+
+                                                ],
+                                   "hosts":  false,
+                                   "dns":  false,
+                                   "sysdns":  false,
+                                   "proxy":  false,
+                                   "portbusy":  "",
+                                   "task":  false,
+                                   "taskexists":  false,
+                                   "taskproblem":  "",
+                                   "mode":  "",
+                                   "learned":  "",
+                                   "dnspref":  "auto",
+                                   "bridge":  false,
+                                   "bridgeset":  "on",
+                                   "tray":  "on",
+                                   "loglevel":  "normal",
+                                   "conflicts":  [
+
+                                                 ]
+                               },
+                      "after":  {
+                                    "service":  {
+
+                                                },
+                                    "tasks":  [
+
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+                                    "hostsBackup":  false,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  null,
+                                                "data":  null,
+                                                "exe":  null,
+                                                "config":  null
+                                            },
+                                    "config":  {
+
+                                               },
+                                    "installedFiles":  [
+
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+
+                                                  ],
+                                    "tcp":  [
+
+                                            ],
+                                    "udp":  [
+
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "install",
+                      "arguments":  "-Action install -NoPrompt",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  15089,
+                      "stdout":  "# Checks\n[+] No conflicting apps found.\n# Windows service\n[+] Windows background service running.\n[+] Windows service installed and set to start automatically.\n# Routing: Discord and Roblox\n[+] Routed 104 addresses.\n# Service DNS rules\n[i] DNS rules are unavailable on this PC. Using hosts entries.\n[i] System DNS left unchanged. You can enable Cloudflare in Settings.\n# Apps\n[i] Discord app not found. Open it manually if installed, or use the browser version.\n[+] Roblox is ready to open.\n[+] Installation complete.\n",
+                      "stderr":  "",
+                      "json":  null,
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Running",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  0
+                                                      },
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  44380,
+                                                    "process":  "VasleshKon-service"
+                                                },
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  443,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ],
+                                    "udp":  [
+                                                {
+                                                    "address":  "127.53.53.53",
+                                                    "port":  53,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "status-installed",
+                      "arguments":  "-Action statusjson",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  5840,
+                      "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":true,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":true,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                      "stderr":  "",
+                      "json":  {
+                                   "services":  [
+                                                    "Discord",
+                                                    "Roblox"
+                                                ],
+                                   "hosts":  true,
+                                   "dns":  false,
+                                   "sysdns":  false,
+                                   "proxy":  true,
+                                   "portbusy":  "",
+                                   "task":  true,
+                                   "taskexists":  true,
+                                   "taskproblem":  "",
+                                   "mode":  "auto",
+                                   "learned":  "",
+                                   "dnspref":  "auto",
+                                   "bridge":  true,
+                                   "bridgeset":  "on",
+                                   "tray":  "on",
+                                   "loglevel":  "normal",
+                                   "conflicts":  [
+
+                                                 ]
+                               },
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Running",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  0
+                                                      },
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  44380,
+                                                    "process":  "VasleshKon-service"
+                                                },
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  443,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ],
+                                    "udp":  [
+                                                {
+                                                    "address":  "127.53.53.53",
+                                                    "port":  53,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "install-again",
+                      "arguments":  "-Action install -NoPrompt",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  14037,
+                      "stdout":  "# Checks\n[+] No conflicting apps found.\n# Windows service\n[+] Windows background service running.\n[+] Windows service installed and set to start automatically.\n# Routing: Discord and Roblox\n[+] The hosts entries are already correct. No changes needed.\n# Service DNS rules\n[i] DNS rules are unavailable on this PC. Using hosts entries.\n[i] System DNS left unchanged. You can enable Cloudflare in Settings.\n# Apps\n[i] Discord app not found. Open it manually if installed, or use the browser version.\n[+] Roblox is ready to open.\n[+] Installation complete.\n",
+                      "stderr":  "",
+                      "json":  null,
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Running",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  0
+                                                      },
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  44380,
+                                                    "process":  "VasleshKon-service"
+                                                },
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  443,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ],
+                                    "udp":  [
+                                                {
+                                                    "address":  "127.53.53.53",
+                                                    "port":  53,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "stop",
+                      "arguments":  "-Action stop",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  3675,
+                      "stdout":  "# Stopping\n[+] Proxy stopped.\n[i] Discord, Roblox and Wattpad cannot connect while the proxy is stopped. Click Start.\n",
+                      "stderr":  "",
+                      "json":  null,
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Stopped",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+
+                                            ],
+                                    "udp":  [
+
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "status-stopped",
+                      "arguments":  "-Action statusjson",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  4159,
+                      "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                      "stderr":  "",
+                      "json":  {
+                                   "services":  [
+                                                    "Discord",
+                                                    "Roblox"
+                                                ],
+                                   "hosts":  true,
+                                   "dns":  false,
+                                   "sysdns":  false,
+                                   "proxy":  false,
+                                   "portbusy":  "",
+                                   "task":  true,
+                                   "taskexists":  true,
+                                   "taskproblem":  "",
+                                   "mode":  "auto",
+                                   "learned":  "",
+                                   "dnspref":  "auto",
+                                   "bridge":  false,
+                                   "bridgeset":  "on",
+                                   "tray":  "on",
+                                   "loglevel":  "normal",
+                                   "conflicts":  [
+
+                                                 ]
+                               },
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Stopped",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+
+                                            ],
+                                    "udp":  [
+
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "start",
+                      "arguments":  "-Action start",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  5546,
+                      "stdout":  "# Starting\n[+] Windows background service running.\n[i] Discord app not found. Open it manually if installed, or use the browser version.\n[+] Roblox is ready to open.\n",
+                      "stderr":  "",
+                      "json":  null,
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Running",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  0
+                                                      },
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  44380,
+                                                    "process":  "VasleshKon-service"
+                                                },
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  443,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ],
+                                    "udp":  [
+                                                {
+                                                    "address":  "127.53.53.53",
+                                                    "port":  53,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "stop-for-conflict",
+                      "arguments":  "-Action stop",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  3843,
+                      "stdout":  "# Stopping\n[+] Proxy stopped.\n[i] Discord, Roblox and Wattpad cannot connect while the proxy is stopped. Click Start.\n",
+                      "stderr":  "",
+                      "json":  null,
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Stopped",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+
+                                            ],
+                                    "udp":  [
+
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "status-port-busy",
+                      "arguments":  "-Action statusjson",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  3968,
+                      "stdout":  "{\"services\":[\"Discord\",\"Roblox\"],\"hosts\":true,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"powershell (PID <PID>)\",\"task\":true,\"taskexists\":true,\"taskproblem\":\"\",\"mode\":\"auto\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                      "stderr":  "",
+                      "json":  {
+                                   "services":  [
+                                                    "Discord",
+                                                    "Roblox"
+                                                ],
+                                   "hosts":  true,
+                                   "dns":  false,
+                                   "sysdns":  false,
+                                   "proxy":  false,
+                                   "portbusy":  "powershell (PID <PID>)",
+                                   "task":  true,
+                                   "taskexists":  true,
+                                   "taskproblem":  "",
+                                   "mode":  "auto",
+                                   "learned":  "",
+                                   "dnspref":  "auto",
+                                   "bridge":  false,
+                                   "bridgeset":  "on",
+                                   "tray":  "on",
+                                   "loglevel":  "normal",
+                                   "conflicts":  [
+
+                                                 ]
+                               },
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Stopped",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  443,
+                                                    "process":  "powershell"
+                                                }
+                                            ],
+                                    "udp":  [
+
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "install-port-busy",
+                      "arguments":  "-Action install -NoPrompt",
+                      "timedOut":  false,
+                      "exitCode":  4,
+                      "milliseconds":  3066,
+                      "stdout":  "# Checks\n[+] No conflicting apps found.\n[!] Port 443 is in use by: powershell (PID <PID>)\n[i] VasleshKon can stop it for you.\n[i] VasleshKon needs port 443. XAMPP/Apache, IIS, VMware and other local servers may use it.\n",
+                      "stderr":  "",
+                      "json":  null,
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Stopped",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1",
+                                                     "VasleshKon-setup.txt"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  443,
+                                                    "process":  "powershell"
+                                                }
+                                            ],
+                                    "udp":  [
+
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "start-after-conflict",
+                      "arguments":  "-Action start",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  5429,
+                      "stdout":  "# Starting\n[+] Windows background service running.\n[i] Discord app not found. Open it manually if installed, or use the browser version.\n[+] Roblox is ready to open.\n",
+                      "stderr":  "",
+                      "json":  null,
+                      "after":  {
+                                    "service":  {
+                                                    "state":  "Running",
+                                                    "startMode":  "Auto",
+                                                    "account":  "NT AUTHORITY\\LocalService",
+                                                    "path":  "\"C:\\Program Files\\VasleshKon\\VasleshKon-service.exe\"",
+                                                    "displayName":  "VasleshKon Proxy",
+                                                    "recovery":  "[SC] QueryServiceConfig2 SUCCESS\n\nSERVICE_NAME: VasleshKonProxy\n        RESET_PERIOD (in seconds)    : 86400\n        REBOOT_MESSAGE               : \n        COMMAND_LINE                 : \n        FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.\n                                       RESTART -- Delay = 15000 milliseconds.\n                                       RESTART -- Delay = 60000 milliseconds.",
+                                                    "sddl":  "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-99-0)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)"
+                                                },
+                                    "tasks":  [
+                                                  {
+                                                      "name":  "VasleshKon Tray",
+                                                      "state":  "Running",
+                                                      "xml":  "\u003c?xml version=\"1.0\" encoding=\"UTF-16\"?\u003e\r\n\u003cTask version=\"1.3\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"\u003e\r\n  \u003cRegistrationInfo\u003e\r\n    \u003cDescription\u003eVasleshKon system tray icon\u003c/Description\u003e\r\n    \u003cURI\u003e\\VasleshKon Tray\u003c/URI\u003e\r\n  \u003c/RegistrationInfo\u003e\r\n  \u003cPrincipals\u003e\r\n    \u003cPrincipal id=\"Author\"\u003e\r\n      \u003cUserId\u003e<MACHINE-SID>-504\u003c/UserId\u003e\r\n      \u003cLogonType\u003eInteractiveToken\u003c/LogonType\u003e\r\n    \u003c/Principal\u003e\r\n  \u003c/Principals\u003e\r\n  \u003cSettings\u003e\r\n    \u003cDisallowStartIfOnBatteries\u003efalse\u003c/DisallowStartIfOnBatteries\u003e\r\n    \u003cStopIfGoingOnBatteries\u003efalse\u003c/StopIfGoingOnBatteries\u003e\r\n    \u003cExecutionTimeLimit\u003ePT0S\u003c/ExecutionTimeLimit\u003e\r\n    \u003cMultipleInstancesPolicy\u003eIgnoreNew\u003c/MultipleInstancesPolicy\u003e\r\n    \u003cRestartOnFailure\u003e\r\n      \u003cCount\u003e5\u003c/Count\u003e\r\n      \u003cInterval\u003ePT1M\u003c/Interval\u003e\r\n    \u003c/RestartOnFailure\u003e\r\n    \u003cStartWhenAvailable\u003etrue\u003c/StartWhenAvailable\u003e\r\n    \u003cIdleSettings\u003e\r\n      \u003cDuration\u003ePT10M\u003c/Duration\u003e\r\n      \u003cWaitTimeout\u003ePT1H\u003c/WaitTimeout\u003e\r\n      \u003cStopOnIdleEnd\u003etrue\u003c/StopOnIdleEnd\u003e\r\n      \u003cRestartOnIdle\u003efalse\u003c/RestartOnIdle\u003e\r\n    \u003c/IdleSettings\u003e\r\n    \u003cUseUnifiedSchedulingEngine\u003etrue\u003c/UseUnifiedSchedulingEngine\u003e\r\n  \u003c/Settings\u003e\r\n  \u003cTriggers\u003e\r\n    \u003cLogonTrigger\u003e\r\n      \u003cUserId\u003e<MACHINE>\\WDAGUtilityAccount\u003c/UserId\u003e\r\n    \u003c/LogonTrigger\u003e\r\n  \u003c/Triggers\u003e\r\n  \u003cActions Context=\"Author\"\u003e\r\n    \u003cExec\u003e\r\n      \u003cCommand\u003eC:\\Program Files\\VasleshKon\\VasleshKon-service.exe\u003c/Command\u003e\r\n      \u003cArguments\u003e--tray\u003c/Arguments\u003e\r\n      \u003cWorkingDirectory\u003eC:\\Program Files\\VasleshKon\u003c/WorkingDirectory\u003e\r\n    \u003c/Exec\u003e\r\n  \u003c/Actions\u003e\r\n\u003c/Task\u003e"
+                                                  }
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# \u003e\u003e\u003e VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <TIME>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# \u003c\u003c\u003c VasleshKon END\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)",
+                                                "config":  "O:BAG:<MACHINE-SID>-513D:AI(A;ID;FA;;;SY)(A;ID;0x1200a9;;;LS)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)"
+                                            },
+                                    "config":  "mode=auto\r\nservices=Discord,Roblox\r\ndns=auto\r\nbridge=on\r\ntray=on\r\nlog=normal\r\n",
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log",
+                                                           "service.conf",
+                                                           "VasleshKon.bat",
+                                                           "VasleshKon.ico",
+                                                           "VasleshKon.ps1",
+                                                           "VasleshKon-gui.ps1",
+                                                           "VasleshKon-proxy.cs",
+                                                           "VasleshKon-proxy.ps1",
+                                                           "VasleshKon-service.cs",
+                                                           "VasleshKon-service.exe",
+                                                           "VasleshKon-service-install.ps1"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1",
+                                                     "VasleshKon-setup.txt"
+                                                 ],
+                                    "processes":  [
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  0
+                                                      },
+                                                      {
+                                                          "name":  "VasleshKon-service",
+                                                          "session":  1
+                                                      }
+                                                  ],
+                                    "tcp":  [
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  44380,
+                                                    "process":  "VasleshKon-service"
+                                                },
+                                                {
+                                                    "address":  "127.0.0.1",
+                                                    "port":  443,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ],
+                                    "udp":  [
+                                                {
+                                                    "address":  "127.53.53.53",
+                                                    "port":  53,
+                                                    "process":  "VasleshKon-service"
+                                                }
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "uninstall",
+                      "arguments":  "-Action uninstall",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  6091,
+                      "stdout":  "# Uninstalling\n[i] System DNS left unchanged.\n[+] Removed hosts entries. VasleshKon is fully uninstalled.\n",
+                      "stderr":  "",
+                      "json":  null,
+                      "after":  {
+                                    "service":  {
+
+                                                },
+                                    "tasks":  [
+
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  null,
+                                                "config":  null
+                                            },
+                                    "config":  {
+
+                                               },
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1",
+                                                     "VasleshKon-setup.txt"
+                                                 ],
+                                    "processes":  [
+
+                                                  ],
+                                    "tcp":  [
+
+                                            ],
+                                    "udp":  [
+
+                                            ]
+                                }
+                  },
+                  {
+                      "name":  "status-removed",
+                      "arguments":  "-Action statusjson",
+                      "timedOut":  false,
+                      "exitCode":  0,
+                      "milliseconds":  3409,
+                      "stdout":  "{\"services\":[],\"hosts\":false,\"dns\":false,\"sysdns\":false,\"proxy\":false,\"portbusy\":\"\",\"task\":false,\"taskexists\":false,\"taskproblem\":\"\",\"mode\":\"\",\"learned\":\"\",\"dnspref\":\"auto\",\"bridge\":false,\"bridgeset\":\"on\",\"tray\":\"on\",\"loglevel\":\"normal\",\"conflicts\":[]}\r\n",
+                      "stderr":  "",
+                      "json":  {
+                                   "services":  [
+
+                                                ],
+                                   "hosts":  false,
+                                   "dns":  false,
+                                   "sysdns":  false,
+                                   "proxy":  false,
+                                   "portbusy":  "",
+                                   "task":  false,
+                                   "taskexists":  false,
+                                   "taskproblem":  "",
+                                   "mode":  "",
+                                   "learned":  "",
+                                   "dnspref":  "auto",
+                                   "bridge":  false,
+                                   "bridgeset":  "on",
+                                   "tray":  "on",
+                                   "loglevel":  "normal",
+                                   "conflicts":  [
+
+                                                 ]
+                               },
+                      "after":  {
+                                    "service":  {
+
+                                                },
+                                    "tasks":  [
+
+                                              ],
+                                    "hosts":  "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a \u0027#\u0027 symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+                                    "hostsBackup":  true,
+                                    "hostsSddl":  "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+                                    "nrpt":  [
+
+                                             ],
+                                    "acl":  {
+                                                "install":  "O:BAG:<MACHINE-SID>-513D:PAI(A;OICI;FA;;;SY)(A;OICI;0x1200a9;;;LS)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+                                                "data":  "O:BAG:<MACHINE-SID>-513D:AI(A;OICI;0x1301bf;;;LS)(A;OICIID;FA;;;SY)(A;OICIID;0x1200a9;;;LS)(A;OICIID;FA;;;BA)(A;OICIID;0x1200a9;;;BU)",
+                                                "exe":  null,
+                                                "config":  null
+                                            },
+                                    "config":  {
+
+                                               },
+                                    "installedFiles":  [
+                                                           "Data/VasleshKon.log"
+                                                       ],
+                                    "appFiles":  [
+                                                     ".gitattributes",
+                                                     ".gitignore",
+                                                     "CHANGELOG.md",
+                                                     "HOW-IT-WORKS.md",
+                                                     "README.md",
+                                                     "VasleshKon.bat",
+                                                     "VasleshKon.ico",
+                                                     "VasleshKon.ps1",
+                                                     "VasleshKon-gui.ps1",
+                                                     "VasleshKon-proxy.cs",
+                                                     "VasleshKon-proxy.ps1",
+                                                     "VasleshKon-service.cs",
+                                                     "VasleshKon-service-install.ps1",
+                                                     "VasleshKon-setup.txt"
+                                                 ],
+                                    "processes":  [
+
+                                                  ],
+                                    "tcp":  [
+
+                                            ],
+                                    "udp":  [
+
+                                            ]
+                                }
+                  }
+              ]
+}

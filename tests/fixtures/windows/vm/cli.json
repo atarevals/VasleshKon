@@ -1,0 +1,1554 @@
+{
+ "os": "10.0.28000.0",
+ "notProven": "The UAC prompt of the menu: Windows Sandbox cannot show it.",
+ "checks": [
+  {
+   "name": "the machine is clean after the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "clearlog refuses a link and leaves its target alone",
+   "pass": true,
+   "detail": {
+    "exit": 1,
+    "text": "[!] The log is a link. Delete it and try again.",
+    "target": "keep me"
+   }
+  },
+  {
+   "name": "the machine is clean after the rewrite",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "status-fresh matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "log-fresh matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "install matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "status matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "log matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "stop matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "status-stopped matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "start matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "test matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "cfdns matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "resetdns matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "fixdiscord matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "clearlog matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "bad-value matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "unknown-option matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "uninstall matches the original",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "status-removed matches the original",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "original": {
+  "status-fresh": {
+   "arguments": "-Action status",
+   "exit": 0,
+   "text": "Services                 : -\n  Proxy                    : OFF\n  Routing (hosts)          : OFF\n  Cloudflare DNS rule      : OFF\n  System DNS (Cloudflare)  : OFF\n  Start automatically      : OFF",
+   "statusExit": 0,
+   "status": {
+    "services": [],
+    "hosts": false,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": false,
+    "taskexists": false,
+    "taskproblem": "",
+    "mode": "",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [],
+    "tasks": [],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": false
+   }
+  },
+  "log-fresh": {
+   "arguments": "-Action log",
+   "exit": 0,
+   "text": "[i] No entries yet.",
+   "statusExit": 0,
+   "status": {
+    "services": [],
+    "hosts": false,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": false,
+    "taskexists": false,
+    "taskproblem": "",
+    "mode": "",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [],
+    "tasks": [],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": false
+   }
+  },
+  "install": {
+   "arguments": "-Action install -NoPrompt -NoAppRestart",
+   "exit": 0,
+   "text": "# Checks\n[+] No conflicting apps found.\n# Windows service\n[+] Windows background service running.\n[+] Windows service installed and set to start automatically.\n# Routing: Discord and Roblox\n[+] Routed 104 addresses.\n# Service DNS rules\n[+] VasleshKon will resolve DNS queries for the selected services.\n[i] System DNS left unchanged. You can enable Cloudflare in Settings.\n# Apps\n[+] Installation complete.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "status": {
+   "arguments": "status",
+   "exit": 0,
+   "text": "Services                 : Discord + Roblox\n  Proxy                    : ON\n  Routing (hosts)          : ON\n  Cloudflare DNS rule      : OFF\n  System DNS (Cloudflare)  : OFF\n  Start automatically      : ON",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "log": {
+   "arguments": "-Action log",
+   "exit": 0,
+   "text": "15:53:11 [+] VasleshKon 2.7.0 started · method: automatic (last: splitsni)\r\n15:53:11 [+] Discord TLS 1.3 update bridge ready (127.0.0.1:44380).\r\n15:53:15 [!] No DNS server responded. Using known Discord addresses.\r\n15:53:21 [!] Offline. VasleshKon will resume when the connection returns.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "stop": {
+   "arguments": "-Action stop -NoAppRestart",
+   "exit": 0,
+   "text": "# Stopping\n[+] Proxy stopped.\n[i] Discord, Roblox and Wattpad cannot connect while the proxy is stopped. Click Start.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": true
+   }
+  },
+  "status-stopped": {
+   "arguments": "-Action status",
+   "exit": 0,
+   "text": "Services                 : Discord + Roblox\n  Proxy                    : OFF\n  Routing (hosts)          : ON\n  Cloudflare DNS rule      : OFF\n  System DNS (Cloudflare)  : OFF\n  Start automatically      : ON\n[!] Proxy stopped. Discord, Roblox and Wattpad cannot connect. Press [3] to start.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": true
+   }
+  },
+  "start": {
+   "arguments": "-Action start -NoAppRestart",
+   "exit": 0,
+   "text": "# Starting\n[+] Windows background service running.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "test": {
+   "arguments": "-Action test",
+   "exit": 6,
+   "text": "# Internet and DNS\r\n[i] Cloudflare 1.1.1.1: no response\r\n[i] Cloudflare 1.0.0.1: no response\r\n[i] Cloudflare 162.159.36.1: no response\r\n[i] Cloudflare 162.159.46.1: no response\r\n[i] Google 8.8.8.8: no response\r\n[i] Google 8.8.4.4: no response\r\n[i] AdGuard 94.140.14.140: no response\r\n[i] Quad9 9.9.9.10 (port 9953): no response\r\n[i] Quad9 149.112.112.10 (port 9953): no response\r\n[i] Provider: unknown\r\n# Discord connection check\r\n# Access check\r\n[i] Windows test protocols: TLS 1.2 / 1.3\r\n[i] discord.com direct HTTPS test failed. Trying other methods.\r\n# Methods\r\n[i] Trying methods on the next DNS address (2/5).\r\n[i] Trying methods on the next DNS address (3/5).\r\n[i] Trying methods on the next DNS address (4/5).\r\n[i] Trying methods on the next DNS address (5/5).\r\n[i] splitsni: server unreachable\r\n[i] split2: server unreachable\r\n[i] tlsrec: server unreachable\r\n[i] tlsrecmid: server unreachable\r\n[i] tlsrec2: server unreachable\r\n[i] oob2: server unreachable\r\n[i] oob: server unreachable\r\n[i] oobmid: server unreachable\r\n[i] oobdis: server unreachable\r\n[i] disoob: server unreachable\r\n[i] disoobsni: server unreachable\r\n[i] splitdis: server unreachable\r\n[i] oobtls: server unreachable\r\n[i] disordersni: server unreachable\r\n[i] disordertls: server unreachable\r\n[i] disorder: server unreachable\r\n[i] recfrag: server unreachable\r\n[i] multi: server unreachable\r\n[i] frag: server unreachable\r\n# Results\r\n[!] No method worked on this network. Copy the report and share it on GitHub so we can investigate.\r\n# Roblox connection check\r\n[!] www.roblox.com could not be resolved. Check your internet connection.\r\n# Results\r\n[i] Times in ms include TCP, TLS and the HTTPS response. Game and voice chat latency are measured separately.\r\n[!] 2 service checks failed. Share the report to help us investigate.\r\n[i] This test cannot confirm whether Discord starts or updates. Check the log for live connection errors.\r\n# Discord desktop update\n[i] TLS 1.2 HEAD · direct test (splitsni, address 1): server unreachable · local proxy: failed\n[i] TLS 1.3 HEAD · direct test (splitsni, address 1): server unreachable · local proxy: failed\n[i] Requesting update manifest · local TLS 1.3 bridge (127.0.0.1:44380)\n[!] Local TLS 1.3 bridge request failed (app, x64) · Exception calling \"GetResponse\" with \"0\" argument(s): \"The operation has timed out\"\n[i] Requesting update manifest · Windows HTTP · system TLS settings\n[!] Discord update request failed (app, x64) · Timeout\n# Installation status\n[+] Windows service running.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "cfdns": {
+   "arguments": "-Action cfdns",
+   "exit": 0,
+   "text": "# Cloudflare DNS\n[i] Cloudflare did not respond. Restored your previous DNS settings to keep you online.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "resetdns": {
+   "arguments": "-Action resetdns",
+   "exit": 0,
+   "text": "# Cloudflare DNS\n[+] Restored automatic system DNS (DHCP).",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "fixdiscord": {
+   "arguments": "-Action fixdiscord",
+   "exit": 0,
+   "text": "# Repair Discord\n[i] Discord was not found on this PC. Download the installer from discord.com/download and run it once.\n[i] If setup fails, run this repair again.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "clearlog": {
+   "arguments": "-Action clearlog",
+   "exit": 0,
+   "text": "[+] Log cleared.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "bad-value": {
+   "arguments": "-Action install -Mode fast -NoPrompt",
+   "exit": 1,
+   "text": "C:\\vk\\original\\VasleshKon.ps1 : Cannot validate argument on parameter 'Mode'. The argument \"fast\" does not belong to \r\nthe set \"auto,splitsni,split2,tlsrec,tlsrecmid,tlsrec2,oob2,oob,oobmid,oobdis,disoob,disoobsni,splitdis,oobtls,disorder\r\nsni,disordertls,disorder,recfrag,multi,frag\" specified by the ValidateSet attribute. Supply an argument that is in the \r\nset and then try the command again.\r\n    + CategoryInfo          : InvalidData: (:) [VasleshKon.ps1], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : ParameterArgumentValidationError,VasleshKon.ps1",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "unknown-option": {
+   "arguments": "-Nope",
+   "exit": 0,
+   "text": "Services                 : Discord + Roblox\n  Proxy                    : ON\n  Routing (hosts)          : ON\n  Cloudflare DNS rule      : OFF\n  System DNS (Cloudflare)  : OFF\n  Start automatically      : ON",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": false,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "uninstall": {
+   "arguments": "-Action uninstall",
+   "exit": 0,
+   "text": "# Uninstalling\n[i] System DNS left unchanged.\n[+] Removed hosts entries. VasleshKon is fully uninstalled.",
+   "statusExit": 0,
+   "status": {
+    "services": [],
+    "hosts": false,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": false,
+    "taskexists": false,
+    "taskproblem": "",
+    "mode": "",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [],
+    "tasks": [],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": false
+   }
+  },
+  "status-removed": {
+   "arguments": "-Action status",
+   "exit": 0,
+   "text": "Services                 : -\n  Proxy                    : OFF\n  Routing (hosts)          : OFF\n  Cloudflare DNS rule      : OFF\n  System DNS (Cloudflare)  : OFF\n  Start automatically      : OFF",
+   "statusExit": 0,
+   "status": {
+    "services": [],
+    "hosts": false,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": false,
+    "taskexists": false,
+    "taskproblem": "",
+    "mode": "",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [],
+    "tasks": [],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": false
+   }
+  }
+ },
+ "rewrite": {
+  "status-fresh": {
+   "arguments": "-Action status",
+   "exit": 0,
+   "text": "Services                 : -\r\n  Proxy                    : OFF\r\n  Routing (hosts)          : OFF\r\n  Cloudflare DNS rule      : OFF\r\n  System DNS (Cloudflare)  : OFF\r\n  Start automatically      : OFF",
+   "statusExit": 0,
+   "status": {
+    "services": [],
+    "hosts": false,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": false,
+    "taskexists": false,
+    "taskproblem": "",
+    "mode": "",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [],
+    "tasks": [],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": false
+   }
+  },
+  "log-fresh": {
+   "arguments": "-Action log",
+   "exit": 0,
+   "text": "[i] No entries yet.",
+   "statusExit": 0,
+   "status": {
+    "services": [],
+    "hosts": false,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": false,
+    "taskexists": false,
+    "taskproblem": "",
+    "mode": "",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [],
+    "tasks": [],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": false
+   }
+  },
+  "install": {
+   "arguments": "-Action install -NoPrompt -NoAppRestart",
+   "exit": 0,
+   "text": "# Checks\r\n[+] No conflicting apps found.\r\n# Windows service\r\n[+] Windows background service running.\r\n# Routing: Discord and Roblox\r\n[+] Routed 104 addresses.\r\n# Service DNS rules\r\n[+] VasleshKon will resolve DNS queries for the selected services.\r\n[+] Installation complete.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "status": {
+   "arguments": "status",
+   "exit": 0,
+   "text": "Services                 : Discord + Roblox\r\n  Proxy                    : ON\r\n  Routing (hosts)          : ON\r\n  Cloudflare DNS rule      : ON\r\n  System DNS (Cloudflare)  : OFF\r\n  Start automatically      : ON",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "log": {
+   "arguments": "-Action log",
+   "exit": 0,
+   "text": "16:00:24 [+] VasleshKon 3.0.0-dev started · method: automatic (last: splitsni)\r\n16:00:24 [+] Discord TLS 1.3 update bridge ready (127.0.0.1:44380).\r\n16:00:27 [!] No DNS server responded. Using known Discord addresses.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "stop": {
+   "arguments": "-Action stop -NoAppRestart",
+   "exit": 0,
+   "text": "# Stopping\r\n[+] Proxy stopped.\r\n[i] Discord, Roblox and Wattpad cannot connect while the proxy is stopped. Click Start.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": true
+   }
+  },
+  "status-stopped": {
+   "arguments": "-Action status",
+   "exit": 0,
+   "text": "Services                 : Discord + Roblox\r\n  Proxy                    : OFF\r\n  Routing (hosts)          : ON\r\n  Cloudflare DNS rule      : ON\r\n  System DNS (Cloudflare)  : OFF\r\n  Start automatically      : ON\r\n[!] Proxy stopped. Discord, Roblox and Wattpad cannot connect. Press [3] to start.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": true
+   }
+  },
+  "start": {
+   "arguments": "-Action start -NoAppRestart",
+   "exit": 0,
+   "text": "# Starting\r\n[+] Windows background service running.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "test": {
+   "arguments": "-Action test",
+   "exit": 6,
+   "text": "# Internet and DNS\r\n[i] Cloudflare 1.1.1.1: no response\r\n[i] Cloudflare 1.0.0.1: no response\r\n[i] Cloudflare 162.159.36.1: no response\r\n[i] Cloudflare 162.159.46.1: no response\r\n[i] Google 8.8.8.8: no response\r\n[i] Google 8.8.4.4: no response\r\n[i] AdGuard 94.140.14.140: no response\r\n[i] Quad9 9.9.9.10 (port 9953): no response\r\n[i] Quad9 149.112.112.10 (port 9953): no response\r\n[i] Provider: unknown\r\n# Discord connection check\r\n# Access check\r\n[i] Windows test protocols: TLS 1.2 / 1.3\r\n[i] discord.com direct HTTPS test failed. Trying other methods.\r\n# Methods\r\n[i] Trying methods on the next DNS address (2/5).\r\n[i] Trying methods on the next DNS address (3/5).\r\n[i] Trying methods on the next DNS address (4/5).\r\n[i] Trying methods on the next DNS address (5/5).\r\n[i] splitsni: server unreachable\r\n[i] split2: server unreachable\r\n[i] tlsrec: server unreachable\r\n[i] tlsrecmid: server unreachable\r\n[i] tlsrec2: server unreachable\r\n[i] oob2: server unreachable\r\n[i] oob: server unreachable\r\n[i] oobmid: server unreachable\r\n[i] oobdis: server unreachable\r\n[i] disoob: server unreachable\r\n[i] disoobsni: server unreachable\r\n[i] splitdis: server unreachable\r\n[i] oobtls: server unreachable\r\n[i] disordersni: server unreachable\r\n[i] disordertls: server unreachable\r\n[i] disorder: server unreachable\r\n[i] recfrag: server unreachable\r\n[i] multi: server unreachable\r\n[i] frag: server unreachable\r\n# Results\r\n[!] No method worked on this network. Copy the report and share it on GitHub so we can investigate.\r\n# Roblox connection check\r\n[!] www.roblox.com could not be resolved. Check your internet connection.\r\n# Results\r\n[i] Times in ms include TCP, TLS and the HTTPS response. Game and voice chat latency are measured separately.\r\n[!] 2 service checks failed. Share the report to help us investigate.\r\n[i] This test cannot confirm whether Discord starts or updates. Check the log for live connection errors.\r\n# Discord desktop update\r\n[i] TLS 1.2 HEAD · direct test (splitsni, address 1): server unreachable · local proxy: failed\r\n[i] TLS 1.3 HEAD · direct test (splitsni, address 1): server unreachable · local proxy: failed\r\n[i] Requesting update manifest · local TLS 1.3 bridge (127.0.0.1:44380)\r\n[!] Local TLS 1.3 bridge request failed (app, x64) · Timeout\r\n[i] Requesting update manifest · Windows HTTP · system TLS settings\r\n[!] Discord update request failed (app, x64) · Timeout\r\n# Installation status\r\n[+] Windows service running.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "cfdns": {
+   "arguments": "-Action cfdns",
+   "exit": 0,
+   "text": "# Cloudflare DNS\r\n[i] Cloudflare did not respond. Restored your previous DNS settings to keep you online.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "resetdns": {
+   "arguments": "-Action resetdns",
+   "exit": 0,
+   "text": "# Cloudflare DNS\r\n[+] Restored automatic system DNS (DHCP).",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "fixdiscord": {
+   "arguments": "-Action fixdiscord",
+   "exit": 0,
+   "text": "# Repair Discord\r\n[i] Discord was not found on this PC. Download the installer from discord.com/download and run it once.\r\n[i] If setup fails, run this repair again.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "clearlog": {
+   "arguments": "-Action clearlog",
+   "exit": 0,
+   "text": "[+] Log cleared.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "bad-value": {
+   "arguments": "-Action install -Mode fast -NoPrompt",
+   "exit": 1,
+   "text": "[!] -Mode does not accept 'fast'. Use one of: auto, splitsni, split2, tlsrec, tlsrecmid, tlsrec2, oob2, oob, oobmid, oobdis, disoob, disoobsni, splitdis, oobtls, disordersni, disordertls, disorder, recfrag, multi, frag.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "unknown-option": {
+   "arguments": "-Nope",
+   "exit": 1,
+   "text": "[!] Unknown option: -Nope.",
+   "statusExit": 0,
+   "status": {
+    "services": [
+     "Discord",
+     "Roblox"
+    ],
+    "hosts": true,
+    "dns": true,
+    "sysdns": false,
+    "proxy": true,
+    "portbusy": "",
+    "task": true,
+    "taskexists": true,
+    "taskproblem": "",
+    "mode": "auto",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": true,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n\r\n# >>> VasleshKon BEGIN (generated automatically - do not edit)\r\n# Services: Discord,Roblox\r\n# Installed: <time>\r\n127.0.0.1\tdiscord.com\r\n127.0.0.1\twww.discord.com\r\n127.0.0.1\tcanary.discord.com\r\n127.0.0.1\tptb.discord.com\r\n127.0.0.1\tstatus.discord.com\r\n127.0.0.1\tsupport.discord.com\r\n127.0.0.1\tupdates.discord.com\r\n127.0.0.1\tclick.discord.com\r\n127.0.0.1\tdiscord.gg\r\n127.0.0.1\tgateway.discord.gg\r\n127.0.0.1\tremote-auth-gateway.discord.gg\r\n127.0.0.1\tdiscord.media\r\n127.0.0.1\tlatency.discord.media\r\n127.0.0.1\tdiscord.co\r\n127.0.0.1\tdiscord.new\r\n127.0.0.1\tdiscord.gift\r\n127.0.0.1\tdiscord.dev\r\n127.0.0.1\tdiscordapp.com\r\n127.0.0.1\twww.discordapp.com\r\n127.0.0.1\tcdn.discordapp.com\r\n127.0.0.1\tdl.discordapp.net\r\n127.0.0.1\tdl2.discordapp.net\r\n127.0.0.1\tstable.dl2.discordapp.net\r\n127.0.0.1\tcanary.dl2.discordapp.net\r\n127.0.0.1\tptb.dl2.discordapp.net\r\n127.0.0.1\tmedia.discordapp.net\r\n127.0.0.1\trouter.discordapp.net\r\n127.0.0.1\timages-ext-1.discordapp.net\r\n127.0.0.1\timages-ext-2.discordapp.net\r\n127.0.0.1\tdiscordcdn.com\r\n127.0.0.1\troblox.com\r\n127.0.0.1\tro.blox.com\r\n127.0.0.1\twww.roblox.com\r\n127.0.0.1\tweb.roblox.com\r\n127.0.0.1\tapis.roblox.com\r\n127.0.0.1\tapis.rcs.roblox.com\r\n127.0.0.1\tauth.roblox.com\r\n127.0.0.1\tusers.roblox.com\r\n127.0.0.1\taccountsettings.roblox.com\r\n127.0.0.1\taccountinformation.roblox.com\r\n127.0.0.1\tavatar.roblox.com\r\n127.0.0.1\tbadges.roblox.com\r\n127.0.0.1\tcatalog.roblox.com\r\n127.0.0.1\tchat.roblox.com\r\n127.0.0.1\tclientsettings.roblox.com\r\n127.0.0.1\tclientsettingscdn.roblox.com\r\n127.0.0.1\tcontacts.roblox.com\r\n127.0.0.1\tdevelop.roblox.com\r\n127.0.0.1\teconomy.roblox.com\r\n127.0.0.1\tecsv2.roblox.com\r\n127.0.0.1\tephemeralcounters.api.roblox.com\r\n127.0.0.1\tfriends.roblox.com\r\n127.0.0.1\tgamejoin.roblox.com\r\n127.0.0.1\tgames.roblox.com\r\n127.0.0.1\tgroups.roblox.com\r\n127.0.0.1\tinventory.roblox.com\r\n127.0.0.1\titemconfiguration.roblox.com\r\n127.0.0.1\tlocale.roblox.com\r\n127.0.0.1\tnotifications.roblox.com\r\n127.0.0.1\tpremiumfeatures.roblox.com\r\n127.0.0.1\tpresence.roblox.com\r\n127.0.0.1\tprivatemessages.roblox.com\r\n127.0.0.1\trealtime.roblox.com\r\n127.0.0.1\trealtime-signalr.roblox.com\r\n127.0.0.1\tthumbnails.roblox.com\r\n127.0.0.1\ttrades.roblox.com\r\n127.0.0.1\ttranslations.roblox.com\r\n127.0.0.1\ttwostepverification.roblox.com\r\n127.0.0.1\tassetdelivery.roblox.com\r\n127.0.0.1\tassetgame.roblox.com\r\n127.0.0.1\tdata.roblox.com\r\n127.0.0.1\tsearch.roblox.com\r\n127.0.0.1\tfollowings.roblox.com\r\n127.0.0.1\tpublish.roblox.com\r\n127.0.0.1\tmetrics.roblox.com\r\n127.0.0.1\tlms.roblox.com\r\n127.0.0.1\tclient-telemetry.roblox.com\r\n127.0.0.1\tabtesting.roblox.com\r\n127.0.0.1\tadconfiguration.roblox.com\r\n127.0.0.1\tbilling.roblox.com\r\n127.0.0.1\tsetup.roblox.com\r\n127.0.0.1\tcreate.roblox.com\r\n127.0.0.1\tdevforum.roblox.com\r\n127.0.0.1\ten.help.roblox.com\r\n127.0.0.1\tvoice.roblox.com\r\n127.0.0.1\tcaptcha.roblox.com\r\n127.0.0.1\tusermoderation.roblox.com\r\n127.0.0.1\tgamepersistence.roblox.com\r\n127.0.0.1\tshare.roblox.com\r\n127.0.0.1\ttalent.roblox.com\r\n127.0.0.1\tcorp.roblox.com\r\n127.0.0.1\tblog.roblox.com\r\n127.0.0.1\tpulsar.roblox.com\r\n127.0.0.1\tsilver.roblox.com\r\n127.0.0.1\tcontentstore.roblox.com\r\n127.0.0.1\tchatmoderation.roblox.com\r\n127.0.0.1\tgroupsmoderation.roblox.com\r\n127.0.0.1\ttextfilter.roblox.com\r\n127.0.0.1\tgameinternationalization.roblox.com\r\n127.0.0.1\tengagementpayouts.roblox.com\r\n127.0.0.1\teconomycreatorstats.roblox.com\r\n127.0.0.1\tmidas.roblox.com\r\n127.0.0.1\tedge.roblox.com\r\n127.0.0.1\tevents.roblox.com\r\n# <<< VasleshKon END\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [
+     "VasleshKon | VasleshKon:Discord,Roblox | discord.com,.discord.com,discord.gg,.discord.gg,discord.media,.discord.media,discord.co,.discord.co,discord.new,.discord.new,discord.gift,.discord.gift,discord.dev,.discord.dev,discordapp.com,.discordapp.com,discordapp.net,.discordapp.net,discordcdn.com,.discordcdn.com,roblox.com,.roblox.com,ro.blox.com,.ro.blox.com | 127.53.53.53"
+    ],
+    "tasks": [
+     "VasleshKon Tray running=True"
+    ],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "VasleshKon-service",
+    "installed": true
+   }
+  },
+  "uninstall": {
+   "arguments": "-Action uninstall",
+   "exit": 0,
+   "text": "# Uninstalling\r\n[+] Removed hosts entries. VasleshKon is fully uninstalled.",
+   "statusExit": 0,
+   "status": {
+    "services": [],
+    "hosts": false,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": false,
+    "taskexists": false,
+    "taskproblem": "",
+    "mode": "",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [],
+    "tasks": [],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": false
+   }
+  },
+  "status-removed": {
+   "arguments": "-Action status",
+   "exit": 0,
+   "text": "Services                 : -\r\n  Proxy                    : OFF\r\n  Routing (hosts)          : OFF\r\n  Cloudflare DNS rule      : OFF\r\n  System DNS (Cloudflare)  : OFF\r\n  Start automatically      : OFF",
+   "statusExit": 0,
+   "status": {
+    "services": [],
+    "hosts": false,
+    "dns": false,
+    "sysdns": false,
+    "proxy": false,
+    "portbusy": "",
+    "task": false,
+    "taskexists": false,
+    "taskproblem": "",
+    "mode": "",
+    "learned": "",
+    "dnspref": "auto",
+    "bridge": false,
+    "bridgeset": "on",
+    "tray": "on",
+    "loglevel": "normal",
+    "conflicts": []
+   },
+   "state": {
+    "service": {},
+    "hosts": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n# This file contains the mappings of IP addresses to host names. Each\r\n# entry should be kept on an individual line. The IP address should\r\n# be placed in the first column followed by the corresponding host name.\r\n# The IP address and the host name should be separated by at least one\r\n# space.\r\n#\r\n# Additionally, comments (such as these) may be inserted on individual\r\n# lines or following the machine name denoted by a '#' symbol.\r\n#\r\n# For example:\r\n#\r\n#      102.54.94.97     rhino.acme.com          # source server\r\n#       38.25.63.10     x.acme.com              # x client host\r\n\r\n# localhost name resolution is handled within DNS itself.\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n",
+    "hostsSddl": "O:SYG:SYD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a9;;;S-1-15-2-2)",
+    "rules": [],
+    "tasks": [],
+    "systemDns": [
+     "Ethernet: 10.9.9.9"
+    ],
+    "port443": "",
+    "installed": false
+   }
+  }
+ }
+}

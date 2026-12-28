@@ -1,0 +1,27 @@
+name: vasleshkon
+description: "Connect to Discord, Roblox and Wattpad on restricted networks."
+publish_to: 'none'
+version: 3.0.0-dev
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  ffi: ^2.2.0
+  fixnum: ^1.1.1
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  protobuf: 6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/mark.png

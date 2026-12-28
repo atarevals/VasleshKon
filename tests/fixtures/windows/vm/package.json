@@ -1,0 +1,444 @@
+{
+    "environment":  {
+                        "os":  "10.0.28000",
+                        "edition":  "Microsoft Windows 11 Enterprise",
+                        "user":  "WDAGUtilityAccount, full administrator",
+                        "processors":  6,
+                        "memoryBytes":  4289458176,
+                        "gpu":  "vGPU off"
+                    },
+    "note":  "Run 1 is the first launch after extraction, runs 2 to 5 are relaunches with a warm file cache. statusMs includes the accessibility query.",
+    "samples":  [
+                    {
+                        "run":  1,
+                        "windowMs":  989,
+                        "statusMs":  1166,
+                        "workingSetBytes":  119230464,
+                        "privateBytes":  138891264,
+                        "status":  "Status: Not installed. Select services on the map and click Install. You only need to do this once.",
+                        "exit":  0
+                    },
+                    {
+                        "run":  2,
+                        "windowMs":  805,
+                        "statusMs":  991,
+                        "workingSetBytes":  102612992,
+                        "privateBytes":  117514240,
+                        "status":  "Status: Not installed. Select services on the map and click Install. You only need to do this once.",
+                        "exit":  0
+                    },
+                    {
+                        "run":  3,
+                        "windowMs":  2895,
+                        "statusMs":  3423,
+                        "workingSetBytes":  101752832,
+                        "privateBytes":  129495040,
+                        "status":  "Status: Not installed. Select services on the map and click Install. You only need to do this once.",
+                        "exit":  0
+                    },
+                    {
+                        "run":  4,
+                        "windowMs":  921,
+                        "statusMs":  1054,
+                        "workingSetBytes":  101900288,
+                        "privateBytes":  132390912,
+                        "status":  "Status: Not installed. Select services on the map and click Install. You only need to do this once.",
+                        "exit":  0
+                    },
+                    {
+                        "run":  5,
+                        "windowMs":  944,
+                        "statusMs":  1096,
+                        "workingSetBytes":  103452672,
+                        "privateBytes":  131289088,
+                        "status":  "Status: Not installed. Select services on the map and click Install. You only need to do this once.",
+                        "exit":  0
+                    }
+                ],
+    "openAfterStop":  {
+                          "stopExit":  0,
+                          "app":  "Status: Running. Discord and Roblox enabled. You can close this window.",
+                          "original":  {
+                                           "services":  [
+                                                            "Discord",
+                                                            "Roblox"
+                                                        ],
+                                           "hosts":  true,
+                                           "dns":  false,
+                                           "sysdns":  false,
+                                           "proxy":  false,
+                                           "portbusy":  "",
+                                           "task":  true,
+                                           "taskexists":  true,
+                                           "taskproblem":  "",
+                                           "mode":  "auto",
+                                           "learned":  "",
+                                           "dnspref":  "auto",
+                                           "bridge":  false,
+                                           "bridgeset":  "on",
+                                           "tray":  "on",
+                                           "loglevel":  "normal",
+                                           "conflicts":  [
+
+                                                         ]
+                                       },
+                          "screen":  "open-after-stop.png"
+                      },
+    "checks":  [
+                   {
+                       "name":  "sha256 manifest matches every extracted file",
+                       "pass":  true,
+                       "detail":  {
+                                      "zip":  "VasleshKon-3.0.0-dev-windows-x64.zip",
+                                      "zipSha256":  "2A3B3C336A43355B5A31EA5C763EE8E5277110D6C5390424C8010EFF8A981097",
+                                      "lines":  18,
+                                      "files":  18,
+                                      "wrong":  [
+
+                                                ]
+                                  }
+                   },
+                   {
+                       "name":  "no developer tools on PATH",
+                       "pass":  true,
+                       "detail":  {
+                                      "path":  "C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem",
+                                      "found":  [
+
+                                                ],
+                                      "systemVcRuntime":  false
+                                  }
+                   },
+                   {
+                       "name":  "starts from a path with spaces and non-Latin characters, shows Not installed",
+                       "pass":  true,
+                       "detail":  {
+                                      "folder":  "C:\\vk تست 测试 ü folder\\VasleshKon",
+                                      "title":  "VasleshKon",
+                                      "status":  "Status: Not installed. Select services on the map and click Install. You only need to do this once.",
+                                      "screen":  "fresh.png"
+                                  }
+                   },
+                   {
+                       "name":  "closing the window exits 0",
+                       "pass":  true,
+                       "detail":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ]
+                   },
+                   {
+                       "name":  "missing DLL: no crash",
+                       "pass":  true,
+                       "detail":  {
+                                      "statuses":  [
+                                                       "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security."
+                                                   ],
+                                      "names":  [
+                                                    "VasleshKon",
+                                                    "Status\nTab 1 of 5",
+                                                    "Connection test\nTab 2 of 5",
+                                                    "Log\nTab 3 of 5",
+                                                    "Settings\nTab 4 of 5",
+                                                    "Help\nTab 5 of 5",
+                                                    "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security.",
+                                                    "Try again",
+                                                    "Start",
+                                                    "Install",
+                                                    "Discord\nChat and voice",
+                                                    "Your PC",
+                                                    "Roblox\nSign-in and games",
+                                                    "Wattpad\nStories and covers",
+                                                    "Method\n-",
+                                                    "DNS\n-",
+                                                    "Windows service\n-",
+                                                    "Discord bridge\n-",
+                                                    "Latest event\nNo entries yet"
+                                                ],
+                                      "exit":  0,
+                                      "screen":  "dll-missing.png"
+                                  }
+                   },
+                   {
+                       "name":  "missing DLL: never a false status",
+                       "pass":  true,
+                       "detail":  [
+                                      "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security."
+                                  ]
+                   },
+                   {
+                       "name":  "missing DLL: message says what fixes it",
+                       "pass":  true,
+                       "detail":  [
+                                      "VasleshKon",
+                                      "Status\nTab 1 of 5",
+                                      "Connection test\nTab 2 of 5",
+                                      "Log\nTab 3 of 5",
+                                      "Settings\nTab 4 of 5",
+                                      "Help\nTab 5 of 5",
+                                      "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security.",
+                                      "Try again",
+                                      "Start",
+                                      "Install",
+                                      "Discord\nChat and voice",
+                                      "Your PC",
+                                      "Roblox\nSign-in and games",
+                                      "Wattpad\nStories and covers",
+                                      "Method\n-",
+                                      "DNS\n-",
+                                      "Windows service\n-",
+                                      "Discord bridge\n-",
+                                      "Latest event\nNo entries yet"
+                                  ]
+                   },
+                   {
+                       "name":  "wrongabi DLL: no crash",
+                       "pass":  true,
+                       "detail":  {
+                                      "statuses":  [
+                                                       "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security."
+                                                   ],
+                                      "names":  [
+                                                    "VasleshKon",
+                                                    "Status\nTab 1 of 5",
+                                                    "Connection test\nTab 2 of 5",
+                                                    "Log\nTab 3 of 5",
+                                                    "Settings\nTab 4 of 5",
+                                                    "Help\nTab 5 of 5",
+                                                    "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security.",
+                                                    "Try again",
+                                                    "Start",
+                                                    "Install",
+                                                    "Discord\nChat and voice",
+                                                    "Your PC",
+                                                    "Roblox\nSign-in and games",
+                                                    "Wattpad\nStories and covers",
+                                                    "Method\n-",
+                                                    "DNS\n-",
+                                                    "Windows service\n-",
+                                                    "Discord bridge\n-",
+                                                    "Latest event\nNo entries yet"
+                                                ],
+                                      "exit":  0,
+                                      "screen":  "dll-wrongabi.png"
+                                  }
+                   },
+                   {
+                       "name":  "wrongabi DLL: never a false status",
+                       "pass":  true,
+                       "detail":  [
+                                      "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security."
+                                  ]
+                   },
+                   {
+                       "name":  "wrongabi DLL: message says what fixes it",
+                       "pass":  true,
+                       "detail":  [
+                                      "VasleshKon",
+                                      "Status\nTab 1 of 5",
+                                      "Connection test\nTab 2 of 5",
+                                      "Log\nTab 3 of 5",
+                                      "Settings\nTab 4 of 5",
+                                      "Help\nTab 5 of 5",
+                                      "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security.",
+                                      "Try again",
+                                      "Start",
+                                      "Install",
+                                      "Discord\nChat and voice",
+                                      "Your PC",
+                                      "Roblox\nSign-in and games",
+                                      "Wattpad\nStories and covers",
+                                      "Method\n-",
+                                      "DNS\n-",
+                                      "Windows service\n-",
+                                      "Discord bridge\n-",
+                                      "Latest event\nNo entries yet"
+                                  ]
+                   },
+                   {
+                       "name":  "truncated DLL: no crash",
+                       "pass":  true,
+                       "detail":  {
+                                      "statuses":  [
+                                                       "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security."
+                                                   ],
+                                      "names":  [
+                                                    "VasleshKon",
+                                                    "Status\nTab 1 of 5",
+                                                    "Connection test\nTab 2 of 5",
+                                                    "Log\nTab 3 of 5",
+                                                    "Settings\nTab 4 of 5",
+                                                    "Help\nTab 5 of 5",
+                                                    "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security.",
+                                                    "Try again",
+                                                    "Start",
+                                                    "Install",
+                                                    "Discord\nChat and voice",
+                                                    "Your PC",
+                                                    "Roblox\nSign-in and games",
+                                                    "Wattpad\nStories and covers",
+                                                    "Method\n-",
+                                                    "DNS\n-",
+                                                    "Windows service\n-",
+                                                    "Discord bridge\n-",
+                                                    "Latest event\nNo entries yet"
+                                                ],
+                                      "exit":  0,
+                                      "screen":  "dll-truncated.png"
+                                  }
+                   },
+                   {
+                       "name":  "truncated DLL: never a false status",
+                       "pass":  true,
+                       "detail":  [
+                                      "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security."
+                                  ]
+                   },
+                   {
+                       "name":  "truncated DLL: message says what fixes it",
+                       "pass":  true,
+                       "detail":  [
+                                      "VasleshKon",
+                                      "Status\nTab 1 of 5",
+                                      "Connection test\nTab 2 of 5",
+                                      "Log\nTab 3 of 5",
+                                      "Settings\nTab 4 of 5",
+                                      "Help\nTab 5 of 5",
+                                      "Status: Could not read status. Extract the whole VasleshKon ZIP into a new folder and start it from there. If that fails, check Protection history in Windows Security.",
+                                      "Try again",
+                                      "Start",
+                                      "Install",
+                                      "Discord\nChat and voice",
+                                      "Your PC",
+                                      "Roblox\nSign-in and games",
+                                      "Wattpad\nStories and covers",
+                                      "Method\n-",
+                                      "DNS\n-",
+                                      "Windows service\n-",
+                                      "Discord bridge\n-",
+                                      "Latest event\nNo entries yet"
+                                  ]
+                   },
+                   {
+                       "name":  "original installs",
+                       "pass":  true,
+                       "detail":  "exit 0, output in install.txt"
+                   },
+                   {
+                       "name":  "shows Running, as the original reports",
+                       "pass":  true,
+                       "detail":  {
+                                      "app":  "Status: Running. Discord and Roblox enabled. You can close this window.",
+                                      "names":  [
+                                                    "VasleshKon",
+                                                    "Status\nTab 1 of 5",
+                                                    "Connection test\nTab 2 of 5",
+                                                    "Log\nTab 3 of 5",
+                                                    "Settings\nTab 4 of 5",
+                                                    "Help\nTab 5 of 5",
+                                                    "Status: Running. Discord and Roblox enabled. You can close this window.",
+                                                    "Stop",
+                                                    "Repair",
+                                                    "This version can only read. Setup and changes are not available yet.",
+                                                    "Discord\nChat and voice",
+                                                    "Your PC",
+                                                    "Roblox\nSign-in and games",
+                                                    "Wattpad\nStories and covers",
+                                                    "Method\nAutomatic",
+                                                    "DNS\nBuilt into proxy",
+                                                    "Windows service\nStarts automatically",
+                                                    "Discord bridge\nOn",
+                                                    "Latest event\n14:31  Offline. VasleshKon will resume when the connection returns."
+                                                ],
+                                      "original":  {
+                                                       "services":  [
+                                                                        "Discord",
+                                                                        "Roblox"
+                                                                    ],
+                                                       "hosts":  true,
+                                                       "dns":  false,
+                                                       "sysdns":  false,
+                                                       "proxy":  true,
+                                                       "portbusy":  "",
+                                                       "task":  true,
+                                                       "taskexists":  true,
+                                                       "taskproblem":  "",
+                                                       "mode":  "auto",
+                                                       "learned":  "",
+                                                       "dnspref":  "auto",
+                                                       "bridge":  true,
+                                                       "bridgeset":  "on",
+                                                       "tray":  "on",
+                                                       "loglevel":  "normal",
+                                                       "conflicts":  [
+
+                                                                     ]
+                                                   },
+                                      "screen":  "running.png"
+                                  }
+                   },
+                   {
+                       "name":  "shows Stopped, as the original reports",
+                       "pass":  true,
+                       "detail":  {
+                                      "app":  "Status: Stopped. Discord and Roblox unavailable. Click Start to reconnect.",
+                                      "names":  [
+                                                    "VasleshKon",
+                                                    "Status\nTab 1 of 5",
+                                                    "Connection test\nTab 2 of 5",
+                                                    "Log\nTab 3 of 5",
+                                                    "Settings\nTab 4 of 5",
+                                                    "Help\nTab 5 of 5",
+                                                    "Status: Stopped. Discord and Roblox unavailable. Click Start to reconnect.",
+                                                    "Start",
+                                                    "Repair",
+                                                    "This version can only read. Setup and changes are not available yet.",
+                                                    "Discord\nChat and voice",
+                                                    "Your PC",
+                                                    "Roblox\nSign-in and games",
+                                                    "Wattpad\nStories and covers",
+                                                    "Method\nAutomatic",
+                                                    "DNS\nBuilt into proxy",
+                                                    "Windows service\nStarts automatically",
+                                                    "Discord bridge\nStopped",
+                                                    "Latest event\n14:31  Offline. VasleshKon will resume when the connection returns."
+                                                ],
+                                      "original":  {
+                                                       "services":  [
+                                                                        "Discord",
+                                                                        "Roblox"
+                                                                    ],
+                                                       "hosts":  true,
+                                                       "dns":  false,
+                                                       "sysdns":  false,
+                                                       "proxy":  false,
+                                                       "portbusy":  "",
+                                                       "task":  true,
+                                                       "taskexists":  true,
+                                                       "taskproblem":  "",
+                                                       "mode":  "auto",
+                                                       "learned":  "",
+                                                       "dnspref":  "auto",
+                                                       "bridge":  false,
+                                                       "bridgeset":  "on",
+                                                       "tray":  "on",
+                                                       "loglevel":  "normal",
+                                                       "conflicts":  [
+
+                                                                     ]
+                                                   },
+                                      "screen":  "stopped.png"
+                                  }
+                   },
+                   {
+                       "name":  "no crash or hang in the event log",
+                       "pass":  true,
+                       "detail":  [
+
+                                  ]
+                   }
+               ]
+}

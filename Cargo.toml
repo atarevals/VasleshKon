@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/wire", "crates/client", "crates/windows", "tools/wiregen"]
+
+[workspace.package]
+version = "3.0.0-dev"
+edition = "2024"
+rust-version = "1.101"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+vk-core = { path = "crates/core" }
+vk-wire = { path = "crates/wire" }
+vk-windows = { path = "crates/windows" }
+prost = "=0.14.6"
+prost-build = "=0.14.6"
+rcgen = { version = "=0.14.12", default-features = false }
+rustls = { version = "=0.23.49", default-features = false }
+serde_json = { version = "=1.0.157", features = ["preserve_order"] }
+tokio = { version = "=1.55.1", default-features = false }
+windows = { version = "=0.101.0", default-features = false, features = ["std"] }
+windows-sys = "=0.101.0"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

@@ -1,0 +1,360 @@
+// The only wire schema between Flutter, the Rust client and the Windows host.
+// Reserve removed field numbers. Never reuse them.
+syntax = "proto3";
+
+package vk.v1;
+
+message Hello {
+  uint32 abi_version = 1;
+  uint32 protocol_major = 2;
+  uint32 protocol_minor = 3;
+  string build = 4;
+  // Identifies one lifetime of the state owner. Sequence numbers restart with it.
+  string epoch = 5;
+}
+
+message Command {
+  string id = 1;
+  // Revision the caller last saw. Zero skips the check and is valid only for reads.
+  uint64 expected_revision = 2;
+  oneof action {
+    RefreshStatus refresh_status = 10;
+    Start start = 11;
+    Stop stop = 12;
+    Cancel cancel = 13;
+    GetCatalog get_catalog = 14;
+    EvaluateDraft evaluate_draft = 15;
+    Apply apply = 16;
+    Remove remove = 17;
+    Answer answer = 18;
+    Diagnose diagnose = 19;
+    FixDiscord fix_discord = 20;
+    SetSystemDns set_system_dns = 21;
+    ReadLog read_log = 22;
+    ClearLog clear_log = 23;
+    GetReport get_report = 24;
+    CheckUpdate check_update = 25;
+    OpenLink open_link = 26;
+  }
+}
+
+message RefreshStatus {}
+message Start {}
+message Stop {}
+message Cancel {
+  string operation_id = 1;
+}
+message GetCatalog {}
+// Reads only. Tells what the choices would do before anyone applies them.
+message EvaluateDraft {
+  Draft draft = 1;
+}
+// Install, repair or apply changes, whichever the draft amounts to.
+message Apply {
+  Draft draft = 1;
+  bool restart_apps = 2;
+}
+message Remove {}
+// The reply to Event.question. Any other answer, or none, changes nothing.
+message Answer {
+  string operation_id = 1;
+  string question_id = 2;
+  Choice choice = 3;
+}
+message Diagnose {
+  repeated Service services = 1;
+}
+message FixDiscord {}
+message SetSystemDns {
+  bool cloudflare = 1;
+}
+message ReadLog {
+  bool issues_only = 1;
+}
+message ClearLog {}
+message GetReport {
+  ReportKind kind = 1;
+}
+message CheckUpdate {}
+// Opens one of our own pages in the browser. The addresses are in Rust. Replies with a snapshot.
+message OpenLink {
+  Link link = 1;
+}
+
+message Draft {
+  repeated Service services = 1;
+  string mode = 2;
+  string dns = 3;
+  bool bridge = 4;
+  bool tray = 5;
+  bool problems_only_log = 6;
+  // Absent in older packages, which always connected at boot.
+  bool manual_connect = 7;
+}
+
+enum Choice {
+  CHOICE_UNSPECIFIED = 0;
+  CHOICE_CANCEL = 1;
+  // Go on without stopping the conflicting programs.
+  CHOICE_KEEP = 2;
+  // Stop exactly what the question named.
+  CHOICE_STOP = 3;
+}
+
+enum Link {
+  LINK_UNSPECIFIED = 0;
+  LINK_REPOSITORY = 1;
+  LINK_QUESTION = 2;
+  LINK_CONNECTION_ISSUE = 3;
+  LINK_LATEST_RELEASE = 4;
+}
+
+enum ReportKind {
+  REPORT_KIND_UNSPECIFIED = 0;
+  REPORT_KIND_CONNECTION = 1;
+  REPORT_KIND_DISCORD = 2;
+  // The newest log entries, as the log page shows them.
+  REPORT_KIND_LOG = 3;
+}
+
+message Reply {
+  string command_id = 1;
+  oneof result {
+    Snapshot snapshot = 10;
+    Accepted accepted = 11;
+    Failure failure = 12;
+    Catalog catalog = 13;
+    DraftState draft = 14;
+    LogView log = 15;
+    // Text for the clipboard, already masked.
+    string report = 16;
+    // Tag of a newer release. Empty when there is none or nothing could be read.
+    string newer_release = 17;
+  }
+}
+
+// The choices this build offers, in display order. The UI adds only names and descriptions.
+message Catalog {
+  repeated Service services = 1;
+  repeated string modes = 2;
+  repeated string dns = 3;
+  Draft defaults = 4;
+  // Of the engine, for the settings page.
+  string version = 5;
+}
+
+message DraftState {
+  // Set when the draft cannot be applied, for example without a service.
+  ErrorCode problem = 1;
+  SetupAction setup = 2;
+  // Names of the Draft fields that differ from what is installed.
+  repeated string changed = 3;
+  bool restarts_discord = 4;
+}
+
+message LogView {
+  repeated Line rows = 1;
+  string summary = 2;
+}
+
+message Line {
+  Severity severity = 1;
+  // HH:mm:ss, or empty.
+  string time = 2;
+  string text = 3;
+}
+
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0;
+  SEVERITY_HEADING = 1;
+  SEVERITY_GOOD = 2;
+  SEVERITY_INFO = 3;
+  SEVERITY_BAD = 4;
+}
+
+// The request was queued. This never means that it succeeded.
+message Accepted {
+  string operation_id = 1;
+}
+
+message Failure {
+  ErrorCode code = 1;
+  bool retryable = 2;
+  string field = 3;
+  uint64 last_revision = 4;
+  // Sanitized detail for logs and support. The UI translates the code instead.
+  string detail = 5;
+}
+
+enum ErrorCode {
+  ERROR_CODE_UNSPECIFIED = 0;
+  ERROR_CODE_MALFORMED_REQUEST = 1;
+  ERROR_CODE_INCOMPATIBLE_VERSION = 2;
+  ERROR_CODE_UNSUPPORTED = 3;
+  ERROR_CODE_STALE_REVISION = 4;
+  ERROR_CODE_DUPLICATE_ID = 5;
+  ERROR_CODE_INVALID_SELECTION = 6;
+  ERROR_CODE_CONFIG_INVALID = 7;
+  ERROR_CODE_PERMISSION_DENIED = 8;
+  ERROR_CODE_PORT_BUSY = 9;
+  ERROR_CODE_OWNER_MISMATCH = 10;
+  ERROR_CODE_ROUTE_INCOMPLETE = 11;
+  ERROR_CODE_OFFLINE = 12;
+  ERROR_CODE_TEST_FAILED = 13;
+  ERROR_CODE_SERVICE_UNAVAILABLE = 14;
+  ERROR_CODE_INTERNAL = 15;
+  // The user stopped it, and everything is as before.
+  ERROR_CODE_CANCELLED = 16;
+}
+
+message Event {
+  string epoch = 1;
+  uint64 seq = 2;
+  string operation_id = 3;
+  oneof payload {
+    Phase progress = 10;
+    // Confirmed state. Only this or a Reply snapshot may display success.
+    Snapshot confirmed = 11;
+    Failure failed = 12;
+    Line line = 13;
+    // The operation waits for Answer. It cancels itself if none comes.
+    Question question = 14;
+    // End of an operation that does not change the installation, such as Diagnose.
+    Finished finished = 15;
+  }
+}
+
+message Question {
+  string id = 1;
+  QuestionKind kind = 2;
+  // Exactly what CHOICE_STOP would stop.
+  repeated string names = 3;
+}
+
+enum QuestionKind {
+  QUESTION_KIND_UNSPECIFIED = 0;
+  QUESTION_KIND_CONFLICTS = 1;
+  QUESTION_KIND_PORT_PROGRAM = 2;
+  QUESTION_KIND_PORT_SERVICE = 3;
+}
+
+message Finished {
+  // The exit code of the matching command line action.
+  uint32 code = 1;
+}
+
+// Every frame the host sends after its Hello. Reply and Event overlap on the wire, so an
+// Accepted reply could otherwise be read as a confirmed event.
+message HostFrame {
+  oneof kind {
+    Reply reply = 1;
+    Event event = 2;
+  }
+}
+
+enum Phase {
+  PHASE_UNSPECIFIED = 0;
+  PHASE_UNKNOWN = 1;
+  PHASE_NOT_INSTALLED = 2;
+  PHASE_REPAIR_NEEDED = 3;
+  PHASE_STOPPED = 4;
+  PHASE_RUNNING = 5;
+  PHASE_STARTING = 6;
+  PHASE_STOPPING = 7;
+}
+
+enum Service {
+  SERVICE_UNSPECIFIED = 0;
+  SERVICE_DISCORD = 1;
+  SERVICE_ROBLOX = 2;
+  SERVICE_WATTPAD = 3;
+}
+
+enum Startup {
+  STARTUP_UNSPECIFIED = 0;
+  STARTUP_UNKNOWN = 1;
+  STARTUP_ABSENT = 2;
+  STARTUP_AUTOMATIC = 3;
+  STARTUP_NEEDS_REPAIR = 4;
+  STARTUP_MANUAL = 5;
+}
+
+enum BridgeState {
+  BRIDGE_STATE_UNSPECIFIED = 0;
+  BRIDGE_STATE_NOT_APPLICABLE = 1;
+  BRIDGE_STATE_ON = 2;
+  BRIDGE_STATE_OFF_IN_SETTINGS = 3;
+  BRIDGE_STATE_STOPPED = 4;
+  BRIDGE_STATE_UNKNOWN = 5;
+}
+
+enum SetupAction {
+  SETUP_ACTION_UNSPECIFIED = 0;
+  SETUP_ACTION_INSTALL = 1;
+  SETUP_ACTION_REPAIR = 2;
+  SETUP_ACTION_APPLY = 3;
+}
+
+// Every decision below is made in Rust. The UI only renders it.
+message Snapshot {
+  string epoch = 1;
+  uint64 seq = 2;
+  uint64 revision = 3;
+  Phase phase = 4;
+  repeated Service services = 5;
+  Routes routes = 6;
+  Startup startup = 7;
+  BridgeState bridge = 8;
+  Settings applied = 9;
+  Problem problem = 10;
+  AvailableActions actions = 11;
+  string active_operation = 12;
+  // Names of facts that could not be read, for example "service" or "hosts".
+  repeated string unknown_facts = 13;
+  // The newest log entry for the status page.
+  string latest_event = 14;
+  // An interrupted setup left work behind. Explains PHASE_REPAIR_NEEDED in the UI. Always false
+  // while active_operation is set, because a running setup looks the same on disk.
+  bool setup_unfinished = 15;
+}
+
+// A route that could not be read is false here and named in Snapshot.unknown_facts.
+message Routes {
+  bool hosts = 1;
+  bool dns_rule = 2;
+  bool system_dns_cloudflare = 3;
+}
+
+message Settings {
+  // Empty when nothing is installed.
+  string mode = 1;
+  string learned_method = 2;
+  string dns = 3;
+  bool bridge = 4;
+  bool tray = 5;
+  bool problems_only_log = 6;
+  // Absent in older packages, which always connected at boot.
+  bool manual_connect = 7;
+}
+
+message Problem {
+  oneof kind {
+    Conflicts conflicts = 1;
+    // Display label of whatever holds port 443, such as "nginx (PID 4120)".
+    string port_owner = 2;
+  }
+}
+
+message Conflicts {
+  repeated string names = 1;
+}
+
+message AvailableActions {
+  SetupAction setup = 1;
+  bool can_start = 2;
+  bool can_stop = 3;
+  bool can_remove = 4;
+  bool can_fix_discord = 5;
+  // False in a build or role that only reads.
+  bool can_apply = 6;
+}

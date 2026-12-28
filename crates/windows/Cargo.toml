@@ -1,0 +1,84 @@
+[package]
+name = "vk-windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "vasleshkon-service"
+path = "src/main.rs"
+
+# The console commands. The service program has no console, so the tray opens no window.
+[[bin]]
+name = "vasleshkon-cli"
+path = "src/cli.rs"
+
+# A harmless service for the VM checks in tests/vm/service. Never shipped.
+[[example]]
+name = "owner-test"
+path = "../../tests/vm/service/main.rs"
+
+# DNS rules and system DNS on a real Windows, for tests/vm/routing. Never shipped.
+[[example]]
+name = "dns-test"
+path = "../../tests/vm/routing/main.rs"
+
+# Interrupts a setup at a chosen step, only inside Windows Sandbox. Never shipped.
+[[example]]
+name = "setup-test"
+path = "../../tests/vm/setup/main.rs"
+required-features = ["sandbox-test"]
+
+[features]
+# Lets the setup-test example run the real setup inside Windows Sandbox. Never for a release.
+sandbox-test = []
+
+[dependencies]
+prost.workspace = true
+serde_json.workspace = true
+vk-core.workspace = true
+vk-wire.workspace = true
+
+[dev-dependencies]
+rcgen = { workspace = true, features = ["crypto", "ring"] }
+
+[target.'cfg(windows)'.dependencies]
+rustls = { workspace = true, features = ["ring", "std", "tls12"] }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+windows = { workspace = true, features = [
+  "Win32_Foundation",
+  "Win32_System_Com",
+  "Win32_System_Ole",
+  "Win32_System_TaskScheduler",
+  "Win32_System_Variant",
+  "Win32_System_Wmi",
+] }
+windows-sys = { workspace = true, features = [
+  "Wdk_System_SystemServices",
+  "Wdk_System_Threading",
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock",
+  "Win32_Security_Authorization",
+  "Win32_Security_Cryptography",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Console",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Environment",
+  "Win32_System_IO",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Pipes",
+  "Win32_System_Registry",
+  "Win32_System_Services",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints]
+workspace = true

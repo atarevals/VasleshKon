@@ -1,0 +1,108 @@
+name: Windows build and tests
+
+# Builds and tests only. It uses no secrets, publishes nothing and installs nothing as a service.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.50.4'
+  FLUTTER_COMMIT: fd84ba6db81a704a5cc59ea539c3ecc244c930b3
+  PROTOC_VERSION: '37.1'
+  PROTOC_SHA256: 45c8ba4bd45cee831504da9a1bd410e5c50e3a48bf658553de5586071e7640c0
+  PROTOC_PLUGIN_VERSION: '25.1.0'
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  windows:
+    name: Test and package
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    # A pwsh step reports only its last command, so every step runs one program that can fail.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: No executables in the repository
+        run: |
+          $exe = @(git ls-files '*.exe' '*.dll' '*.msi')
+          if ($exe.Count) { throw "Executable found: $exe" }
+
+      - name: Rust toolchain from rust-toolchain.toml
+        run: |
+          $channel = (Select-String -Path rust-toolchain.toml -Pattern '^channel = "(.+)"').Matches[0].Groups[1].Value
+          rustup toolchain install "$channel-x86_64-pc-windows-msvc" --profile minimal --component rustfmt,clippy
+
+      - name: Flutter at the pinned commit
+        run: |
+          $flutter = "$env:RUNNER_TEMP\flutter"
+          git clone --quiet --depth 1 --branch $env:FLUTTER_VERSION https://github.com/flutter/flutter.git $flutter
+          $head = git -C $flutter rev-parse HEAD
+          if ($head -ne $env:FLUTTER_COMMIT) { throw "Flutter $env:FLUTTER_VERSION is $head, expected $env:FLUTTER_COMMIT" }
+          "$flutter\bin" >> $env:GITHUB_PATH
+          "$env:LOCALAPPDATA\Pub\Cache\bin" >> $env:GITHUB_PATH
+
+      - name: protoc with a checked hash
+        run: |
+          $zip = "$env:RUNNER_TEMP\protoc.zip"
+          Invoke-WebRequest "https://github.com/protocolbuffers/protobuf/releases/download/v$env:PROTOC_VERSION/protoc-$env:PROTOC_VERSION-win64.zip" -OutFile $zip
+          $hash = (Get-FileHash $zip).Hash
+          if ($hash -ne $env:PROTOC_SHA256) { throw "protoc.zip is $hash" }
+          Expand-Archive $zip "$env:RUNNER_TEMP\protoc"
+          "PROTOC=$env:RUNNER_TEMP\protoc\bin\protoc.exe" >> $env:GITHUB_ENV
+
+      - name: Dart protoc plugin
+        run: dart pub global activate protoc_plugin $env:PROTOC_PLUGIN_VERSION
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Clippy for the VM test programs
+        run: cargo clippy --locked -p vk-windows --all-targets --features sandbox-test -- -D warnings
+
+      - name: Rust tests
+        run: cargo test --locked --workspace
+
+      - name: Generated types match the contract
+        run: pwsh -NoProfile -File tools/generate.ps1 -Check
+
+      - name: Flutter packages
+        working-directory: app
+        run: flutter pub get --enforce-lockfile
+
+      - name: Flutter analyze
+        working-directory: app
+        run: flutter analyze --no-pub
+
+      - name: Flutter tests
+        working-directory: app
+        run: flutter test --no-pub
+
+      - name: Engine library for the FFI tests
+        run: cargo build --locked -p vk-client
+
+      # test/live_test.dart is left out: it expects a machine that already has a proxy log.
+      - name: Flutter FFI tests against the library
+        working-directory: app
+        run: |
+          $env:VK_CLIENT_DLL = "$env:GITHUB_WORKSPACE\target\debug\vk_client.dll"
+          flutter test --no-pub test/ffi_test.dart
+
+      - name: Package self-test
+        run: pwsh -NoProfile -File tools/package.ps1 -SelfTest -Output "$env:RUNNER_TEMP\selftest"
+
+      - name: Package
+        run: pwsh -NoProfile -File tools/package.ps1 -Target windows-x64 -Output "$env:RUNNER_TEMP\package"

@@ -1,0 +1,3 @@
+# The service runs from its own folder on clean machines, so it must not need the VC runtime.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
