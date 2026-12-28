@@ -249,6 +249,91 @@ fn update_hosts_refresh_after_five_dead_addresses() {
 }
 
 #[test]
+fn previews_try_a_second_method_without_global_tuning_and_remember_the_address() {
+    for host in [
+        "media.discordapp.net",
+        "cdn.discordapp.com",
+        "images-ext-1.discordapp.net",
+    ] {
+        let mut run = Run::new(host, Mode::Auto, ips(3), memory());
+        let first = run.attempt(Event::Start);
+        assert_eq!(first.proof, Proof::Flight);
+        let second = run.attempt(Event::Blocked);
+        assert_ne!(second.method, first.method);
+        assert_ne!(second.address, first.address);
+        assert_eq!(run.next(Event::Connected), Action::Relay { save: None });
+        let mut retry = Run::new(host, Mode::Auto, ips(3), run.memory);
+        let reused = retry.attempt(Event::Start);
+        assert_eq!(reused.address, second.address);
+        assert_eq!(reused.method, second.method);
+        assert!(matches!(retry.next(Event::Blocked), Action::Try(_)));
+        assert_eq!(retry.memory.methods.method, Mode::SplitSni);
+    }
+}
+
+#[test]
+fn manual_media_selection_is_preserved() {
+    let mut run = Run::new("media.discordapp.net", Mode::TlsRec, ips(1), memory());
+    assert_eq!(
+        run.attempt(Event::Start).method,
+        Method::Manual(Mode::TlsRec)
+    );
+    assert!(matches!(run.next(Event::Blocked), Action::Close(_)));
+}
+
+#[test]
+fn voice_gateway_reconnects_do_not_wait_for_global_tuning() {
+    let host = "c-fra1.discord.media";
+    let mut run = Run::new(host, Mode::Auto, ips(2), memory());
+    let first = run.attempt(Event::Start);
+    assert!(first.connect_timeout + first.reply_timeout < ms(4000));
+    assert_eq!(first.proof, Proof::Flight);
+    let second = run.attempt(Event::Blocked);
+    assert_ne!(first.address, second.address);
+    assert_eq!(run.next(Event::Connected), Action::Relay { save: None });
+    let mut retry = Run::new(host, Mode::Auto, ips(2), run.memory);
+    assert_eq!(retry.attempt(Event::Start).address, second.address);
+}
+
+#[test]
+fn a_failed_voice_reconnect_does_not_leave_unreachable_ips_cached() {
+    let host = "voice.discord.media";
+    let mut memory = memory();
+    memory.dns.finish(
+        host,
+        Some((
+            0,
+            Answer {
+                ips: ips(1),
+                ttl: 300,
+            },
+        )),
+        0,
+        ZERO,
+    );
+    let mut run = Run::new(host, Mode::Auto, ips(1), memory);
+    run.attempt(Event::Start);
+    assert_eq!(run.next(Event::NoConnect), Action::Refresh);
+    assert_eq!(
+        run.next(Event::Refreshed(None)),
+        Action::Close(Reason::Unreachable)
+    );
+    assert_eq!(run.memory.dns.plan(host, ZERO), Plan::Query);
+}
+
+#[test]
+fn uploads_prefer_normal_tls_without_retuning_voice_or_gateway() {
+    let host = "discord-attachments-uploads-prd.storage.googleapis.com";
+    let mut run = Run::new(host, Mode::Auto, ips(1), memory());
+    let global = run.memory.methods.method;
+    assert_eq!(run.attempt(Event::Start).method, Method::Plain);
+    assert_eq!(run.attempt(Event::Blocked).method, Method::Manual(global));
+    assert_ne!(run.next(Event::Blocked), Action::Tune);
+    assert_eq!(run.next(Event::Connected), Action::Relay { save: None });
+    assert_eq!(run.memory.methods.method, global);
+}
+
+#[test]
 fn a_failed_update_host_forgets_its_addresses_and_methods() {
     let mut memory = memory();
     let answer = Answer {

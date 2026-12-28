@@ -189,12 +189,47 @@ fn bad_datagrams_are_ignored() {
 }
 
 #[test]
+fn repeated_voice_questions_share_work_and_keep_their_own_ids() {
+    let setup = Setup::new();
+    setup.fake.hold(true);
+    let waiting = client(setup.dns);
+    for id in 1..=8 {
+        waiting.send(&build_query(VOICE, id).unwrap()).unwrap();
+    }
+    let deadline = Instant::now() + Duration::from_secs(3);
+    while setup.fake.state().running == 0 {
+        assert!(Instant::now() < deadline);
+        thread::sleep(Duration::from_millis(5));
+    }
+    assert!(addresses(setup.dns, "discord.com").is_ok());
+    let running = setup.fake.state().running;
+    setup.fake.hold(false);
+    assert_eq!(running, 1);
+    let mut ids = Vec::new();
+    for _ in 0..8 {
+        let reply = receive(&waiting);
+        assert_eq!(parse_answer(&reply).unwrap().ips, [VOICE_IP]);
+        ids.push(u16::from_be_bytes([reply[0], reply[1]]));
+    }
+    ids.sort_unstable();
+    assert_eq!(ids, (1..=8).collect::<Vec<_>>());
+}
+
+#[test]
 fn slow_voice_lookups_are_limited_and_block_nobody() {
     let setup = Setup::new();
     setup.fake.hold(true);
     let waiting = client(setup.dns);
-    for _ in 0..200 {
-        waiting.send(&build_query(VOICE, 1).unwrap()).unwrap();
+    // Concurrent requests for the same name share a lookup. Exercise the
+    // worker limit with distinct names so the 32 slots really fill up.
+    for i in 0..200 {
+        let host = format!("voice{i}.discord.media");
+        setup
+            .fake
+            .state()
+            .answers
+            .insert(host.clone(), vec![VOICE_IP]);
+        waiting.send(&build_query(&host, 1).unwrap()).unwrap();
     }
     let deadline = Instant::now() + Duration::from_secs(5);
     while setup.fake.state().running < 32 {

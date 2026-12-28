@@ -26,6 +26,34 @@ fn names(order: &[Method]) -> Vec<&'static str> {
 }
 
 #[test]
+fn interleaved_voice_gateways_keep_independent_retry_state() {
+    let mut state = MethodState::default();
+    let a = "c-fra1.discord.media";
+    let b = "c-fra2.discord.media";
+    assert_eq!(state.voice_port(a, 2053, at(0)), 2053);
+    assert_eq!(state.voice_port(b, 2053, at(1)), 2053);
+    assert_eq!(state.voice_port(a, 2053, at(2)), 443);
+    assert_eq!(state.voice_port(b, 2053, at(3)), 443);
+}
+
+#[test]
+fn voice_retries_use_https_once_and_never_switch_other_hosts() {
+    let host = "c-fra1-test.discord.media";
+    let mut state = MethodState::default();
+    assert_eq!(state.voice_port(host, 2053, at(0)), 2053);
+    assert_eq!(state.voice_port("other.discord.media", 2053, at(6)), 2053);
+    assert_eq!(state.voice_port(host, 2053, at(19)), 443);
+    assert_eq!(state.voice_port(host, 2053, at(26)), 2053);
+    assert_eq!(state.voice_port(host, 2053, at(80)), 2053);
+    state.network_changed();
+    assert_eq!(state.voice_port(host, 2053, at(82)), 2053);
+    assert_eq!(state.voice_port(host, 443, at(84)), 443);
+    assert_eq!(state.voice_port(host, 8443, at(86)), 8443);
+    assert_eq!(state.voice_port("c-fra1.example.com", 2053, at(90)), 2053);
+    assert_eq!(state.voice_port("c-fra1.example.com", 2053, at(95)), 2053);
+}
+
+#[test]
 fn scores_add_oob_and_fragment_penalties() {
     for &mode in strategies() {
         let penalty = match mode {

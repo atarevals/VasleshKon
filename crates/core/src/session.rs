@@ -7,11 +7,11 @@ use std::time::Duration;
 
 use crate::config::Mode;
 use crate::methods::{
-    Method, MethodState, is_drop, is_update_host, pick_best, prefer_measured, should_recheck,
-    strategies, update_attempts,
+    Method, MethodState, is_drop, is_update_host, is_voice_gateway, pick_best, prefer_measured,
+    should_recheck, strategies, update_attempts, uses_host_route,
 };
 use crate::resolver::DnsState;
-use crate::services::Service;
+use crate::services::{DISCORD_UPLOAD, Service};
 
 const UPDATE_ATTEMPTS: u32 = 64;
 const UPDATE_LIMIT: Duration = Duration::from_secs(11);
@@ -129,13 +129,18 @@ impl Session {
             let start = methods.update_start(host, &ip_addresses(&addresses));
             plan = update_attempts(&order, addresses.len(), start);
         }
+        let address = if automatic && uses_host_route(host) {
+            methods.update_start(host, &ip_addresses(&addresses))
+        } else {
+            0
+        };
         Self {
             host: host.to_owned(),
             automatic,
             update,
             started,
             addresses,
-            address: 0,
+            address,
             method: order[0],
             order,
             position: 0,
@@ -216,7 +221,7 @@ impl Session {
                 if !self.automatic {
                     return self.give_up(memory, now);
                 }
-                if !self.tuned {
+                if !self.tuned && self.host != DISCORD_UPLOAD && !uses_host_route(&self.host) {
                     self.tuned = true;
                     return Action::Tune;
                 }
@@ -238,6 +243,10 @@ impl Session {
 
         let (connect, proof, reply) = if self.update {
             (1500, Proof::Flight, 2200)
+        } else if self.automatic && is_voice_gateway(&self.host) {
+            (1200, Proof::Flight, 1800)
+        } else if self.automatic && uses_host_route(&self.host) {
+            (1500, Proof::Flight, 2500)
         } else if is_update_host(&self.host) {
             (3000, Proof::Flight, 6000)
         } else {
@@ -268,8 +277,10 @@ impl Session {
     }
 
     fn give_up(&mut self, memory: &mut Memory, now: Duration) -> Action {
-        if self.update {
+        if self.update || self.no_connect > 0 {
             memory.dns.forget(&self.host, &self.addresses);
+        }
+        if self.update {
             memory.methods.failed(&self.host, &self.blocked, now);
         }
         Action::Close(if self.blocked.is_empty() {
@@ -350,8 +361,10 @@ pub fn test_host(services: &[Service]) -> &'static str {
         "discord.com"
     } else if services.contains(&Service::Roblox) {
         "www.roblox.com"
-    } else {
+    } else if services.contains(&Service::Wattpad) {
         "www.wattpad.com"
+    } else {
+        services.first().map_or("discord.com", |s| s.domains()[0])
     }
 }
 

@@ -11,11 +11,11 @@ use std::ptr::null_mut;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 
-use vk_core::config::{LogLevel, Mode, ServiceConfig};
+use vk_core::config::{Dns, LogLevel, Mode, ServiceConfig};
 use vk_core::log::{ROTATE_ABOVE, line, recent_half};
 use vk_core::methods::{Method, format_saved, parse_saved};
 use vk_core::resolver::Answer;
-use vk_core::services::Service;
+use vk_core::services::{DISCORD_UPLOAD, Service};
 use vk_core::session::Probe;
 use vk_core::status::{PROXY_PORT, UPDATE_BRIDGE_PORT, VOICE_PORTS};
 use windows_sys::Win32::Foundation::{ERROR_SUCCESS, HANDLE};
@@ -28,7 +28,7 @@ use windows_sys::Win32::System::SystemInformation::GetLocalTime;
 
 use crate::bridge;
 use crate::dns;
-use crate::lookup::Resolvers;
+use crate::lookup::{Resolvers, attachment_probe, dnspro_upload};
 use crate::reason;
 use crate::tls::{TlsClient, Versions};
 use crate::transport::{Backend, Proxy, Settings, lock};
@@ -116,12 +116,13 @@ impl Engine {
         };
         let settings = Settings {
             mode: config.mode,
-            services: config.services.clone(),
+            services: Service::connected(&config.services),
             dns: config.dns,
             server_port: network.server_port,
             voice_proxied: !voice.is_empty(),
         };
         let backend = Live {
+            auto_dns: config.dns == Dns::Auto,
             tls: network.tls.clone(),
             lookup: network.lookup,
             files,
@@ -177,6 +178,7 @@ impl Engine {
 }
 
 struct Live {
+    auto_dns: bool,
     tls: TlsClient,
     lookup: Lookup,
     files: Files,
@@ -184,7 +186,23 @@ struct Live {
 
 impl Backend for Live {
     fn lookup(&self, host: &str, order: &[usize]) -> Option<(usize, Answer)> {
-        (self.lookup)(host, order)
+        let (winner, mut answer) = (self.lookup)(host, order)?;
+        if self.auto_dns
+            && host == DISCORD_UPLOAD
+            && let Some(&ip) = answer.ips.first()
+            && vk_core::resolver::is_public(ip)
+            && let Some(reply) = attachment_probe(&self.tls, SocketAddrV4::new(ip, 443))
+            && vk_core::diagnose::attachment_restricted(&reply)
+        {
+            if let Some(route) = dnspro_upload(&self.tls) {
+                self.log("[i] Google Storage declined the direct route. Using DNSPro for Discord attachments only.");
+                answer = route;
+            } else {
+                // Leave this attempt to Discord and try discovery again on the next connection.
+                answer.ttl = 0;
+            }
+        }
+        Some((winner, answer))
     }
 
     fn probe(&self, host: &str, address: SocketAddrV4, method: Mode) -> Probe {

@@ -16,6 +16,7 @@ use vk_core::resolver::{
     Answer, Endpoint, LAST_WAVE_WAIT, QUERY_TIMEOUT, RESOLVERS, Resolver, WAVE_WAIT, WAVES,
     accepts, build_query, id_matches, parse_answer,
 };
+use vk_core::services::DISCORD_UPLOAD;
 use windows_sys::Win32::Security::Cryptography::{
     BCRYPT_USE_SYSTEM_PREFERRED_RNG, BCryptGenRandom,
 };
@@ -132,8 +133,12 @@ fn dns_error(code: u8) -> io::Error {
 }
 
 fn udp(address: SocketAddrV4, query: &[u8]) -> io::Result<Vec<u8>> {
+    udp_with_timeout(address, query, QUERY_TIMEOUT)
+}
+
+fn udp_with_timeout(address: SocketAddrV4, query: &[u8], timeout: Duration) -> io::Result<Vec<u8>> {
     let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))?;
-    socket.set_read_timeout(Some(QUERY_TIMEOUT))?;
+    socket.set_read_timeout(Some(timeout))?;
     // Connected, so datagrams from anyone else are dropped.
     socket.connect(address)?;
     socket.send(query)?;
@@ -146,8 +151,48 @@ fn udp(address: SocketAddrV4, query: &[u8]) -> io::Result<Vec<u8>> {
     Ok(reply)
 }
 
+/// A read-only check over verified TLS. Never include a real file URL or credentials.
+pub(crate) fn attachment_probe(tls: &TlsClient, server: SocketAddrV4) -> Option<(u16, Vec<u8>)> {
+    let request = format!(
+        "GET /attachments/connectivity-check HTTP/1.1\r\nHost: {DISCORD_UPLOAD}\r\nConnection: close\r\n\r\n"
+    );
+    let times = Times {
+        whole: Duration::from_secs(3),
+        read: Duration::from_secs(2),
+    };
+    https_fetch(tls, server, DISCORD_UPLOAD, &request, times, 4096).ok()
+}
+
+/// DNSPro's published resolver also serves its smart DNS route. Ignore any
+/// other address in the UDP response, including private and unrelated hosts.
+pub(crate) fn dnspro_upload(tls: &TlsClient) -> Option<Answer> {
+    const DNSPRO: Ipv4Addr = Ipv4Addr::new(80, 244, 11, 244);
+    // A single lost datagram should not decide every upload until the cache expires.
+    let reply = [800, 1400].into_iter().find_map(|ms| {
+        let query = build_query(DISCORD_UPLOAD, random_id().ok()?)?;
+        udp_with_timeout(
+            SocketAddrV4::new(DNSPRO, 53),
+            &query,
+            Duration::from_millis(ms),
+        )
+        .ok()
+    })?;
+    let answer = parse_answer(&reply).ok()?;
+    if !answer.ips.contains(&DNSPRO) {
+        return None;
+    }
+    let proof = attachment_probe(tls, SocketAddrV4::new(DNSPRO, 443))?;
+    vk_core::diagnose::attachment_route_usable(&proof).then(|| Answer {
+        ips: vec![DNSPRO],
+        ttl: answer.ttl.min(300),
+    })
+}
+
 fn random_id() -> io::Result<u16> {
-    let mut id = [0; 2];
+    Ok(u16::from_ne_bytes(random_bytes()?))
+}
+pub(crate) fn random_bytes<const N: usize>() -> io::Result<[u8; N]> {
+    let mut id = [0; N];
     // SAFETY: the buffer is writable for the length given, and no algorithm handle is needed.
     let status = unsafe {
         BCryptGenRandom(
@@ -160,7 +205,7 @@ fn random_id() -> io::Result<u16> {
     if status != 0 {
         return Err(io::Error::other("no random numbers"));
     }
-    Ok(u16::from_ne_bytes(id))
+    Ok(id)
 }
 
 /// A DNS over HTTPS GET (RFC 8484). The certificate must name the resolver's address.

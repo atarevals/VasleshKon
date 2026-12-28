@@ -6,12 +6,13 @@ use std::net::IpAddr;
 use std::time::Duration;
 
 use crate::config::Mode;
+use crate::services::DISCORD_UPLOAD;
 
 const STATE_PREFIX: &str = "v9:";
 const DEAD_FOR: Duration = Duration::from_secs(60);
 const EARLY_DROP: Duration = Duration::from_secs(2);
 
-/// One connection attempt. `Plain` and `Packed` are only tried on update hosts and never saved.
+/// One connection attempt. `Plain` and `Packed` are never saved as global methods.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Method {
     Plain,
@@ -63,6 +64,21 @@ pub fn pick_best(passed: &[(Mode, u32)], mut confirm: impl FnMut(Mode) -> bool) 
         .into_iter()
         .map(|(method, _)| method)
         .find(|&method| confirm(method))
+}
+
+pub fn is_voice_gateway(host: &str) -> bool {
+    host.starts_with("c-") && host.ends_with(".discord.media")
+}
+
+pub fn uses_host_route(host: &str) -> bool {
+    is_voice_gateway(host)
+        || matches!(
+            host,
+            "media.discordapp.net"
+                | "cdn.discordapp.com"
+                | "images-ext-1.discordapp.net"
+                | "images-ext-2.discordapp.net"
+        )
 }
 
 pub fn is_update_host(host: &str) -> bool {
@@ -127,6 +143,7 @@ pub struct MethodState {
     dead: HashMap<String, Dead>,
     addresses: HashMap<String, IpAddr>,
     fail_streak: HashMap<Mode, u32>,
+    last_voice_2053: HashMap<String, Duration>,
 }
 
 impl Default for MethodState {
@@ -137,6 +154,7 @@ impl Default for MethodState {
             dead: HashMap::new(),
             addresses: HashMap::new(),
             fail_streak: HashMap::new(),
+            last_voice_2053: HashMap::new(),
         }
     }
 }
@@ -148,6 +166,22 @@ impl MethodState {
             method: self.method,
             ..Self::default()
         };
+    }
+
+    /// Cloudflare voice gateways also accept secure WebSockets on 443. A rapid
+    /// retry may arrive after TLS succeeded but the voice session never started.
+    /// Keep Discord's chosen host and try the alternate port only once per pair.
+    pub fn voice_port(&mut self, host: &str, requested: u16, now: Duration) -> u16 {
+        if requested != 2053 || !is_voice_gateway(host) {
+            return requested;
+        }
+        self.last_voice_2053
+            .retain(|_, started| now.saturating_sub(*started) < Duration::from_secs(40));
+        if self.last_voice_2053.remove(host).is_some() {
+            return 443;
+        }
+        self.last_voice_2053.insert(host.to_owned(), now);
+        requested
     }
 
     pub fn is_dead(&mut self, host: &str, method: Method, now: Duration) -> bool {
@@ -174,6 +208,15 @@ impl MethodState {
                 order.push(method);
             }
         };
+        // Prefer unchanged TLS for attachments unless this host already has a working method.
+        if host == DISCORD_UPLOAD {
+            add(Method::Plain);
+        }
+        // Keep preview and voice retries independent of the global browser method.
+        if uses_host_route(host) {
+            add(Method::Manual(Mode::SplitSni));
+            add(Method::Manual(Mode::Split2));
+        }
         // Google Cloud update hosts may reject urgent bytes, so try methods without OOB first.
         if host.ends_with(".dl2.discordapp.net") && self.method.name().contains("oob") {
             [
@@ -242,7 +285,10 @@ impl MethodState {
         address: IpAddr,
     ) -> Option<Mode> {
         self.hosts.insert(host.to_owned(), used);
-        if is_update_host(host) {
+        if host == DISCORD_UPLOAD {
+            return None;
+        }
+        if is_update_host(host) || uses_host_route(host) {
             self.addresses.insert(host.to_owned(), address);
             return None;
         }
@@ -295,13 +341,15 @@ impl MethodState {
         }
         // A drop never extends an existing expiry.
         self.mark_dead(host, used, now);
-        if is_update_host(host) {
+        if is_update_host(host) || uses_host_route(host) {
             if let Some(preferred) = self.addresses.get_mut(host)
                 && addresses.get(index % addresses.len().max(1)) == Some(preferred)
             {
                 *preferred = addresses[(index + 1) % addresses.len()];
             }
-        } else if let Method::Manual(mode) = used {
+        } else if host != DISCORD_UPLOAD
+            && let Method::Manual(mode) = used
+        {
             *self.fail_streak.entry(mode).or_default() += 1;
         }
     }

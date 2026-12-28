@@ -320,6 +320,42 @@ fn the_ttl_is_low_only_during_the_step_and_after_no_failure() {
 }
 
 #[test]
+fn a_truncated_preview_handshake_retries_before_relaying_to_discord() {
+    const MEDIA: &str = "media.discordapp.net";
+    let port = serve("127.0.0.2:0", |attempt, mut socket| {
+        read_hello(&socket).unwrap();
+        if attempt == 0 {
+            socket.write_all(&REPLY).unwrap();
+        } else {
+            socket.write_all(&server_flight()).unwrap();
+            socket.write_all(b"image payload").unwrap();
+        }
+    });
+    let setup = Setup::new(Mode::Auto, port, &[(MEDIA, &[&[2]])]);
+    let client = setup.connect(&client_hello(MEDIA));
+    assert_eq!(read_exact(&client, server_flight().len()), server_flight());
+    assert_eq!(read_exact(&client, 13), b"image payload");
+}
+
+#[test]
+fn attachment_upload_survives_backpressure_and_waits_for_the_reply() {
+    const UPLOAD: &str = "discord-attachments-uploads-prd.storage.googleapis.com";
+    const BYTES: usize = 43_338;
+    let port = serve("127.0.0.2:0", |_, mut socket| {
+        read_hello(&socket).unwrap();
+        socket.write_all(&REPLY).unwrap();
+        thread::sleep(Duration::from_millis(50));
+        assert_eq!(read_exact(&socket, BYTES), vec![42; BYTES]);
+        socket.write_all(b"ok").unwrap();
+    });
+    let setup = Setup::new(Mode::Auto, port, &[(UPLOAD, &[&[2]])]);
+    let mut client = setup.connect(&client_hello(UPLOAD));
+    assert_eq!(read_exact(&client, REPLY.len()), REPLY);
+    client.write_all(&vec![42; BYTES]).unwrap();
+    assert_eq!(read_exact(&client, 2), b"ok");
+}
+
+#[test]
 fn relays_both_ways_and_lets_the_server_finish_after_a_half_close() {
     let port = serve("127.0.0.2:0", |_, mut socket| {
         let hello = read_hello(&socket).unwrap();
@@ -598,6 +634,60 @@ fn answering() -> u16 {
         socket.write_all(&REPLY).unwrap();
         read_rest(&socket);
     })
+}
+
+#[test]
+fn simultaneous_previews_share_one_cold_dns_query() {
+    let host = "media.discordapp.net";
+    let setup = Setup::new(Mode::SplitSni, answering(), &[(host, &[&[2]])]);
+    let pending = setup.fake.answers.lock().unwrap();
+    let clients: Vec<_> = (0..5).map(|_| setup.connect(&client_hello(host))).collect();
+    let deadline = Instant::now() + seconds(3);
+    while setup.fake.lookups.lock().unwrap().is_empty() {
+        assert!(Instant::now() < deadline);
+        thread::sleep(Duration::from_millis(5));
+    }
+    thread::sleep(Duration::from_millis(80));
+    drop(pending);
+    for client in clients {
+        assert_eq!(read_exact(&client, 6), REPLY);
+    }
+    assert_eq!(setup.fake.lookups.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn a_network_change_during_voice_lookup_retries_on_the_new_network() {
+    const VOICE: &str = "example.discord.media";
+    let setup = Setup::new(Mode::SplitSni, answering(), &[(VOICE, &[&[3], &[2]])]);
+    // Pause the lookup after it starts, then change the network under it.
+    let pending = setup.fake.answers.lock().unwrap();
+    let client = setup.connect(&client_hello(VOICE));
+    let deadline = Instant::now() + seconds(3);
+    while !setup
+        .fake
+        .lookups
+        .lock()
+        .unwrap()
+        .iter()
+        .any(|name| name == VOICE)
+    {
+        assert!(Instant::now() < deadline);
+        thread::sleep(Duration::from_millis(5));
+    }
+    setup.proxy.network_changed();
+    drop(pending);
+    assert_eq!(read_exact(&client, REPLY.len()), REPLY);
+    assert_eq!(
+        setup
+            .fake
+            .lookups
+            .lock()
+            .unwrap()
+            .iter()
+            .filter(|name| *name == VOICE)
+            .count(),
+        2
+    );
 }
 
 #[test]

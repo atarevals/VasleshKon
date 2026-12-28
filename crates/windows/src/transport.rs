@@ -2,11 +2,12 @@
 //! A handshake uses one blocking thread. The relay after it shares one thread with all others,
 //! so an idle connection holds no thread and no buffer.
 
+use std::collections::HashMap;
 use std::io::{self, Read};
 use std::net::{Ipv4Addr, SocketAddrV4, TcpListener, TcpStream};
 use std::os::windows::io::AsRawSocket;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
@@ -112,6 +113,7 @@ impl Proxy {
             }),
             settings,
             backend: Box::new(backend),
+            pending: Mutex::default(),
             last_tune: Mutex::new(None),
             throttle: Mutex::default(),
             clock: Instant::now(),
@@ -183,7 +185,10 @@ impl Drop for Proxy {
     }
 }
 
+type PendingDns = HashMap<(String, u64), Arc<OnceLock<Option<Vec<Ipv4Addr>>>>>;
+
 pub(crate) struct Shared {
+    pending: Mutex<PendingDns>,
     pub(crate) settings: Settings,
     backend: Box<dyn Backend>,
     pub(crate) memory: Mutex<Memory>,
@@ -378,12 +383,29 @@ impl Shared {
             self.log_once(&format!("deny{host}"), 600, &format!("[i] {host} {reason}"));
             return None;
         }
-        // A voice port leads to the same port of the real server, and to voice servers only.
-        let port = match client.local_addr().ok()?.port() {
-            port if VOICE_PORTS.contains(&port) && is_voice_host(&host) => port,
-            port if VOICE_PORTS.contains(&port) => return None,
-            _ => self.settings.server_port,
+        // Only a voice hostname may use the additional listeners.
+        let incoming = client.local_addr().ok()?.port();
+        let port = if VOICE_PORTS.contains(&incoming) {
+            if !is_voice_host(&host) {
+                return None;
+            }
+            if self.settings.mode == Mode::Auto {
+                lock(&self.memory)
+                    .methods
+                    .voice_port(&host, incoming, self.now())
+            } else {
+                incoming
+            }
+        } else {
+            self.settings.server_port
         };
+        if incoming == 2053 && port == 443 {
+            self.log_once(
+                &format!("voice443{host}"),
+                10,
+                &format!("[i] Retrying {host} on HTTPS port 443."),
+            );
+        }
         let service = service_name(&host);
         let update = is_update_host(&host);
         let started = self.now();
@@ -516,7 +538,13 @@ impl Shared {
 
     /// Cached addresses if there are any, otherwise a lookup.
     pub(crate) fn resolve(self: &Arc<Self>, host: &str) -> Option<Vec<Ipv4Addr>> {
-        let plan = lock(&self.memory).dns.plan(host, self.now());
+        // Register cache misses before releasing the lock. A burst of thumbnails
+        // should only start one resolver race per host on this network.
+        let mut pending = lock(&self.pending);
+        let (plan, network) = {
+            let dns = &mut lock(&self.memory).dns;
+            (dns.plan(host, self.now()), dns.network())
+        };
         match plan {
             Plan::Use(ips) => Some(ips),
             Plan::UseAndRefresh(ips) => {
@@ -526,17 +554,36 @@ impl Shared {
                 });
                 Some(ips)
             }
-            Plan::Query => self.lookup(host).0,
+            Plan::Query => {
+                let key = (host.to_owned(), network);
+                let result = pending.entry(key.clone()).or_default().clone();
+                drop(pending);
+                result
+                    .get_or_init(|| {
+                        let answer = self.lookup(host).0;
+                        lock(&self.pending).remove(&key);
+                        answer
+                    })
+                    .clone()
+            }
         }
     }
 
     /// The addresses to use for a new connection, and the same without the built-in fallback.
     fn lookup(&self, host: &str) -> (Option<Vec<Ipv4Addr>>, Option<Vec<Ipv4Addr>>) {
-        let (order, network) = {
-            let dns = &lock(&self.memory).dns;
-            (dns.resolver_order(), dns.network())
+        let query = || {
+            let (order, network) = {
+                let dns = &lock(&self.memory).dns;
+                (dns.resolver_order(), dns.network())
+            };
+            let reply = self.backend.lookup(host, &order);
+            (order, network, reply)
         };
-        let reply = self.backend.lookup(host, &order);
+        let (mut order, mut network, mut reply) = query();
+        // Keep a pending connection alive across a network switch. Retry at most once.
+        if network != lock(&self.memory).dns.network() && !self.is_stopping() {
+            (order, network, reply) = query();
+        }
         // The last winner goes first, so another one is news.
         if let Some((winner, _)) = reply
             && order.first() != Some(&winner)
