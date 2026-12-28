@@ -112,6 +112,7 @@ impl Setup {
             services: vec![Service::Discord],
             dns: Dns::Auto,
             server_port,
+            voice_proxied: false,
         };
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let proxy = Proxy::start(listener, settings, fake.clone()).unwrap();
@@ -400,6 +401,7 @@ fn offline(proxy_port: u16, bridge_port: u16) -> (ServiceConfig, Network) {
         dns: SocketAddrV4::new(Ipv4Addr::LOCALHOST, 0),
         bridge_port,
         server_port: 1,
+        voice_ports: &[],
     };
     (config, network)
 }

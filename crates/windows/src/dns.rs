@@ -61,6 +61,7 @@ pub fn start(socket: UdpSocket, proxy: &Proxy) -> io::Result<()> {
 async fn serve(shared: Arc<Shared>, socket: Arc<tokio::net::UdpSocket>) {
     let _guard = shared.fail_on_exit("The local DNS listener stopped");
     let lookups = Arc::new(Semaphore::new(VOICE_LOOKUPS));
+    let proxied = shared.settings.voice_proxied;
     let mut buffer = vec![0; BUFFER];
     let mut trouble = Trouble::default();
     loop {
@@ -86,7 +87,7 @@ async fn serve(shared: Arc<Shared>, socket: Arc<tokio::net::UdpSocket>) {
         let query = &buffer[..count];
         // Only voice hosts need a lookup, which can take seconds. The rest is answered here.
         let mut voice = false;
-        let reply = answer_query(query, &shared.settings.services, |_| {
+        let reply = answer_query(query, &shared.settings.services, proxied, |_| {
             voice = true;
             None
         });
@@ -101,7 +102,7 @@ async fn serve(shared: Arc<Shared>, socket: Arc<tokio::net::UdpSocket>) {
         shared.background(move |shared| {
             let _permit = permit;
             let services = &shared.settings.services;
-            let reply = answer_query(&query, services, |host| shared.resolve(host));
+            let reply = answer_query(&query, services, proxied, |host| shared.resolve(host));
             send(&socket, reply, client);
         });
     }

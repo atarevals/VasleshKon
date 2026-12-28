@@ -124,6 +124,17 @@ struct Setup {
 
 impl Setup {
     fn new(name: &str, ca: &Authority, mode: Mode, server_port: u16, bridge_port: u16) -> Self {
+        Self::with_voice(name, ca, mode, server_port, bridge_port, &[])
+    }
+
+    fn with_voice(
+        name: &str,
+        ca: &Authority,
+        mode: Mode,
+        server_port: u16,
+        bridge_port: u16,
+        voice_ports: &'static [u16],
+    ) -> Self {
         let data = folder(name);
         let _ = fs::remove_file(data.join("VasleshKon-strategy.txt"));
         let config = ServiceConfig {
@@ -146,6 +157,7 @@ impl Setup {
             dns: SocketAddrV4::new(Ipv4Addr::LOCALHOST, 0),
             bridge_port,
             server_port,
+            voice_ports,
         };
         Self {
             engine: Engine::start(&config, &data, network).unwrap(),
@@ -181,6 +193,10 @@ impl Setup {
 
     /// Does what a browser does: asks local DNS, connects there and starts TLS with the host.
     fn open(&self, host: &str) -> TlsStream {
+        self.open_at(host, self.engine.proxy_address)
+    }
+
+    fn open_at(&self, host: &str, proxy: SocketAddr) -> TlsStream {
         let local = UdpSocket::bind("127.0.0.1:0").unwrap();
         local.set_read_timeout(Some(LIMIT)).unwrap();
         let query = build_query(host, 5).unwrap();
@@ -189,7 +205,7 @@ impl Setup {
         let count = local.recv(&mut reply).unwrap();
         assert!(reply[..count].ends_with(&[127, 0, 0, 1]), "{host}");
 
-        let socket = TcpStream::connect(self.engine.proxy_address).unwrap();
+        let socket = TcpStream::connect(proxy).unwrap();
         let versions = Versions::Tls13;
         self.client
             .handshake(socket, host, Method::Plain, versions, LIMIT)
@@ -272,6 +288,35 @@ fn a_filtered_network_is_learned_and_then_just_works() {
         setup.logged("[+] Discord update bridge (TLS 1.3): updates.discord.com"),
         1
     );
+}
+
+/// Discord's voice servers sit behind the same filter, but on ports of their own.
+#[test]
+fn voice_passes_the_filter_on_its_own_port() {
+    const PORT: u16 = 2087;
+    let ca = Authority::new();
+    let config = ca.good();
+    let port = upstream("127.0.0.2:0", &config, true);
+    upstream("127.0.0.2:2087", &config, true);
+    let setup = Setup::with_voice("engine-voice", &ca, Mode::TlsRec, port, 0, &[PORT]);
+    let voice = SocketAddr::from((Ipv4Addr::LOCALHOST, PORT));
+    let host = "gateway.discord.media";
+    let stream = setup.open_at(host, voice);
+    let body = read_body(request(stream, host, "/bytes/300000"));
+    assert!(is_pattern(&body, 300_000));
+    assert_eq!(setup.logged("gateway.discord.media connected · tlsrec"), 1);
+
+    // Nothing else of Discord may use the voice port.
+    let mut socket = TcpStream::connect(voice).unwrap();
+    let hello = setup.client.handshake(
+        socket.try_clone().unwrap(),
+        "gateway.discord.gg",
+        Method::Plain,
+        Versions::Tls13,
+        LIMIT,
+    );
+    assert!(hello.is_err());
+    let _ = socket.read(&mut [0]);
 }
 
 #[test]

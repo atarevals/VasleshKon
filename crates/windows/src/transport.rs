@@ -19,12 +19,13 @@ use vk_core::config::{Dns, Mode};
 use vk_core::hello::{FlightReader, Hello, HelloReader, Step, is_handshake_reply, parse_sni, plan};
 use vk_core::log::Throttle;
 use vk_core::methods::{Method, MethodState, is_update_host, strategies};
-use vk_core::resolver::{Answer, DnsState, Plan, RESOLVERS, is_allowed};
+use vk_core::resolver::{Answer, DnsState, Plan, RESOLVERS, is_allowed, is_voice_host};
 use vk_core::services::Service;
 use vk_core::session::{
     Action, Attempt, Event, Memory, Probe, Proof, Reason, Session, Tune, TuneAction, TuneEvent,
     TuneResult, test_host, tuned_recently,
 };
+use vk_core::status::VOICE_PORTS;
 use windows_sys::Win32::Networking::WinSock::{
     LINGER, MSG_OOB, POLLRDNORM, SO_KEEPALIVE, SO_LINGER, SOL_SOCKET, WSAPOLLFD, WSAPoll, send,
     setsockopt,
@@ -67,6 +68,8 @@ pub struct Settings {
     pub dns: Dns,
     /// The port of the real servers.
     pub server_port: u16,
+    /// The proxy listens on all of `VOICE_PORTS` too.
+    pub voice_proxied: bool,
 }
 
 /// A running proxy. Dropping it closes the listener and every relay.
@@ -123,7 +126,12 @@ impl Proxy {
             .name("vk-relay".into())
             .spawn(move || {
                 let _guard = accepting.fail_on_exit("The proxy listener stopped");
-                runtime.block_on(accepting.clone().accept(listener));
+                runtime.block_on(async {
+                    tokio::select! {
+                        () = accepting.stop.notified() => {}
+                        () = accepting.clone().accept(listener) => {}
+                    }
+                });
             })?;
         if shared.settings.mode == Mode::Auto {
             shared.background(|shared| shared.tune(false));
@@ -132,6 +140,21 @@ impl Proxy {
             shared,
             thread: Some(thread),
         })
+    }
+
+    /// Serves one more port. It ends with the proxy.
+    pub fn listen(&self, listener: TcpListener) -> io::Result<()> {
+        listener.set_nonblocking(true)?;
+        let listener = {
+            let _context = self.shared.relays.enter();
+            tokio::net::TcpListener::from_std(listener)?
+        };
+        let shared = self.shared.clone();
+        self.shared.relays.spawn(async move {
+            let _guard = shared.fail_on_exit("A voice listener stopped");
+            shared.clone().accept(listener).await;
+        });
+        Ok(())
     }
 
     /// Waits until a listener that must work has broken down. Never returns otherwise.
@@ -316,10 +339,7 @@ impl Shared {
     async fn accept(self: Arc<Self>, listener: tokio::net::TcpListener) {
         let mut trouble = Trouble::default();
         loop {
-            let accepted = tokio::select! {
-                () = self.stop.notified() => return,
-                accepted = timeout(SOCKET_CHECK, listener.accept()) => accepted,
-            };
+            let accepted = timeout(SOCKET_CHECK, listener.accept()).await;
             let Ok(accepted) = accepted else {
                 if let Err(e) = listener.local_addr() {
                     self.fail(&format!("The proxy listener stopped: {e}"));
@@ -358,6 +378,12 @@ impl Shared {
             self.log_once(&format!("deny{host}"), 600, &format!("[i] {host} {reason}"));
             return None;
         }
+        // A voice port leads to the same port of the real server, and to voice servers only.
+        let port = match client.local_addr().ok()?.port() {
+            port if VOICE_PORTS.contains(&port) && is_voice_host(&host) => port,
+            port if VOICE_PORTS.contains(&port) => return None,
+            _ => self.settings.server_port,
+        };
         let service = service_name(&host);
         let update = is_update_host(&host);
         let started = self.now();
@@ -389,7 +415,7 @@ impl Shared {
                 Action::Try(_) if self.is_stopping() => return None,
                 Action::Try(attempt) => {
                     let steps = plan(attempt.method, hello.header, &hello.body, name.clone())?;
-                    match self.attempt(&host, &attempt, &steps, &client) {
+                    match self.attempt(&host, port, &attempt, &steps, &client) {
                         Ok((server, reply)) => {
                             proven = Some((server, reply, attempt.method));
                             Event::Connected
@@ -459,11 +485,12 @@ impl Shared {
     fn attempt(
         &self,
         host: &str,
+        port: u16,
         attempt: &Attempt,
         steps: &[Step],
         client: &TcpStream,
     ) -> Result<(TcpStream, Vec<u8>), Event> {
-        let address = SocketAddrV4::new(attempt.address, self.settings.server_port);
+        let address = SocketAddrV4::new(attempt.address, port);
         let server = connect(address, attempt.connect_timeout).ok_or(Event::NoConnect)?;
         let sent = server
             .set_write_timeout(Some(attempt.reply_timeout))

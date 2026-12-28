@@ -63,6 +63,7 @@ impl Authority {
             "discord.com",
             "*.discord.com",
             "*.discord.gg",
+            "*.discord.media",
             "dl2.discordapp.net",
         ];
         self.config(&names, &TLS13, |_| {})

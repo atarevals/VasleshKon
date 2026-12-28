@@ -183,7 +183,7 @@ fn ask(host: &str, kind: u8, found: Option<Vec<Ipv4Addr>>) -> (u8, Vec<Ipv4Addr>
     let mut query = build_query(host, 7).unwrap();
     let end = query.len();
     query[end - 3] = kind;
-    let reply = answer_query(&query, &[Service::Discord], |_| found).unwrap();
+    let reply = answer_query(&query, &[Service::Discord], false, |_| found).unwrap();
     assert_eq!(&reply[..2], [0, 7]);
     assert_eq!(&reply[12..end], &query[12..]);
     let records = reply[end..].chunks(16);
@@ -206,8 +206,15 @@ fn local_answers_loop_back_except_for_voice() {
     assert_eq!(ask("discord.com", 28, None), (0, Vec::new()));
 
     let services = [Service::Discord];
-    assert_eq!(answer_query(&reply(0, 0, &[]), &services, |_| None), None);
-    assert_eq!(answer_query(&[0; 16], &services, |_| None), None);
+    // With all of its ports the proxy takes voice too, and nothing is looked up.
+    let query = build_query(VOICE, 7).unwrap();
+    let proxied = answer_query(&query, &services, true, |_| panic!()).unwrap();
+    assert!(proxied.ends_with(&[127, 0, 0, 1]));
+    assert_eq!(
+        answer_query(&reply(0, 0, &[]), &services, false, |_| None),
+        None
+    );
+    assert_eq!(answer_query(&[0; 16], &services, false, |_| None), None);
 }
 
 #[test]
@@ -296,7 +303,7 @@ fn mutated_packets_never_panic() {
             }
             packet.truncate(next(packet.len() + 1));
             let _ = parse_answer(&packet);
-            let _ = answer_query(&packet, &Service::ALL, |_| None);
+            let _ = answer_query(&packet, &Service::ALL, false, |_| None);
         }
     }
 }
@@ -339,7 +346,9 @@ fn local_answers_match_the_captured_vectors() {
                 .filter(|service| names.iter().any(|n| n == service.name()))
                 .collect(),
         };
-        let reply = answer_query(query, &services, |host| panic!("{name}: resolved {host}"));
+        let reply = answer_query(query, &services, false, |host| {
+            panic!("{name}: resolved {host}")
+        });
         let expected = case["answerB64"]
             .is_string()
             .then(|| base64(&case["answerB64"]));

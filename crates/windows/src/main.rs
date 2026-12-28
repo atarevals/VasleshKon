@@ -188,6 +188,7 @@ mod tests {
             dns: SocketAddrV4::new(Ipv4Addr::LOCALHOST, 0),
             bridge_port: 0,
             server_port: 1,
+            voice_ports: &[],
         })
     }
 

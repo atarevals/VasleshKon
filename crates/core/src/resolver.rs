@@ -253,10 +253,12 @@ pub fn is_allowed(host: &str, services: &[Service]) -> bool {
 }
 
 /// Answers one query of the local listener. `None` means the packet is ignored.
-/// `resolve` is only called for voice hosts, which need their real addresses.
+/// `resolve` is only called for voice hosts, which need their real addresses while the proxy
+/// does not have all of their ports (`voice_proxied`).
 pub fn answer_query(
     query: &[u8],
     services: &[Service],
+    voice_proxied: bool,
     resolve: impl FnOnce(&str) -> Option<Vec<Ipv4Addr>>,
 ) -> Option<Vec<u8>> {
     if query.len() < 17 || query[2] & 0x80 != 0 {
@@ -288,8 +290,7 @@ pub fn answer_query(
     if !is_allowed(&host, services) {
         code = 5; // REFUSED
     } else if read_u16(question, at + 1) == TYPE_A {
-        // Voice servers use other ports, so they cannot go through the loopback proxy.
-        if host.ends_with(".discord.media") && host != "latency.discord.media" {
+        if !voice_proxied && is_voice_host(&host) && host != "latency.discord.media" {
             match resolve(&host) {
                 None => code = 2,
                 Some(found) if found.is_empty() => code = 3,
@@ -310,6 +311,11 @@ pub fn answer_query(
         reply.extend(ip.octets());
     }
     Some(reply)
+}
+
+/// Voice servers also use `status::VOICE_PORTS`.
+pub fn is_voice_host(host: &str) -> bool {
+    host.ends_with(".discord.media")
 }
 
 /// What to do before connecting to a host.
@@ -425,7 +431,7 @@ impl DnsState {
         if let Some(entry) = self.entries.get_mut(host) {
             entry.refreshing = false;
         }
-        (service_of(host) == Service::Discord && !host.ends_with(".discord.media"))
+        (service_of(host) == Service::Discord && !is_voice_host(host))
             .then(|| DISCORD_FALLBACK.to_vec())
     }
 

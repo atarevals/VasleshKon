@@ -179,6 +179,7 @@ impl Setup {
             services: vec![Service::Discord],
             dns: Dns::Auto,
             server_port: port,
+            voice_proxied: false,
         };
         let proxy = Proxy::start(listener, settings, Shared(fake.clone())).unwrap();
         Self {

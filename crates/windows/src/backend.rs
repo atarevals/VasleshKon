@@ -17,7 +17,7 @@ use vk_core::methods::{Method, format_saved, parse_saved};
 use vk_core::resolver::Answer;
 use vk_core::services::Service;
 use vk_core::session::Probe;
-use vk_core::status::{PROXY_PORT, UPDATE_BRIDGE_PORT};
+use vk_core::status::{PROXY_PORT, UPDATE_BRIDGE_PORT, VOICE_PORTS};
 use windows_sys::Win32::Foundation::{ERROR_SUCCESS, HANDLE};
 use windows_sys::Win32::NetworkManagement::IpHelper::{
     CancelMibChangeNotify2, MIB_NOTIFICATION_TYPE, MIB_UNICASTIPADDRESS_ROW, MibAddInstance,
@@ -50,6 +50,7 @@ pub struct Network {
     pub dns: SocketAddrV4,
     pub bridge_port: u16,
     pub server_port: u16,
+    pub voice_ports: &'static [u16],
 }
 
 impl Network {
@@ -63,6 +64,7 @@ impl Network {
             dns: SocketAddrV4::new(Ipv4Addr::new(127, 53, 53, 53), 53),
             bridge_port: UPDATE_BRIDGE_PORT,
             server_port: 443,
+            voice_ports: &VOICE_PORTS,
         })
     }
 }
@@ -97,11 +99,27 @@ impl Engine {
             io::Error::new(e.kind(), "Could not start the local DNS listener.")
         })?;
         let dns_address = socket.local_addr()?;
+        // All or none: a DNS answer cannot tell which port will be used. Without them voice
+        // connects directly, as it did before.
+        let voice = if config.services.contains(&Service::Discord) {
+            let ports = network.voice_ports.iter();
+            let opened: io::Result<Vec<_>> = ports.map(|&port| listen(port)).collect();
+            opened.unwrap_or_else(|e| {
+                let reason = reason(&e);
+                files.log(&format!(
+                    "[!] Discord voice connects directly because a local port is in use: {reason}"
+                ));
+                Vec::new()
+            })
+        } else {
+            Vec::new()
+        };
         let settings = Settings {
             mode: config.mode,
             services: config.services.clone(),
             dns: config.dns,
             server_port: network.server_port,
+            voice_proxied: !voice.is_empty(),
         };
         let backend = Live {
             tls: network.tls.clone(),
@@ -109,6 +127,9 @@ impl Engine {
             files,
         };
         let proxy = Arc::new(Proxy::start(listener, settings, backend)?);
+        for listener in voice {
+            proxy.listen(listener)?;
+        }
         dns::start(socket, &proxy)?;
 
         let mut bridge_address = None;

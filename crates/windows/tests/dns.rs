@@ -100,6 +100,7 @@ impl Setup {
             services: vec![Service::Discord],
             dns: Dns::Auto,
             server_port: 1,
+            voice_proxied: false,
         };
         let listener = TcpListener::bind(ANY).unwrap();
         let socket = dns::bind(ANY).unwrap();
@@ -282,6 +283,7 @@ fn network(proxy_port: u16, dns: SocketAddrV4) -> Network {
         dns,
         bridge_port: 0,
         server_port: 1,
+        voice_ports: &[],
     }
 }
 

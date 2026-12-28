@@ -4,6 +4,8 @@ use crate::install::Run;
 use crate::services::Service;
 
 pub const PROXY_PORT: u16 = 443;
+/// The other ports of Discord's voice servers: all that Cloudflare offers for TLS.
+pub const VOICE_PORTS: [u16; 5] = [2053, 2083, 2087, 2096, 8443];
 pub const UPDATE_BRIDGE_PORT: u16 = 44380;
 
 const HOSTS_BEGIN: &str = "# >>> VasleshKon BEGIN (generated automatically - do not edit)";
