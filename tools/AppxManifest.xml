@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap rescap">
+  <Identity Name="AtaRevals.VasleshKon" Publisher="{publisher}" Version="{version}" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>VasleshKon</DisplayName>
+    <PublisherDisplayName>Ata Revals</PublisherDisplayName>
+    <Logo>Assets\50.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Applications>
+    <Application Id="VasleshKon" Executable="vasleshkon.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="VasleshKon" Description="Discord, Roblox and Wattpad on filtered networks"
+                          BackgroundColor="#0D0E11" Square150x150Logo="Assets\150.png" Square44x44Logo="Assets\44.png" />
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <!-- The window starts one elevated helper for Install, Apply and Uninstall. -->
+    <rescap:Capability Name="allowElevation" />
+  </Capabilities>
+</Package>

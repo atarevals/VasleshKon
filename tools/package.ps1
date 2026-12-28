@@ -1,11 +1,14 @@
 # Builds the Windows x64 release and writes a ZIP plus a SHA-256 manifest.
 #   pwsh -File tools/package.ps1 -Target windows-x64
 #   -Output    new or empty folder outside the repository that receives everything the build writes
+#   -Installers  also write Setup.exe and the MSIX (see installers.ps1)
+#   Programs are signed when VK_SIGN_PFX is set (see sign.ps1).
 #   -SelfTest  check staging, manifest and architecture rules on a synthetic bundle; builds nothing
 param(
     [ValidateSet('windows-x64')][string]$Target = 'windows-x64',
     [string]$Output,
-    [switch]$SelfTest
+    [switch]$SelfTest,
+    [switch]$Installers
 )
 
 $ErrorActionPreference = 'Stop'
@@ -64,7 +67,10 @@ function New-Package([string]$bundle, [string]$rust, [string]$runtime, [string]$
     $stage = Join-Path $folder 'stage'
     $app = (New-Item -ItemType Directory (Join-Path $stage 'VasleshKon')).FullName
     Copy-Item "$bundle/*" $app -Recurse
-    Copy-Item "$root/LICENSE", "$root/THIRD-PARTY-NOTICES.txt", "$root/README.md", "$PSScriptRoot/VasleshKon.bat" $app
+    Copy-Item "$root/LICENSE", "$root/THIRD-PARTY-NOTICES.txt", "$PSScriptRoot/VasleshKon.bat" $app
+    # Pictures and docs stay on GitHub.
+    $readme = [IO.File]::ReadAllText("$root/README.md") -replace 'src="docs/', 'src="https://raw.githubusercontent.com/atarevals/VasleshKon/main/docs/'
+    [IO.File]::WriteAllText("$app/README.md", ($readme -replace '(href="|\]\()docs/', '$1https://github.com/atarevals/VasleshKon/blob/main/docs/'))
     foreach ($file in $runtimeFiles) {
         if (Test-Path "$runtime/$file") { Copy-Item "$runtime/$file" $app }
     }
@@ -85,6 +91,12 @@ function New-Package([string]$bundle, [string]$rust, [string]$runtime, [string]$
         }
     )
     if ($wrong) { throw "The bundle cannot ship: $($wrong -join '; ')." }
+
+    # Before the manifest: a signature changes the file.
+    if ($env:VK_SIGN_PFX) {
+        $programs = Get-ChildItem $app -Recurse -File -Include *.exe, *.dll
+        & "$PSScriptRoot/sign.ps1" ($programs | Where-Object { (Get-AuthenticodeSignature $_).Status -eq 'NotSigned' })
+    }
 
     # For the setup, which copies these files and has to notice an incomplete extraction.
     [IO.File]::WriteAllText("$app/MANIFEST.sha256", (@(Get-HashLines $app) -join "`n") + "`n")
@@ -257,3 +269,4 @@ try {
 $name = "VasleshKon-$version-$Target"
 New-Package "$Output\app\build\windows\x64\runner\Release" $rust $runtime $Output $name
 Write-Host "Wrote $Output\$name.zip and $name.sha256."
+if ($Installers) { & "$PSScriptRoot/installers.ps1" -App "$Output\stage\VasleshKon" -Output $Output -Version $version }

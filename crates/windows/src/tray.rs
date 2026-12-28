@@ -191,7 +191,7 @@ fn red_icon(icon: HICON) -> Option<HICON> {
             if GetBitmapBits(color, len, bytes.as_mut_ptr().cast()) != len {
                 return None;
             }
-            for pixel in bytes.chunks_exact_mut(4) {
+            for pixel in bytes.as_chunks_mut::<4>().0 {
                 let red = pixel[2];
                 let blue = pixel[0];
                 if red > blue {

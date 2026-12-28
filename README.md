@@ -3,7 +3,11 @@
 <h1 align="center">Vaslesh Kon</h1>
 
 <p align="center">
+  <a href="https://github.com/atarevals/VasleshKon/releases"><img src="https://img.shields.io/github/downloads/atarevals/VasleshKon/total?style=flat-square&logo=github" alt="Downloads"></a>
+  <a href="https://github.com/atarevals/VasleshKon/releases"><img src="https://img.shields.io/github/v/release/atarevals/VasleshKon?include_prereleases&style=flat-square&color=FF5300" alt="Latest version"></a>
+  <a href="https://github.com/atarevals/VasleshKon/actions/workflows/windows.yml"><img src="https://img.shields.io/github/actions/workflow/status/atarevals/VasleshKon/windows.yml?branch=main&style=flat-square&label=build" alt="Build status"></a>
   <a href="https://github.com/atarevals/VasleshKon/stargazers"><img src="https://img.shields.io/github/stars/atarevals/VasleshKon?style=flat-square&logo=github&color=FF5300" alt="GitHub stars"></a>
+  <br>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=flat-square" alt="Windows 10 and 11, x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-44CC11?style=flat-square" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/built%20with-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Built with Rust">
@@ -33,7 +37,7 @@
 </p>
 
 > [!NOTE]
-> VasleshKon is in active development. Builds are not signed yet, so Windows SmartScreen may warn you.
+> VasleshKon is in active development. Builds are signed with our own certificate, not one from a public authority, so Windows SmartScreen may warn you.
 
 ## Why use it
 
@@ -47,10 +51,15 @@ It does not hide your IP address or encrypt your other traffic. If you need that
 
 ## Install
 
-1. Download the ZIP from [Releases](https://github.com/atarevals/VasleshKon/releases) and extract it.
-2. Open `vasleshkon.exe`.
-3. Click **Install** and approve the Windows prompt.
-4. Press the power button.
+Get one of these from [Releases](https://github.com/atarevals/VasleshKon/releases):
+
+| File | For |
+| --- | --- |
+| `VasleshKon-Windows-Setup-x64.exe` | Most people. Adds a Start menu entry and an uninstaller. |
+| `VasleshKon-Windows-Portable-x64.zip` | Extract and open `vasleshkon.exe`. |
+| `VasleshKon-Windows-Setup-x64.msix` | Needs our certificate trusted first; see the release notes. |
+
+Then click **Install** in the app, approve the Windows prompt and press the power button.
 
 You need 64-bit Windows 10 (1809 or later) or Windows 11. Testing so far has been on Windows 11.
 
@@ -93,7 +102,9 @@ You need Rust and Flutter 3.50.4, plus Visual Studio Build Tools with the C++ wo
 pwsh -File tools/package.ps1
 ```
 
-The script checks the tools, builds everything and writes a ZIP with its SHA-256 list.
+The script checks the tools, builds everything and writes a ZIP with its SHA-256 list. Add `-Installers` for Setup.exe and the MSIX, which also needs Inno Setup 6.
+
+To publish a version, set it in `Cargo.toml`, `Cargo.lock` and `app/pubspec.yaml`, then push a tag such as `v3.0.0-beta.2`. GitHub Actions tests, builds, signs and releases it. A tag with a suffix becomes a pre-release.
 
 | Folder | What it holds |
 | --- | --- |

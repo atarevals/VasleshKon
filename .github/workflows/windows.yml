@@ -1,10 +1,22 @@
 name: Windows build and tests
 
-# Builds and tests only. It uses no secrets, publishes nothing and installs nothing as a service.
+# Builds and tests. It publishes nothing and installs nothing as a service.
+# release.yml calls it with `release`, which signs the programs and keeps the packages.
 on:
   push:
     branches: [ main ]
+  pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+    secrets:
+      WINDOWS_SIGNING_KEY:
+        required: false
+      WINDOWS_SIGNING_PASSWORD:
+        required: false
 
 permissions:
   contents: read
@@ -105,4 +117,21 @@ jobs:
         run: pwsh -NoProfile -File tools/package.ps1 -SelfTest -Output "$env:RUNNER_TEMP\selftest"
 
       - name: Package
-        run: pwsh -NoProfile -File tools/package.ps1 -Target windows-x64 -Output "$env:RUNNER_TEMP\package"
+        env:
+          SIGNING_KEY: ${{ inputs.release && secrets.WINDOWS_SIGNING_KEY || '' }}
+          VK_SIGN_PASSWORD: ${{ inputs.release && secrets.WINDOWS_SIGNING_PASSWORD || '' }}
+        run: |
+          if ($env:SIGNING_KEY) {
+            $env:VK_SIGN_PFX = "$env:RUNNER_TEMP\sign.pfx"
+            [IO.File]::WriteAllBytes($env:VK_SIGN_PFX, [Convert]::FromBase64String($env:SIGNING_KEY))
+            $env:SIGNING_KEY = $null
+          }
+          pwsh -NoProfile -File tools/package.ps1 -Output "$env:RUNNER_TEMP\package" -Installers
+
+      - name: Keep the packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: windows
+          path: ${{ runner.temp }}/package/release
+          if-no-files-found: error
+          retention-days: 7

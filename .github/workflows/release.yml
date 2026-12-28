@@ -1,0 +1,71 @@
+name: Release
+
+# A tag such as v3.0.0-beta.1 (pre-release) or v3.0.0 builds, tests, signs and publishes that version.
+on:
+  push:
+    tags: [ 'v[0-9]+.[0-9]+.[0-9]+', 'v[0-9]+.[0-9]+.[0-9]+-*' ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  version:
+    name: Tag matches the version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          for file in Cargo.toml app/pubspec.yaml; do
+            grep -qE "^version(: | = \")${GITHUB_REF_NAME#v}\"?$" "$file" || { echo "::error::$file is not at ${GITHUB_REF_NAME#v}"; exit 1; }
+          done
+
+  windows:
+    needs: version
+    uses: ./.github/workflows/windows.yml
+    with:
+      release: true
+    secrets:
+      WINDOWS_SIGNING_KEY: ${{ secrets.WINDOWS_SIGNING_KEY }}
+      WINDOWS_SIGNING_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PASSWORD }}
+
+  publish:
+    name: Publish the release
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write       # Signs the build provenance.
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: windows
+          path: release
+
+      - name: Attest where the files were built
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: release/*
+
+      - name: Release notes
+        shell: pwsh
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: ./tools/release-notes.ps1 -Tag $env:GITHUB_REF_NAME -Files release > notes.md
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) kind=--prerelease ;; *) kind=--latest ;; esac
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "VasleshKon ${GITHUB_REF_NAME#v}" --notes-file notes.md "$kind"

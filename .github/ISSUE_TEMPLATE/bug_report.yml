@@ -1,0 +1,48 @@
+name: Bug report
+description: Setup, the window, the tray or updates misbehave. گزارش باگ
+title: '[Bug] '
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Screenshots help. فارسی هم می‌توانید بنویسید.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: VasleshKon version
+      placeholder: 3.0.0-beta.1
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Which download did you use?
+      options: [Setup (.exe), MSIX, Portable (.zip), Built from source]
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options: [Windows 11, Windows 10]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The lines from Advanced settings → Log around the problem. Remove personal details first.
+      render: text

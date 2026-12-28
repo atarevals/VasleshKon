@@ -318,7 +318,9 @@ mod tests {
             let task = tasks.find(name).unwrap().unwrap();
             assert!(task.xml.contains("<Task "), "{name}");
             let exe = Path::new(r"C:\Program Files\VasleshKon\VasleshKon-service.exe");
-            assert!(!task.is_tray(exe) && !task.is_legacy_proxy(Path::new(r"C:\Windows")));
+            // The PC that runs the tests may have VasleshKon itself.
+            let own = name == "VasleshKon Tray";
+            assert!(task.is_tray(exe) == own && !task.is_legacy_proxy(Path::new(r"C:\Windows")));
         }
         println!("{} tasks read", names.len());
     }

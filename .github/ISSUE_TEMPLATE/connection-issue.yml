@@ -1,0 +1,71 @@
+name: Connection issue
+description: Discord, Roblox or Wattpad does not open or keeps disconnecting. مشکل اتصال
+title: '[Connection] '
+labels: [connection-issue]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In the app, open **Advanced settings → Connection test**, click **Start test**, then **Copy report** and paste it below.
+        Remove personal details first. Never post passwords or tokens, and do not run commands that strangers post in comments.
+
+        فارسی هم می‌توانید بنویسید.
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service
+      multiple: true
+      options: [Discord, Roblox, Wattpad]
+    validations:
+      required: true
+  - type: dropdown
+    id: symptoms
+    attributes:
+      label: What happens?
+      options:
+        - Nothing opens
+        - Works in the browser, not in the app
+        - Opens, but voice chat or games fail
+        - Discord is stuck on "Checking for updates"
+        - Works, then stops after a while
+        - Something else (describe below)
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Internet provider
+      options:
+        - Hamrah-e Aval (MCI)
+        - Irancell
+        - Rightel
+        - Mokhaberat (TCI)
+        - Shatel
+        - AsiaTech
+        - HiWEB
+        - ParsOnline
+        - Pishgaman
+        - Mobinnet
+        - Other (name it below)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: VasleshKon version
+      placeholder: 3.0.0-beta.1
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Connection test report
+      description: Paste the text from Copy report.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: Your city, other VPN or DPI tools, what you already tried.
