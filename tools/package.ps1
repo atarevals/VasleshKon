@@ -1,14 +1,12 @@
 # Builds the Windows x64 release and writes a ZIP plus a SHA-256 manifest.
 #   pwsh -File tools/package.ps1 -Target windows-x64
 #   -Output    new or empty folder outside the repository that receives everything the build writes
-#   -WinDivertRoot  optional path to the extracted WinDivert-2.2.2-A release for voice-qos
 #   -Installers  also write Setup.exe and the MSIX (see installers.ps1)
 #   Programs are signed when VK_SIGN_PFX is set (see sign.ps1).
 #   -SelfTest  check staging, manifest and architecture rules on a synthetic bundle; builds nothing
 param(
     [ValidateSet('windows-x64')][string]$Target = 'windows-x64',
     [string]$Output,
-    [string]$WinDivertRoot,
     [switch]$SelfTest,
     [switch]$Installers
 )
@@ -102,21 +100,6 @@ function New-Package([string]$bundle, [string]$rust, [string]$runtime, [string]$
 
     # Makes the app clean up after itself. installers.ps1 leaves it out.
     [IO.File]::WriteAllText("$app/portable.txt", "This is the portable VasleshKon. Disconnecting or closing the app undoes its Windows changes.`n")
-
-    if ($WinDivertRoot) {
-        $voice = New-Item -ItemType Directory -Path "$app/voice"
-        $expected = @{
-            'WinDivert.dll' = 'C1E060EE19444A259B2162F8AF0F3FE8C4428A1C6F694DCE20DE194AC8D7D9A2'
-            'WinDivert64.sys' = '8DA085332782708D8767BCACE5327A6EC7283C17CFB85E40B03CD2323A90DDC2'
-        }
-        foreach ($runtimeName in $expected.Keys) {
-            Copy-Item -LiteralPath "$WinDivertRoot/x64/$runtimeName" -Destination $voice.FullName
-            if ((Get-FileHash -LiteralPath "$app/voice/$runtimeName").Hash -ne $expected[$runtimeName]) {
-                throw "Unexpected WinDivert runtime file $runtimeName"
-            }
-        }
-        Copy-Item -LiteralPath "$WinDivertRoot/LICENSE" -Destination "$app/voice/WinDivert-LICENSE.txt"
-    }
 
     # For the setup, which copies these files and has to notice an incomplete extraction.
     [IO.File]::WriteAllText("$app/MANIFEST.sha256", (@(Get-HashLines $app) -join "`n") + "`n")

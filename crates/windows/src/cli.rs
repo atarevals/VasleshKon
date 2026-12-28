@@ -52,13 +52,6 @@ fn main() -> ExitCode {
         .skip(1)
         .map(|argument| argument.to_string_lossy().into_owned())
         .collect();
-    if arguments == ["--voice-watch"] {
-        return finish(
-            vk_windows::voice::watch_cli()
-                .map(|_| ExitCode::SUCCESS)
-                .map_err(refused),
-        );
-    }
     // The setup starts this to change Discord's settings with the desktop user's own rights.
     if let [first, what] = arguments.as_slice()
         && first == desktop::PROFILES
@@ -103,85 +96,14 @@ fn run(invocation: &Invocation) -> Result<ExitCode, String> {
                 ExitCode::from(6)
             })
         }
-        Action::VoiceDriver | Action::VoiceQos => {
-            let driver = vk_windows::voice::Driver::load().map_err(refused)?;
-            driver.check().map_err(refused)?;
-            say(
-                Tone::Good,
-                "WinDivert runtime hashes, filter and in-memory packet test passed.",
-            );
-            if invocation.action == Action::VoiceDriver {
-                return Ok(ExitCode::SUCCESS);
-            }
-            let path = PathBuf::from(std::env::var_os("APPDATA").ok_or("Missing AppData folder.")?)
-                .join(r"discord\logs\discord-webrtc_0");
-            let mut log =
-                File::open(&path).map_err(|_| "Could not open the Discord desktop voice log.")?;
-            log.seek(SeekFrom::End(0)).map_err(refused)?;
-            say(
-                Tone::Info,
-                "Waiting up to 15 seconds for a fresh Discord voice ping.",
-            );
-            let mut recent = Vec::new();
-            let mut target = None;
-            for _ in 0..30 {
-                thread::sleep(Duration::from_millis(500));
-                (&mut log)
-                    .take(128 * 1024)
-                    .read_to_end(&mut recent)
-                    .map_err(refused)?;
-                target = String::from_utf8_lossy(&recent)
-                    .lines()
-                    .rev()
-                    .find_map(vk_core::voice::ping_target);
-                if target.is_some() {
-                    break;
-                }
-            }
-            let peer = target.ok_or("No live Discord voice ping. The driver was not started.")?;
-            say(
-                Tone::Info,
-                "Testing normal packet priority for this Discord voice destination for up to 60 seconds.",
-            );
-            let changed = driver.trial(peer).map_err(refused)?;
-            say(
-                Tone::Info,
-                &format!(
-                    "Trial ended. {changed} high-priority packets changed. Normal routing restored."
-                ),
-            );
-            let mut after = Vec::new();
-            log.take(4 * 1024 * 1024)
-                .read_to_end(&mut after)
-                .map_err(refused)?;
-            if let Some(report) = vk_core::diagnose::voice_report(&String::from_utf8_lossy(&after))
-            {
-                say(Tone::Info, &report);
-            }
-            Ok(if changed > 0 {
-                ExitCode::SUCCESS
-            } else {
-                ExitCode::from(6)
-            })
-        }
         Action::VoiceCheck => {
             let path = PathBuf::from(std::env::var_os("APPDATA").ok_or("Missing AppData folder.")?)
                 .join(r"discord\logs\discord-webrtc_0");
             let log = tail(&path, 2 * 1024 * 1024)
                 .map_err(|_| "Could not read the Discord desktop voice log.")?;
-            let mut fallback = vk_core::voice::Fallback::default();
-            for line in log.lines() {
-                fallback.feed(line);
+            for line in vk_core::diagnose::media_report(&log) {
+                say(tone_of(&line), &line);
             }
-            say(
-                Tone::Info,
-                &format!(
-                    "Recent screen share attempts: {} connected, {} no route. {} media destinations met the automatic fallback criteria (history only).",
-                    fallback.stream_connected,
-                    fallback.stream_failures,
-                    fallback.targets().len()
-                ),
-            );
             let report = vk_core::diagnose::voice_report(&log)
                 .ok_or("No recent voice probes in the Discord log.")?;
             say(tone_of(&report), &report);

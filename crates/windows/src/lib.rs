@@ -50,10 +50,6 @@ pub mod transport;
 pub mod tray;
 #[cfg(windows)]
 pub mod updates;
-#[cfg(windows)]
-pub mod voice;
-#[cfg(windows)]
-mod voice_watch;
 
 /// The text of an error as Windows words it, without the code Rust adds and the last full stop,
 /// so it fits into a sentence. The original's messages have none either.

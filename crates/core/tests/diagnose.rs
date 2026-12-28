@@ -11,6 +11,25 @@ use vk_core::session::Probe;
 use vk_core::status::{Facts, Listener, Process, ProxyService, Unreadable};
 
 #[test]
+fn a_media_server_without_a_reply_is_named() {
+    let log = "\
+[t] (socket_client.cpp:71): TryConnect: 104.29.0.1:19318 with ssrc: 1
+[t] (udp_socket.cpp:116): TryConnect: 104.29.0.1:19318 with ssrc: 1
+[t] (udp_socket.cpp:116): TryConnect: 104.29.0.2:19335 with ssrc: 2
+[t] (udp_socket.cpp:443): ConnectionAttemptFinished: succeeded, local address: 192.0.2.1:5
+[t] (udp_socket.cpp:443): ConnectionAttemptFinished: failed with error: timed out
+[t] (udp_socket.cpp:443): ConnectionAttemptFinished: failed with error: nobody asked
+";
+    assert_eq!(
+        vk_core::diagnose::media_report(log),
+        [
+            "[+] Discord media server 104.29.0.2:19335: 1 connected, 0 without a reply",
+            "[!] Discord media server 104.29.0.1:19318: 0 connected, 1 without a reply",
+        ]
+    );
+}
+
+#[test]
 fn voice_timeouts_are_not_latency_samples() {
     let stats=voice_report("Sending ping to example, seq: 1\nPing timeout from: example, seq: 1\nPing received from example, seq: 2, rtt: 61\nPing received from example, seq: 3, rtt: 72\nPing received from example, seq: 4, rtt: 64\n").unwrap();
     assert!(stats.contains("3 replies"));

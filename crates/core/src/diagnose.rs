@@ -53,6 +53,44 @@ pub fn voice_report(log: &str) -> Option<String> {
     ))
 }
 
+/// How often each Discord media server answered the first UDP packet. "No route" in Discord means
+/// that it did not. The log names the server only when an attempt starts, and an attempt fails by
+/// timing out, so a failure belongs to the oldest open attempt and a success to the newest.
+pub fn media_report(log: &str) -> Vec<String> {
+    let mut open: Vec<&str> = Vec::new();
+    let mut servers: Vec<(&str, u32, u32)> = Vec::new();
+    for line in log.lines().filter(|line| line.contains("(udp_socket.cpp")) {
+        if let Some((_, rest)) = line.split_once("TryConnect: ") {
+            open.push(rest.split(' ').next().unwrap_or_default());
+        } else if let Some((_, result)) = line.split_once("ConnectionAttemptFinished: ")
+            && !open.is_empty()
+        {
+            let answered = result.starts_with("succeeded");
+            let server = if answered {
+                open.pop()
+            } else {
+                Some(open.remove(0))
+            };
+            let server = server.unwrap_or_default();
+            let at = servers.iter().position(|known| known.0 == server);
+            let at = at.unwrap_or_else(|| {
+                servers.push((server, 0, 0));
+                servers.len() - 1
+            });
+            *(if answered {
+                &mut servers[at].1
+            } else {
+                &mut servers[at].2
+            }) += 1;
+        }
+    }
+    let line = |(server, ok, failed): (&str, u32, u32)| {
+        let mark = if failed == 0 { "[+]" } else { "[!]" };
+        format!("{mark} Discord media server {server}: {ok} connected, {failed} without a reply")
+    };
+    servers.into_iter().map(line).collect()
+}
+
 /// The status alone is not enough. Reject error pages and truncated public PNGs.
 pub fn avatar_ok(status: u16, body: &[u8]) -> bool {
     status == 200
