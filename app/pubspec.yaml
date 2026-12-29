@@ -1,7 +1,7 @@
 name: vasleshkon
 description: "Connect to Discord, Roblox and Wattpad on restricted networks."
 publish_to: 'none'
-version: 3.0.0-beta.2
+version: 3.0.0
 
 environment:
   sdk: ^3.14.4

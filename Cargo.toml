@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/core", "crates/wire", "crates/client", "crates/windows", "tools/wiregen"]
 
 [workspace.package]
-version = "3.0.0-beta.2"
+version = "3.0.0"
 edition = "2024"
 rust-version = "1.101"
 license = "MIT"

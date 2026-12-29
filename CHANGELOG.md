@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.0.0 (2026-12-29)
+
+### New
+
+- **core:** Connect YouTube, Kick, Twitch and FiveM
+- **proxy:** Recover Discord uploads, media and voice gateways on their own routes
+- **cli:** Checks for Discord voice, uploads and UDP
+- **proxy:** Cover more Discord, Roblox, YouTube, Kick and Twitch domains
+- **diagnostics:** Suggest another region when a Discord media server is silent
+
+### Fixed
+
+- **proxy:** Send Discord voice connections through the proxy on all their ports
+
 ## 3.0.0-beta.2 (2026-12-28)
 
 ### New
