@@ -27,7 +27,7 @@ defaults:
 jobs:
   patch:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -93,13 +93,83 @@ jobs:
           $text = [Convert]::ToBase64String($memory.ToArray())
           for ($i = 0; $i -lt $text.Length; $i += 4000) { "PATCH " + $text.Substring($i, [Math]::Min(4000, $text.Length - $i)) }
 
+  clippy:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rust toolchain from rust-toolchain.toml
+        run: |
+          $channel = (Select-String -Path rust-toolchain.toml -Pattern '^channel = "(.+)"').Matches[0].Groups[1].Value
+          rustup toolchain install "$channel-x86_64-pc-windows-msvc" --profile minimal --component rustfmt,clippy
+
+      # Releases build without caches.
+      - name: Rust cache
+        if: ${{ !inputs.release }}
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
       - name: Clippy
         if: ${{ !cancelled() }}
         run: cargo clippy --locked --workspace --all-targets -- -D warnings
 
+  rust:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rust toolchain from rust-toolchain.toml
+        run: |
+          $channel = (Select-String -Path rust-toolchain.toml -Pattern '^channel = "(.+)"').Matches[0].Groups[1].Value
+          rustup toolchain install "$channel-x86_64-pc-windows-msvc" --profile minimal --component rustfmt,clippy
+
+      # Releases build without caches.
+      - name: Rust cache
+        if: ${{ !inputs.release }}
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
       - name: Rust tests
         if: ${{ !cancelled() }}
         run: cargo test --locked --workspace --no-fail-fast
+
+  flutter:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Flutter cache
+        id: flutter
+        if: ${{ !inputs.release }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/flutter
+            ~/AppData/Local/Pub/Cache
+          key: flutter-${{ env.FLUTTER_COMMIT }}-${{ env.PROTOC_PLUGIN_VERSION }}-${{ hashFiles('app/pubspec.lock') }}
+
+      - name: Flutter at the pinned commit
+        if: steps.flutter.outputs.cache-hit != 'true'
+        run: |
+          $flutter = "$env:RUNNER_TEMP\flutter"
+          git clone --quiet --depth 1 --branch $env:FLUTTER_VERSION https://github.com/flutter/flutter.git $flutter
+          $head = git -C $flutter rev-parse HEAD
+          if ($head -ne $env:FLUTTER_COMMIT) { throw "Flutter $env:FLUTTER_VERSION is $head, expected $env:FLUTTER_COMMIT" }
+
+      - name: Flutter on PATH
+        run: |
+          "$env:RUNNER_TEMP\flutter\bin" >> $env:GITHUB_PATH
+          "$env:LOCALAPPDATA\Pub\Cache\bin" >> $env:GITHUB_PATH
 
       - name: Flutter analyze and test
         if: ${{ !cancelled() }}
