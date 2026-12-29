@@ -1,0 +1,90 @@
+name: Windows diagnostics
+
+# Real Windows, read only: asks WMI, the registry and the service manager on every hosted Windows
+# image, and changes nothing. What must not be tried on a runner, such as a missing WMI class or a
+# failed rollback, is covered by the mocked tests in windows.yml.
+# Two of the images are Windows Server. Only windows-11-arm is a desktop, and it runs the x64
+# programs in emulation, so none of this proves that Windows 10 works.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diagnostics-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    name: Build the console program and its tests
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rust toolchain from rust-toolchain.toml
+        run: |
+          $channel = (Select-String -Path rust-toolchain.toml -Pattern '^channel = "(.+)"').Matches[0].Groups[1].Value
+          rustup toolchain install "$channel-x86_64-pc-windows-msvc" --profile minimal
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Build
+        run: cargo build --locked -p vk-windows --bin vasleshkon-cli
+
+      - name: Build the tests
+        run: |
+          $tests = cargo test --locked -p vk-windows --lib --no-run --message-format json | ConvertFrom-Json |
+              Where-Object { $_.executable } | Select-Object -Last 1
+          if (-not $tests) { throw 'No test program was built.' }
+          New-Item -ItemType Directory check | Out-Null
+          Copy-Item $tests.executable check/tests.exe
+          Copy-Item target/debug/vasleshkon-cli.exe check
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: diagnostics
+          path: check
+          if-no-files-found: error
+          retention-days: 3
+
+  check:
+    name: ${{ matrix.os }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ windows-2022, windows-2025, windows-11-arm ]
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: diagnostics
+
+      - name: How this Windows reports what is missing
+        run: ./tests.exe --nocapture dns_windows::tests::known_codes dns_windows::tests::what_is_missing dns_windows::tests::the_stored_rules dns_windows::tests::rules_can dns_windows::tests::adapters_can health::tests
+
+      - name: The report
+        run: |
+          $report = ./vasleshkon-cli.exe diagnose | Out-String
+          $code = $LASTEXITCODE
+          $report
+          if ($code -notin 0, 6) { throw "diagnose ended with $code." }
+          foreach ($part in 'VasleshKon diagnostic report', 'Port 443', 'DNS rule provider', 'WMI service') {
+              if (-not $report.Contains($part)) { throw "The report does not say anything about: $part" }
+          }
+          foreach ($private in $env:COMPUTERNAME, $env:USERNAME) {
+              if ($report -match "\b$([regex]::Escape($private))\b") { throw 'The report names the computer or the user.' }
+          }
+          exit 0
