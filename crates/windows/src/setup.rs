@@ -1913,6 +1913,8 @@ mod registration {
 mod tests {
     use std::cell::RefCell;
 
+    use vk_core::wmi::WmiError;
+
     use super::*;
 
     #[derive(Default)]
@@ -2312,7 +2314,10 @@ mod tests {
 
     impl System for NoProvider {
         fn rules(&self) -> io::Result<Vec<Rule>> {
-            Err(io::Error::other("WMI 0x80041002: "))
+            Err(io::Error::other(WmiError {
+                code: 0x8004_1002,
+                ..WmiError::default()
+            }))
         }
         fn has_stored_rule(&self) -> io::Result<bool> {
             Ok(false)
@@ -2352,6 +2357,16 @@ mod tests {
                 setup.restore_rules().unwrap();
                 setup.apply(Step::DetachDns).unwrap();
             }
+        });
+    }
+
+    /// The failed route keeps its reason, for the case that the hosts file fails as well.
+    #[test]
+    fn a_dns_rule_that_cannot_be_made_keeps_its_code() {
+        with_carrier("no-route", |setup| {
+            setup.dns = &NoProvider;
+            let error = setup.apply(Step::RouteDns).unwrap_err();
+            assert_eq!(dns_policy::wmi_cause(&error).unwrap().code, 0x8004_1002);
         });
     }
 
