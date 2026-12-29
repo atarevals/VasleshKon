@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0 (2026-12-29)
+
+### Fixed
+
+- **setup:** Install on PCs without DNS rules in WMI, and check Windows from the app (#1)
+
 ## 3.0.0 (2026-12-29)
 
 ### New
