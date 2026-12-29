@@ -44,7 +44,7 @@
 
 - **One button.** Choose services, connect, close the window. It keeps running in the tray.
 - **Finds what works.** 19 connection methods. Automatic mode tests them on your network and remembers the best one.
-- **Touches only what you select.** Other sites, apps and your system DNS stay as they are.
+- **Works for more than your selection.** YouTube, Kick, Twitch and FiveM are always included. Other sites, apps and your system DNS stay as they are.
 - **Cleans up after itself.** If setup fails halfway, it rolls back. Uninstall removes its hosts entries, DNS rule and Discord setting.
 - **Fixes the Discord updater.** A local bridge helps when Discord is stuck on "Checking for updates".
 

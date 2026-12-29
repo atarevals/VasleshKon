@@ -20,6 +20,9 @@ tag_pattern = "v[0-9].*"
 commit_preprocessors = [
     { pattern = "^Add VasleshKon for Windows$", replace = "feat(app): VasleshKon for Windows, rewritten in Rust and Flutter" },
     { pattern = "^Add signed Setup, MSIX.*$", replace = "feat(release): Setup, MSIX and portable packages, signed and built on GitHub" },
+    # A driver was added and removed again between two releases.
+    { pattern = "^feat\\(cli\\): watch Discord voice and add connection checks", replace = "feat(cli): checks for Discord voice, uploads and UDP" },
+    { pattern = "^fix\\(proxy\\): drop the WinDivert driver and cover more service domains", replace = "feat(proxy): cover more Discord, Roblox, YouTube, Kick and Twitch domains" },
 ]
 commit_parsers = [
     { message = "^feat", group = "<!-- 0 -->New" },
