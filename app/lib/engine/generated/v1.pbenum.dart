@@ -83,15 +83,25 @@ class ReportKind extends $pb.ProtobufEnum {
   static const ReportKind REPORT_KIND_LOG =
       ReportKind._(3, _omitEnumNames ? '' : 'REPORT_KIND_LOG');
 
+  /// The last system check of this window, and the last change that failed, if any.
+  static const ReportKind REPORT_KIND_SYSTEM =
+      ReportKind._(4, _omitEnumNames ? '' : 'REPORT_KIND_SYSTEM');
+
+  /// The same as JSON.
+  static const ReportKind REPORT_KIND_SYSTEM_JSON =
+      ReportKind._(5, _omitEnumNames ? '' : 'REPORT_KIND_SYSTEM_JSON');
+
   static const $core.List<ReportKind> values = <ReportKind>[
     REPORT_KIND_UNSPECIFIED,
     REPORT_KIND_CONNECTION,
     REPORT_KIND_DISCORD,
     REPORT_KIND_LOG,
+    REPORT_KIND_SYSTEM,
+    REPORT_KIND_SYSTEM_JSON,
   ];
 
   static final $core.List<ReportKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 3);
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
   static ReportKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
@@ -164,6 +174,26 @@ class ErrorCode extends $pb.ProtobufEnum {
   static const ErrorCode ERROR_CODE_CANCELLED =
       ErrorCode._(16, _omitEnumNames ? '' : 'ERROR_CODE_CANCELLED');
 
+  /// A part of Windows that this change needs, such as a WMI class, is missing or does not answer.
+  static const ErrorCode ERROR_CODE_WINDOWS_COMPONENT =
+      ErrorCode._(17, _omitEnumNames ? '' : 'ERROR_CODE_WINDOWS_COMPONENT');
+
+  /// The DNS rule or the DNS servers could not be changed.
+  static const ErrorCode ERROR_CODE_DNS_FAILED =
+      ErrorCode._(18, _omitEnumNames ? '' : 'ERROR_CODE_DNS_FAILED');
+
+  /// A file of the package is missing.
+  static const ErrorCode ERROR_CODE_FILES_MISSING =
+      ErrorCode._(19, _omitEnumNames ? '' : 'ERROR_CODE_FILES_MISSING');
+
+  /// Another step failed. Everything is as before.
+  static const ErrorCode ERROR_CODE_SETUP_FAILED =
+      ErrorCode._(20, _omitEnumNames ? '' : 'ERROR_CODE_SETUP_FAILED');
+
+  /// The setup could neither finish nor undo everything. A repair tries again.
+  static const ErrorCode ERROR_CODE_SETUP_UNFINISHED =
+      ErrorCode._(21, _omitEnumNames ? '' : 'ERROR_CODE_SETUP_UNFINISHED');
+
   static const $core.List<ErrorCode> values = <ErrorCode>[
     ERROR_CODE_UNSPECIFIED,
     ERROR_CODE_MALFORMED_REQUEST,
@@ -182,10 +212,15 @@ class ErrorCode extends $pb.ProtobufEnum {
     ERROR_CODE_SERVICE_UNAVAILABLE,
     ERROR_CODE_INTERNAL,
     ERROR_CODE_CANCELLED,
+    ERROR_CODE_WINDOWS_COMPONENT,
+    ERROR_CODE_DNS_FAILED,
+    ERROR_CODE_FILES_MISSING,
+    ERROR_CODE_SETUP_FAILED,
+    ERROR_CODE_SETUP_UNFINISHED,
   ];
 
   static final $core.List<ErrorCode?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 16);
+      $pb.ProtobufEnum.$_initByValueList(values, 21);
   static ErrorCode? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

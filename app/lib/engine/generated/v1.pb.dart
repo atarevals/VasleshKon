@@ -999,9 +999,11 @@ class Answer extends $pb.GeneratedMessage {
 class Diagnose extends $pb.GeneratedMessage {
   factory Diagnose({
     $core.Iterable<Service>? services,
+    $core.bool? system,
   }) {
     final result = Diagnose._();
     if (services != null) result.services.addAll(services);
+    if (system != null) result.system = system;
     return result;
   }
 
@@ -1022,6 +1024,7 @@ class Diagnose extends $pb.GeneratedMessage {
         valueOf: Service.valueOf,
         enumValues: Service.values,
         defaultEnumValue: Service.SERVICE_UNSPECIFIED)
+    ..aOB(2, _omitFieldNames ? '' : 'system')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1046,6 +1049,17 @@ class Diagnose extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<Service> get services => $_getList(0);
+
+  /// Checks Windows and the installation instead of the connection, so it needs no service. Reads
+  /// only. Ends with code 6 when a check failed.
+  @$pb.TagNumber(2)
+  $core.bool get system => $_getBF(1);
+  @$pb.TagNumber(2)
+  set system($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSystem() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSystem() => $_clearField(2);
 }
 
 class FixDiscord extends $pb.GeneratedMessage {
@@ -2207,7 +2221,8 @@ class Failure extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearLastRevision() => $_clearField(4);
 
-  /// Sanitized detail for logs and support. The UI translates the code instead.
+  /// Sanitized detail for logs and support. The UI translates the code instead, and may show this
+  /// as technical details.
   @$pb.TagNumber(5)
   $core.String get detail => $_getSZ(4);
   @$pb.TagNumber(5)
