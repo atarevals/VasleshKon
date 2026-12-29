@@ -20,7 +20,8 @@ const _questions = [
   (
     'My antivirus flags a file or setup stops halfway',
     'Keep your antivirus on. Note the alert and file name, then download '
-        'VasleshKon again from our GitHub page. See Troubleshooting for '
+        'VasleshKon again from our GitHub page. If setup still stops, open '
+        'Connection test and click Check Windows. See Troubleshooting for '
         'details.',
   ),
   (

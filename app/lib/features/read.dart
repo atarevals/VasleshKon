@@ -30,6 +30,11 @@ ActionError errorFor(ErrorCode code) => switch (code) {
   ErrorCode.ERROR_CODE_CONFIG_INVALID => ActionError.configInvalid,
   ErrorCode.ERROR_CODE_TEST_FAILED => ActionError.testFailed,
   ErrorCode.ERROR_CODE_CANCELLED => ActionError.cancelled,
+  ErrorCode.ERROR_CODE_WINDOWS_COMPONENT => ActionError.windowsComponent,
+  ErrorCode.ERROR_CODE_DNS_FAILED => ActionError.dnsFailed,
+  ErrorCode.ERROR_CODE_FILES_MISSING => ActionError.filesMissing,
+  ErrorCode.ERROR_CODE_SETUP_FAILED => ActionError.setupFailed,
+  ErrorCode.ERROR_CODE_SETUP_UNFINISHED => ActionError.setupUnfinished,
   _ => ActionError.failed,
 };
 

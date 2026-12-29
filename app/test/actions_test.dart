@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Directory, File;
 import 'dart:ui' show AppExitResponse;
 
 import 'package:fixnum/fixnum.dart';
@@ -7,6 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vasleshkon/engine/client.dart';
 import 'package:vasleshkon/engine/generated/v1.pb.dart';
+import 'package:vasleshkon/features/diagnostics/controller.dart';
+import 'package:vasleshkon/features/status/controller.dart';
 import 'package:vasleshkon/main.dart';
 
 /// Reads are answered at once. Changes wait for the test.
@@ -19,6 +22,7 @@ class _Engine implements EngineClient {
   final _events = StreamController<Event>.broadcast();
   var _seq = 1;
   final links = <Link>[];
+  final reports = <ReportKind>[];
   var browserFails = false;
   var release = '';
 
@@ -50,7 +54,8 @@ class _Engine implements EngineClient {
               : Reply(snapshot: snapshot),
         );
       case Command_Action.getReport:
-        return Future.value(Reply(report: 'report'));
+        reports.add(command.getReport.kind);
+        return Future.value(Reply(report: command.getReport.kind.name));
       case Command_Action.readLog:
         return Future.value(Reply(failure: Failure()));
       default:
@@ -82,6 +87,7 @@ class _Engine implements EngineClient {
     Phase? progress,
     Snapshot? confirmed,
     ErrorCode? failed,
+    String detail = '',
     Line? line,
     Question? question,
     int? finished,
@@ -92,12 +98,15 @@ class _Engine implements EngineClient {
       operationId: 'op1',
       progress: progress,
       confirmed: confirmed,
-      failed: failed == null ? null : Failure(code: failed),
+      failed: failed == null ? null : Failure(code: failed, detail: detail),
       line: line,
       question: question,
       finished: finished == null ? null : Finished(code: finished),
     ),
   );
+
+  /// Later reads include every event so far, as those of the real engine do.
+  void catchUp() => snapshot = snapshot.deepCopy()..seq = Int64(_seq);
 
   void breakEvents() => _events.addError(const EngineException('pipe closed'));
 }
@@ -488,7 +497,19 @@ void main() {
       ErrorCode.ERROR_CODE_ROUTE_INCOMPLETE,
       'Could not write to the hosts file',
     ),
-    (ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE, 'Proxy failed to start'),
+    (ErrorCode.ERROR_CODE_DNS_FAILED, 'Windows DNS configuration failed'),
+    (
+      ErrorCode.ERROR_CODE_WINDOWS_COMPONENT,
+      'A Windows component is not available',
+    ),
+    (ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE, 'VasleshKon could not start'),
+    (ErrorCode.ERROR_CODE_FILES_MISSING, 'Files are missing'),
+    (
+      ErrorCode.ERROR_CODE_PERMISSION_DENIED,
+      'Administrator rights are needed',
+    ),
+    (ErrorCode.ERROR_CODE_SETUP_FAILED, 'Setup could not be completed'),
+    (ErrorCode.ERROR_CODE_SETUP_UNFINISHED, 'Setup did not finish'),
     (ErrorCode.ERROR_CODE_UNSUPPORTED, 'Unsupported PC'),
     (ErrorCode.ERROR_CODE_PORT_BUSY, 'Port 443 is busy'),
   ]) {
@@ -502,9 +523,13 @@ void main() {
       engine.emit(
         line: Line(severity: Severity.SEVERITY_INFO, text: 'undone'),
       );
-      engine.emit(failed: code);
+      engine.emit(failed: code, detail: 'HRESULT 0x80041002');
       await _settle(tester);
       expect(find.text(title), findsOneWidget);
+      expect(
+        find.textContaining(RegExp('443|Windows Security|SHA-256')),
+        code == ErrorCode.ERROR_CODE_PORT_BUSY ? findsWidgets : findsNothing,
+      );
       // The user sees the reason, and only the last one.
       expect(
         find.descendant(
@@ -522,13 +547,116 @@ void main() {
       );
       expect(find.textContaining('did not complete'), findsNothing);
 
+      expect(find.text('HRESULT 0x80041002'), findsNothing);
+      await _tap(tester, 'Technical details');
+      expect(find.text('HRESULT 0x80041002'), findsOneWidget);
+
       if (code == ErrorCode.ERROR_CODE_UNSUPPORTED) {
-        await _tap(tester, 'OK');
+        expect(find.text('Try again'), findsNothing);
+        await _tap(tester, 'Close');
         expect(engine.sent, hasLength(1));
       } else {
         await _tap(tester, 'Try again');
         expect(engine.of(Command_Action.apply), hasLength(2));
       }
+    });
+  }
+
+  for (final (action, code, title) in [
+    (
+      Command_Action.start,
+      ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE,
+      'VasleshKon could not start',
+    ),
+    (
+      Command_Action.start,
+      ErrorCode.ERROR_CODE_PORT_BUSY,
+      'Port 443 is busy',
+    ),
+    (
+      Command_Action.stop,
+      ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE,
+      'VasleshKon could not stop',
+    ),
+  ]) {
+    testWidgets('$title after ${action.name}', (tester) async {
+      final start = action == Command_Action.start;
+      final state = _state(
+        start ? Phase.PHASE_STOPPED : Phase.PHASE_RUNNING,
+        mode: 'auto',
+      );
+      state.actions
+        ..canStart = start
+        ..canStop = !start;
+      final engine = await _launch(tester, state);
+      await tester.tap(find.byKey(const ValueKey('power')));
+      await tester.pump();
+      engine.accept();
+      engine.emit(failed: code);
+      await _settle(tester);
+      expect(find.text(title), findsOneWidget);
+      await _tap(tester, 'Try again');
+      expect(engine.of(action), hasLength(2));
+    });
+  }
+
+  testWidgets('a start blocked by an unfinished setup is repaired', (
+    tester,
+  ) async {
+    final state = _state(Phase.PHASE_STOPPED, mode: 'auto');
+    state.actions.canStart = true;
+    final engine = await _launch(tester, state);
+    await tester.tap(find.byKey(const ValueKey('power')));
+    await tester.pump();
+    engine.accept();
+    engine.emit(failed: ErrorCode.ERROR_CODE_SETUP_UNFINISHED);
+    await _settle(tester);
+    await _tap(tester, 'Try again');
+    expect(engine.of(Command_Action.start), hasLength(1));
+    expect(engine.of(Command_Action.apply), hasLength(1));
+  });
+
+  testWidgets('a port that stays busy after stopping its owner is explained', (
+    tester,
+  ) async {
+    final engine = await _installing(tester);
+    engine.emit(question: _question(QuestionKind.QUESTION_KIND_PORT_PROGRAM));
+    await _settle(tester);
+    await _tap(tester, 'Stop and install');
+    engine.emit(failed: ErrorCode.ERROR_CODE_PORT_BUSY);
+    await _settle(tester);
+    expect(find.text('Port 443 is busy'), findsOneWidget);
+    expect(find.text('Try again'), findsOneWidget);
+  });
+
+  for (final (button, reports) in [
+    ('Run diagnostics', <ReportKind>[]),
+    ('Copy debug report', [ReportKind.REPORT_KIND_SYSTEM]),
+  ]) {
+    testWidgets('$button from a failure checks Windows', (tester) async {
+      final engine = await _installing(tester);
+      engine.emit(failed: ErrorCode.ERROR_CODE_WINDOWS_COMPONENT);
+      engine.catchUp();
+      await _settle(tester);
+      await _tap(tester, button);
+      expect(_dialog, findsNothing);
+      expect(engine.sent.last.diagnose.system, isTrue);
+      expect(find.text('Checking...'), findsOneWidget);
+      expect(engine.reports, isEmpty, reason: 'the check comes first');
+
+      engine.accept();
+      engine.emit(
+        line: Line(severity: Severity.SEVERITY_BAD, text: 'WMI service: FAIL'),
+      );
+      engine.emit(finished: 6);
+      await _settle(tester);
+      expect(find.text('FAIL'), findsOneWidget);
+      expect(engine.reports, reports);
+      expect(
+        find.text('Debug report copied.'),
+        reports.isEmpty ? findsNothing : findsOneWidget,
+      );
+      expect(engine.of(Command_Action.apply), hasLength(1));
     });
   }
 
@@ -727,6 +855,137 @@ void main() {
     await _tap(tester, 'Report an issue');
     expect(find.text('Run a test first'), findsOneWidget);
     expect(engine.links, isEmpty);
+  });
+
+  testWidgets('the system check and the test keep their own results', (
+    tester,
+  ) async {
+    final engine = await _launch(tester, _absent);
+    await _tap(tester, 'Connection test');
+    await _tap(tester, 'Check Windows');
+    expect(engine.sent.single.diagnose.system, isTrue);
+    engine.accept();
+    await tester.pump();
+    expect(find.text('Checking...'), findsOneWidget);
+    expect(find.text('Cancel'), findsOneWidget);
+    expect(_enabled(tester, 'Start test'), isFalse);
+    engine.emit(
+      line: Line(severity: Severity.SEVERITY_GOOD, text: 'WMI service: PASS'),
+    );
+    await tester.pump();
+    expect(find.text('PASS'), findsOneWidget);
+    engine.emit(finished: 0);
+    await _settle(tester);
+    expect(find.text('Check again'), findsOneWidget);
+
+    // Reporting an issue still needs a connection test.
+    await _tap(tester, 'Report an issue');
+    expect(find.text('Run a test first'), findsOneWidget);
+    await _tap(tester, 'OK');
+
+    await _tap(tester, 'Start test');
+    expect(engine.sent.last.diagnose.system, isFalse);
+    engine.accept();
+    engine.emit(
+      line: Line(severity: Severity.SEVERITY_GOOD, text: 'splitsni works'),
+    );
+    engine.emit(finished: 0);
+    await _settle(tester);
+    expect(find.text('splitsni works'), findsOneWidget);
+    expect(find.text('PASS'), findsOneWidget);
+
+    // The finished check is reported as it is.
+    await _tap(tester, 'Copy debug report');
+    expect(engine.reports, [ReportKind.REPORT_KIND_SYSTEM]);
+    expect(find.text('Debug report copied.'), findsOneWidget);
+    expect(engine.sent, hasLength(2));
+  });
+
+  for (final cancelled in [true, false]) {
+    testWidgets('a system check ${cancelled ? 'cancelled' : 'that failed'}', (
+      tester,
+    ) async {
+      final engine = await _launch(tester, _absent);
+      await _tap(tester, 'Connection test');
+      await _tap(tester, 'Check Windows');
+      engine.accept();
+      await tester.pump();
+      if (cancelled) {
+        await _tap(tester, 'Cancel');
+        expect(engine.of(Command_Action.cancel), hasLength(1));
+        engine.reply(Reply(accepted: Accepted(operationId: 'op1')));
+      }
+      engine.emit(finished: 1);
+      engine.catchUp();
+      await _settle(tester);
+      expect(
+        find.text(
+          cancelled
+              ? 'The operation was cancelled.'
+              : 'The operation did not finish successfully.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byIcon(Icons.warning_amber),
+        cancelled ? findsNothing : findsOneWidget,
+      );
+      // Nothing was found out yet, so a report starts with another check.
+      await _tap(tester, 'Copy debug report');
+      expect(engine.of(Command_Action.diagnose), hasLength(2));
+      expect(engine.reports, isEmpty);
+    });
+  }
+
+  test('the debug report is saved as text and as JSON', () async {
+    final home = Directory.systemTemp.createTempSync('vasleshkon');
+    addTearDown(() => home.deleteSync(recursive: true));
+    final engine = _Engine(_absent);
+    final status = StatusController(engine)..connect();
+    final diagnostics = DiagnosticsController(
+      engine,
+      status,
+      environment: {'USERPROFILE': home.path, 'LOCALAPPDATA': home.path},
+    );
+
+    void expectSaved(String folder) {
+      final files = {
+        for (final file in Directory('${home.path}/$folder').listSync())
+          file.path.split('.').last: file as File,
+      };
+      expect(files.keys, unorderedEquals(['txt', 'json']));
+      expect(files['txt']!.readAsStringSync(), 'REPORT_KIND_SYSTEM');
+      expect(files['json']!.readAsStringSync(), 'REPORT_KIND_SYSTEM_JSON');
+      expect(
+        diagnostics.model.check.hint,
+        matches('$folder.VasleshKon-diagnostics-[0-9]{8}-[0-9]{6}.txt'),
+      );
+      // The path names the user.
+      expect(diagnostics.model.check.hint, isNot(contains(home.path)));
+      expect(diagnostics.model.check.error, isEmpty);
+    }
+
+    // The first export has nothing to report yet, so it checks first.
+    final saving = diagnostics.exportReport();
+    await pumpEventQueue();
+    engine.accept();
+    engine.emit(finished: 0);
+    await saving;
+    expectSaved('VasleshKon');
+
+    Directory('${home.path}/Downloads').createSync();
+    await diagnostics.exportReport();
+    expectSaved('Downloads');
+    expect(engine.of(Command_Action.diagnose), hasLength(1));
+
+    final nowhere = DiagnosticsController(engine, status, environment: {});
+    await nowhere.exportReport();
+    expect(nowhere.model.check.error, 'The report could not be saved.');
+
+    nowhere.dispose();
+    diagnostics.dispose();
+    status.dispose();
+    await engine.close();
   });
 
   testWidgets('Exit waits for the stop and Hide never stops the service', (

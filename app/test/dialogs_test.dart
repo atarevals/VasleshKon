@@ -10,6 +10,8 @@ typedef _Dialog = ({
   String body,
   // Buttons in the original order, with what each returns.
   Map<String, Object?> buttons,
+  // Those that scroll with the text. Tab reaches them before the others.
+  Map<String, Object?> inside,
   String focused,
   Object? dismissed,
 });
@@ -26,6 +28,7 @@ _Dialog _tell(
   title: title,
   body: body,
   buttons: {'OK': null},
+  inside: {},
   focused: 'OK',
   dismissed: null,
 );
@@ -42,8 +45,27 @@ _Dialog _ask(
   title: title,
   body: body,
   buttons: {dismiss: false, action: true},
+  inside: {},
   focused: focused,
   dismissed: false,
+);
+
+const _inside = {
+  'Run diagnostics': FailureChoice.diagnose,
+  'Copy debug report': FailureChoice.copyReport,
+};
+
+_Dialog _failed(FailureDialog failure, String title, {bool retry = true}) => (
+  open: (c) => showFailure(c, failure),
+  title: title,
+  body: failure.text,
+  buttons: {
+    'Close': FailureChoice.close,
+    if (retry) 'Try again': FailureChoice.retry,
+  },
+  inside: _inside,
+  focused: retry ? 'Try again' : 'Close',
+  dismissed: FailureChoice.close,
 );
 
 const _intro =
@@ -67,6 +89,7 @@ final _dialogs = <String, _Dialog>{
       'Install anyway': ConflictChoice.installAnyway,
       'Stop and install': ConflictChoice.stopAndInstall,
     },
+    inside: {},
     focused: 'Cancel',
     dismissed: ConflictChoice.cancel,
   ),
@@ -88,39 +111,38 @@ final _dialogs = <String, _Dialog>{
     'Stop and install',
     focused: 'Cancel',
   ),
-  'shared port owner': _ask(
-    (c) => showSharedPortBusy(c, 'service: W3SVC'),
-    'Port 443 is busy',
-    '${_intro}This is a shared Windows process. VasleshKon will leave it '
-        'running. Turn off the feature using this port and try again.',
-    'Close',
-    'Try again',
-    focused: 'Try again',
-  ),
-  'hosts file': _ask(
-    showHostsFileError,
+  'port busy': _failed(FailureDialog.portBusy, 'Port 443 is busy'),
+  'hosts file': _failed(
+    FailureDialog.hostsFile,
     'Could not write to the hosts file',
-    'Check Protection history in Windows Security and review file permissions.'
-        '\n\nCompare the package SHA-256 hash with the official release. On a '
-        'managed PC, contact your administrator.',
-    'Close',
-    'Try again',
-    focused: 'Try again',
   ),
-  'proxy failed': _ask(
-    showProxyFailed,
-    'Proxy failed to start',
-    'Check the log for the process using port 443 and review Protection '
-        'history in Windows Security.\n\nCompare the package SHA-256 hash with '
-        'the official release.',
-    'Close',
-    'Try again',
-    focused: 'Try again',
+  'DNS': _failed(FailureDialog.dns, 'Windows DNS configuration failed'),
+  'Windows component': _failed(
+    FailureDialog.windowsComponent,
+    'A Windows component is not available',
   ),
-  'unsupported': _tell(
-    (c) => showUnsupportedPc(c, ['Windows 7 is too old.', '32-bit Windows.']),
+  'not started': _failed(
+    FailureDialog.notStarted,
+    'VasleshKon could not start',
+  ),
+  'not stopped': _failed(FailureDialog.notStopped, 'VasleshKon could not stop'),
+  'files missing': _failed(FailureDialog.filesMissing, 'Files are missing'),
+  'permission': _failed(
+    FailureDialog.permission,
+    'Administrator rights are needed',
+  ),
+  'setup failed': _failed(
+    FailureDialog.setupFailed,
+    'Setup could not be completed',
+  ),
+  'setup unfinished': _failed(
+    FailureDialog.setupUnfinished,
+    'Setup did not finish',
+  ),
+  'unsupported': _failed(
+    FailureDialog.unsupportedPc,
     'Unsupported PC',
-    'Windows 7 is too old.\n32-bit Windows.',
+    retry: false,
   ),
   'repair Discord': _ask(
     confirmRepairDiscord,
@@ -290,7 +312,8 @@ void main() {
       });
 
       testWidgets('Enter and Tab follow the focus order', (tester) async {
-        final labels = dialog.buttons.keys.toList();
+        final choices = {...dialog.inside, ...dialog.buttons};
+        final labels = choices.keys.toList();
         final start = labels.indexOf(dialog.focused);
         // Enter alone presses the default, then Tab moves along the row.
         for (var tabs = 0; tabs < labels.length; tabs++) {
@@ -301,7 +324,7 @@ void main() {
           await _key(tester, LogicalKeyboardKey.enter);
           expect(
             await result,
-            dialog.buttons[labels[(start + tabs) % labels.length]],
+            choices[labels[(start + tabs) % labels.length]],
             reason: 'after $tabs tabs',
           );
         }
@@ -311,7 +334,7 @@ void main() {
 
   testWidgets('Page Down reads on while a button has focus', (tester) async {
     final context = await _pump(tester, width: 360, height: 480, scale: 2);
-    showHostsFileError(context);
+    showFailure(context, FailureDialog.hostsFile);
     await tester.pumpAndSettle();
     final position = _position(tester);
     expect(position.viewportDimension, greaterThan(100));
@@ -319,6 +342,77 @@ void main() {
 
     await _key(tester, LogicalKeyboardKey.pageDown);
     expect(position.pixels, greaterThan(0));
+  });
+
+  test('only a busy port talks about the port or security software', () {
+    final blame = RegExp('443|Protection history|Windows Security|SHA-256');
+    for (final failure in FailureDialog.values) {
+      expect(
+        '${failure.title} ${failure.text}'.contains(blame),
+        failure == FailureDialog.portBusy,
+        reason: failure.name,
+      );
+    }
+  });
+
+  for (final width in [360.0, 1100.0]) {
+    testWidgets('technical details open at $width', (tester) async {
+      const detail = 'Step: DNS rule\nHRESULT 0x80041002 (WBEM_E_NOT_FOUND)';
+      final context = await _pump(tester, width: width, scale: 2);
+      showFailure(
+        context,
+        FailureDialog.windowsComponent,
+        reason: 'The DNS client class is missing.',
+        detail: detail,
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('The DNS client class is missing.'),
+        findsOneWidget,
+      );
+      expect(find.text(detail), findsNothing);
+
+      final title = find.text('Technical details');
+      await tester.ensureVisible(title);
+      await tester.pumpAndSettle();
+      await tester.tap(title);
+      await tester.pumpAndSettle();
+      expect(find.text(detail), findsOneWidget);
+      expect(find.text('Try again').hitTestable(), findsOneWidget);
+    });
+  }
+
+  for (final (width, scale) in [(360.0, 2.0), (1100.0, 1.0)]) {
+    for (final (i, MapEntry(key: label, :value)) in _inside.entries.indexed) {
+      testWidgets('$label by mouse and by Tab at $width', (tester) async {
+        final context = await _pump(tester, width: width, scale: scale);
+        var result = showFailure(context, FailureDialog.dns);
+        await tester.pumpAndSettle();
+        final button = find.widgetWithText(OutlinedButton, label);
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(await result, value);
+
+        result = showFailure(context, FailureDialog.dns);
+        await tester.pumpAndSettle();
+        // The focus starts on Try again, the last button.
+        for (var tabs = 0; tabs <= i; tabs++) {
+          await _key(tester, LogicalKeyboardKey.tab);
+        }
+        expect(button.hitTestable(), findsOneWidget);
+        await _key(tester, LogicalKeyboardKey.enter);
+        expect(await result, value);
+      });
+    }
+  }
+
+  testWidgets('no technical text means no details', (tester) async {
+    final context = await _pump(tester);
+    showFailure(context, FailureDialog.setupFailed);
+    await tester.pumpAndSettle();
+    expect(find.text('Technical details'), findsNothing);
   });
 
   testWidgets('a dialog is announced by its title', (tester) async {

@@ -48,9 +48,12 @@ void main() {
     for (final kind in [
       ReportKind.REPORT_KIND_CONNECTION,
       ReportKind.REPORT_KIND_DISCORD,
+      ReportKind.REPORT_KIND_SYSTEM,
+      ReportKind.REPORT_KIND_SYSTEM_JSON,
     ]) {
       expect(await diagnostics.report(kind), isNotEmpty);
       expect(diagnostics.model.error, isEmpty);
+      expect(diagnostics.model.check.error, isEmpty);
     }
 
     draft.dispose();

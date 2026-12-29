@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../engine/client.dart';
 import '../../engine/generated/v1.pb.dart';
+import '../../ui/dialogs.dart' show FailureDialog;
 import '../read.dart';
 import 'view.dart';
 
@@ -29,17 +30,32 @@ class _Pending {
   final early = <Event>[];
 }
 
-/// The failures the original explains in a dialog.
-enum FailureDialog { hostsFile, proxyFailed, unsupportedPc, sharedPort }
+/// What a connection test or a system check reported last.
+class TestRun {
+  final lines = <Line>[];
+
+  /// It ran to its end, whatever it found.
+  bool ran = false;
+  ActionError? error;
+
+  void _reset() {
+    lines.clear();
+    ran = false;
+    error = null;
+  }
+}
 
 class FailedChange {
-  const FailedChange(this.dialog, this.command, this.reason);
+  const FailedChange(this.dialog, this.command, this.reason, this.detail);
 
   final FailureDialog dialog;
   final Command command;
 
   /// The last problem the engine reported. Empty when it reported none.
   final String reason;
+
+  /// The engine's technical text, already sanitized. May be empty.
+  final String detail;
 }
 
 /// Turns engine replies and events into what the Status page shows.
@@ -84,9 +100,6 @@ class StatusController extends ChangeNotifier {
   // Lines and questions are not state, so they are deduplicated on their own.
   Int64 _operationSeq = Int64.ZERO;
   final _lines = <Line>[];
-  final _testLines = <Line>[];
-  bool _testRan = false;
-  ActionError? _testError;
   int _installs = 0;
 
   /// The last state read, for pages that build on it.
@@ -97,7 +110,14 @@ class StatusController extends ChangeNotifier {
 
   /// One change runs at a time.
   bool get busy => _pending != null;
-  bool get testing => _pending?.command.hasDiagnose() ?? false;
+
+  /// The last connection test and the last system check. Neither replaces the
+  /// other.
+  final test = TestRun();
+  final check = TestRun();
+
+  /// The one of them that runs now.
+  TestRun? get running => _runOf(_pending?.command);
   bool get canCancel {
     final pending = _pending;
     return !_stale &&
@@ -109,9 +129,6 @@ class StatusController extends ChangeNotifier {
   /// What the running operation waits to have answered.
   Question? get question => _question;
   List<Line> get lines => _lines;
-  List<Line> get testLines => _testLines;
-  bool get testRan => _testRan;
-  ActionError? get testError => _testError;
 
   /// The last failed change that has a dialog of its own.
   FailedChange? get failedChange => _failed;
@@ -233,6 +250,35 @@ class StatusController extends ChangeNotifier {
   void diagnose(List<Service> services) =>
       _act(Command(diagnose: Diagnose(services: services)));
 
+  /// Checks Windows and the installation as soon as the engine is free, and
+  /// returns when the check ended.
+  Future<void> checkSystem() async {
+    // Right after a failed change the state is still being read again.
+    await _until(() => !busy && (live || _readFailure != null));
+    if (_disposed) return;
+    if (!live) {
+      check
+        .._reset()
+        ..error = _readFailure;
+      return notifyListeners();
+    }
+    _act(Command(diagnose: Diagnose(system: true)));
+    await _until(() => !busy);
+  }
+
+  Future<void> _until(bool Function() ready) {
+    final done = Completer<void>();
+    void look() {
+      if (done.isCompleted || !ready()) return;
+      removeListener(look);
+      done.complete();
+    }
+
+    addListener(look);
+    look();
+    return done.future;
+  }
+
   bool get _canApply => _snapshot?.actions.canApply ?? false;
 
   /// Asks the engine to stop. How it ended still arrives as an event.
@@ -259,6 +305,8 @@ class StatusController extends ChangeNotifier {
     final pending = _pending;
     if (pending == null || _question?.id != questionId) return;
     _question = null;
+    // The port should be free after this, so a busy one is news to the user.
+    if (choice == Choice.CHOICE_STOP) _portAsked = false;
     notifyListeners();
     ask(
       _client,
@@ -305,17 +353,19 @@ class StatusController extends ChangeNotifier {
     _portAsked = false;
     _failed = null;
     _operationSeq = Int64.ZERO;
-    if (command.hasDiagnose()) {
-      _testLines.clear();
-      _testRan = false;
-      _testError = null;
-    } else {
-      _lines.clear();
-    }
+    final run = _runOf(command);
+    run == null ? _lines.clear() : run._reset();
     _pending = _Pending(command, _epoch, progress);
     notifyListeners();
     _send();
   }
+
+  TestRun? _runOf(Command? command) =>
+      command == null || !command.hasDiagnose()
+      ? null
+      : command.diagnose.system
+      ? check
+      : test;
 
   String _nextId() => '${DateTime.now().microsecondsSinceEpoch}-${_commands++}';
 
@@ -375,22 +425,23 @@ class StatusController extends ChangeNotifier {
     final command = _pending!.command;
     _pending = null;
     _question = null;
-    if (command.hasDiagnose() && failure == null) _testRan = true;
+    final run = _runOf(command);
     if (failure == null) {
+      run?.ran = true;
       if (installed && (command.hasApply() || command.hasRemove())) {
         _installs++;
       }
       return notifyListeners();
     }
     final dialog = ran ? _dialogFor(command, failure.code) : null;
-    if (command.hasDiagnose()) {
-      _testError = errorFor(failure.code);
+    if (run != null) {
+      run.error = errorFor(failure.code);
     } else if (dialog != null) {
       final reason = _lines.lastWhere(
         (line) => line.severity == Severity.SEVERITY_BAD,
         orElse: Line.new,
       );
-      _failed = FailedChange(dialog, command, reason.text);
+      _failed = FailedChange(dialog, command, reason.text, failure.detail);
     } else {
       _error = errorFor(failure.code);
     }
@@ -398,21 +449,22 @@ class StatusController extends ChangeNotifier {
   }
 
   FailureDialog? _dialogFor(Command command, ErrorCode code) {
-    final change =
-        command.hasApply() ||
-        command.hasStart() ||
-        command.hasStop() ||
-        command.hasRemove();
-    if (!change) return null;
+    final stopping = command.hasStop() || command.hasRemove();
+    if (!stopping && !command.hasApply() && !command.hasStart()) return null;
     return switch (code) {
-      ErrorCode.ERROR_CODE_ROUTE_INCOMPLETE => FailureDialog.hostsFile,
-      ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE => FailureDialog.proxyFailed,
       ErrorCode.ERROR_CODE_UNSUPPORTED when command.hasApply() =>
         FailureDialog.unsupportedPc,
-      // A setup asks about a program or a service it could stop. No question
-      // means several programs share the port.
-      ErrorCode.ERROR_CODE_PORT_BUSY when command.hasApply() && !_portAsked =>
-        FailureDialog.sharedPort,
+      // Someone who just declined to free the port knows about it.
+      ErrorCode.ERROR_CODE_PORT_BUSY when !_portAsked => FailureDialog.portBusy,
+      ErrorCode.ERROR_CODE_ROUTE_INCOMPLETE => FailureDialog.hostsFile,
+      ErrorCode.ERROR_CODE_DNS_FAILED => FailureDialog.dns,
+      ErrorCode.ERROR_CODE_WINDOWS_COMPONENT => FailureDialog.windowsComponent,
+      ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE =>
+        stopping ? FailureDialog.notStopped : FailureDialog.notStarted,
+      ErrorCode.ERROR_CODE_FILES_MISSING => FailureDialog.filesMissing,
+      ErrorCode.ERROR_CODE_PERMISSION_DENIED => FailureDialog.permission,
+      ErrorCode.ERROR_CODE_SETUP_FAILED => FailureDialog.setupFailed,
+      ErrorCode.ERROR_CODE_SETUP_UNFINISHED => FailureDialog.setupUnfinished,
       _ => null,
     };
   }
@@ -491,7 +543,7 @@ class StatusController extends ChangeNotifier {
     _operationSeq = event.seq;
     switch (event.whichPayload()) {
       case Event_Payload.line:
-        (testing ? _testLines : _lines).add(event.line);
+        (running?.lines ?? _lines).add(event.line);
         notifyListeners();
       case Event_Payload.question:
         _question = event.question;
@@ -512,8 +564,9 @@ class StatusController extends ChangeNotifier {
   // cancelled or could not run.
   Failure? _exit(Finished finished) {
     final pending = _pending;
-    final test = pending?.command.hasDiagnose() ?? false;
-    if (finished.code == 0 || (test && finished.code == 6)) return null;
+    if (finished.code == 0 || (running != null && finished.code == 6)) {
+      return null;
+    }
     return Failure(
       code: pending?.cancelSent ?? false
           ? ErrorCode.ERROR_CODE_CANCELLED
@@ -609,9 +662,7 @@ class StatusController extends ChangeNotifier {
       _delay = _firstDelay;
     } else if (snapshot.epoch != pending.epoch) {
       // A restarted engine has forgotten the id, so a retry could run twice.
-      _pending = null;
-      _question = null;
-      _error = ActionError.unconfirmed;
+      _unconfirmed();
     } else if (pending.operation.isEmpty) {
       if (!pending.sending) _send();
     } else if (snapshot.activeOperation == pending.operation) {
@@ -620,11 +671,20 @@ class StatusController extends ChangeNotifier {
       final failure = _ended[pending.operation];
       _finish(failure, installed: failure == null, ran: true);
     } else if (pending.missed) {
-      _pending = null;
-      _question = null;
-      _error = ActionError.unconfirmed;
+      _unconfirmed();
     }
     // Otherwise the confirmation is still on its way.
+  }
+
+  void _unconfirmed() {
+    // A lost check says so on its own page.
+    if (running == check) {
+      check.error = ActionError.unconfirmed;
+    } else {
+      _error = ActionError.unconfirmed;
+    }
+    _pending = null;
+    _question = null;
   }
 
   StatusViewModel get model {
@@ -647,7 +707,7 @@ class StatusController extends ChangeNotifier {
           (accepted ? _pending!.progress : null) ??
           (portableIdle ? StatusPhase.stopped : _phaseOf(snapshot.phase)),
       busy: busy,
-      canCancel: canCancel && !testing,
+      canCancel: canCancel && running == null,
       lines: [for (final line in _lines) entryFor(line)],
       stale: _stale,
       canRetry: _stale && _readFailure != null,

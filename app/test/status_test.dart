@@ -226,14 +226,14 @@ void main() {
     engine.answer(_accepted());
     await tester.pump();
 
-    engine.emit(_event(5, failed: ErrorCode.ERROR_CODE_PORT_BUSY));
+    engine.emit(_event(5, failed: ErrorCode.ERROR_CODE_INTERNAL));
     await _shows(tester, 'Last known: Stopped');
     engine.answer(_state(Phase.PHASE_STOPPED, seq: 5));
     await _shows(
       tester,
       'Stopped',
       enabled: 'Connect',
-      notice: 'Another program is using port 443. VasleshKon needs this port.',
+      notice: 'The action did not complete. Check the log and try again.',
     );
   });
 
