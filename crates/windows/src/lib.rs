@@ -19,6 +19,8 @@ mod dns_windows;
 #[cfg(windows)]
 pub mod elevate;
 #[cfg(windows)]
+pub mod health;
+#[cfg(windows)]
 pub mod helper;
 #[cfg(windows)]
 pub mod links;

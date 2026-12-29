@@ -19,6 +19,7 @@ fn the_upload_check_is_available_without_setup() {
 #[test]
 fn media_and_voice_checks_are_standalone_actions() {
     assert_eq!(parse(&["udp-check"]).unwrap().action, Action::UdpCheck);
+    assert_eq!(parse(&["diagnose"]).unwrap().action, Action::Diagnose);
     assert_eq!(parse(&["media-check"]).unwrap().action, Action::MediaCheck);
     assert_eq!(parse(&["voice-check"]).unwrap().action, Action::VoiceCheck);
 }

@@ -188,7 +188,10 @@ fn every_message_round_trips() {
             question_id: "q1".into(),
             choice: Choice::Stop.into(),
         }),
-        command::Action::Diagnose(Diagnose { services: vec![1] }),
+        command::Action::Diagnose(Diagnose {
+            services: vec![1],
+            system: false,
+        }),
         command::Action::FixDiscord(FixDiscord {}),
         command::Action::SetSystemDns(SetSystemDns { cloudflare: true }),
         command::Action::ReadLog(ReadLog { issues_only: true }),

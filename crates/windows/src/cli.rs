@@ -20,6 +20,7 @@ use vk_core::cli::{
 };
 use vk_core::config::{Dns, Mode, ServiceConfig, resolve_selection};
 use vk_core::diagnose::bridge_ready;
+use vk_core::health::{Report, Status};
 use vk_core::install::{Kind, Outcome};
 use vk_core::log::TAIL_BYTES;
 use vk_core::ports::Observer;
@@ -28,6 +29,7 @@ use vk_core::services::Service;
 use vk_core::status::{Facts, JsonValue, evaluate, status_json};
 use vk_windows::desktop::{self, Profiles};
 use vk_windows::diagnose::{self, Reach};
+use vk_windows::health;
 use vk_windows::helper::installed_now;
 use vk_windows::observe::WindowsObserver;
 use vk_windows::profiles::Restart;
@@ -125,6 +127,7 @@ fn run(invocation: &Invocation) -> Result<ExitCode, String> {
                 ExitCode::SUCCESS
             })
         }
+        Action::Diagnose => diagnose_system(),
         Action::Install => install(invocation),
         Action::Uninstall => uninstall(),
         Action::Start => change(Change::Start(invocation.flags), invocation),
@@ -135,6 +138,24 @@ fn run(invocation: &Invocation) -> Result<ExitCode, String> {
         Action::FixDiscord => fix_discord(),
         Action::Menu => menu(),
     }
+}
+
+/// Prints the report of the window's system check. It changes nothing and needs no rights.
+fn diagnose_system() -> Result<ExitCode, String> {
+    let checks = health::run(&observer()?, &mut |_| true).unwrap_or_default();
+    let failed = checks.iter().any(|check| check.status == Status::Fail);
+    let mut about = vec![("VasleshKon", env!("CARGO_PKG_VERSION").to_owned())];
+    about.extend(health::about());
+    let report = Report {
+        about,
+        checks,
+        failure: None,
+    };
+    let text = report.masked(&health::private_names()).text();
+    for line in text.lines() {
+        say(Tone::Plain, line);
+    }
+    Ok(ExitCode::from(if failed { 6 } else { 0 }))
 }
 
 /// One line of UTF-8, colored in a console. `false` when nothing reads it any more.

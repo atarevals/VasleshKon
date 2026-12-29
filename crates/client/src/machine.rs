@@ -2,9 +2,14 @@
 
 use std::io;
 
-use vk_core::{draft::Draft, links::Link, ports::Observer, reports::Clock, services::Service};
+use vk_core::{
+    draft::Draft, health::Check, links::Link, ports::Observer, reports::Clock, services::Service,
+};
 
 use crate::operations::Diagnosis;
+
+/// Checks this computer, giving each line to `print`. `None` once `print` returns false.
+pub type SystemCheck = Box<dyn FnOnce(&mut dyn FnMut(&str) -> bool) -> Option<Vec<Check>> + Send>;
 
 /// Every source that cannot be read is empty.
 pub trait Machine: Observer + Send + Sync + 'static {
@@ -41,6 +46,21 @@ pub trait Machine: Observer + Send + Sync + 'static {
         })
     }
 
+    /// A check of Windows and the installation, ready to run on its own thread.
+    fn system_check(&self) -> SystemCheck {
+        Box::new(|_| Some(Vec::new()))
+    }
+
+    /// What a report says about this computer.
+    fn about(&self) -> Vec<(&'static str, String)> {
+        Vec::new()
+    }
+
+    /// Names to take out of every system report.
+    fn private_names(&self) -> Vec<String> {
+        Vec::new()
+    }
+
     /// Whether everything goes away again when the user disconnects.
     fn portable(&self) -> bool {
         false
@@ -66,9 +86,9 @@ mod windows {
     use vk_core::draft::Draft;
     use vk_core::{config::Dns, links::Link, log::TAIL_BYTES, reports::Clock, services::Service};
     use vk_windows::diagnose::{self, Reach};
-    use vk_windows::{control, helper, links, observe::WindowsObserver, updates};
+    use vk_windows::{control, health, helper, links, observe::WindowsObserver, updates};
 
-    use super::Machine;
+    use super::{Machine, SystemCheck};
     use crate::operations::Diagnosis;
 
     /// Far more than the 400 lines a summary reads.
@@ -109,6 +129,24 @@ mod windows {
                     Some(1)
                 }
             })
+        }
+
+        fn system_check(&self) -> SystemCheck {
+            Box::new(|print| match WindowsObserver::from_env() {
+                Ok(observer) => health::run(&observer, print),
+                Err(_) => {
+                    print("[!] The Windows folders are unknown.");
+                    Some(Vec::new())
+                }
+            })
+        }
+
+        fn about(&self) -> Vec<(&'static str, String)> {
+            health::about()
+        }
+
+        fn private_names(&self) -> Vec<String> {
+            health::private_names()
         }
 
         fn log_tail(&self) -> Vec<u8> {

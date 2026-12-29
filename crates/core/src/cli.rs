@@ -21,6 +21,8 @@ pub enum Action {
     MediaCheck,
     VoiceCheck,
     UdpCheck,
+    /// The system check of the window.
+    Diagnose,
     Log,
     ClearLog,
     FixDiscord,
@@ -30,7 +32,7 @@ pub enum Action {
     Menu,
 }
 
-const ACTIONS: [(&str, Action); 17] = [
+const ACTIONS: [(&str, Action); 18] = [
     ("install", Action::Install),
     ("uninstall", Action::Uninstall),
     ("start", Action::Start),
@@ -42,6 +44,7 @@ const ACTIONS: [(&str, Action); 17] = [
     ("media-check", Action::MediaCheck),
     ("voice-check", Action::VoiceCheck),
     ("udp-check", Action::UdpCheck),
+    ("diagnose", Action::Diagnose),
     ("log", Action::Log),
     ("clearlog", Action::ClearLog),
     ("fixdiscord", Action::FixDiscord),
