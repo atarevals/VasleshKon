@@ -290,6 +290,7 @@ pub fn carry_out(
         target,
         request,
         ui,
+        dns: &dns_policy::Windows,
         last_error: None,
     };
     if let Some(outcome) = carrier.resume(watch)?
@@ -314,6 +315,7 @@ pub fn resume(
         target,
         request,
         ui,
+        dns: &dns_policy::Windows,
         last_error: None,
     };
     carrier.resume(watch)
@@ -374,6 +376,7 @@ pub fn change(target: Target, change: Change, ui: &dyn Ui) -> Result<(), Trouble
             change_profiles: false,
         },
         ui,
+        dns: &dns_policy::Windows,
         last_error: None,
     };
     match change {
@@ -387,6 +390,8 @@ struct Carrier<'a> {
     target: Target,
     request: Request,
     ui: &'a dyn Ui,
+    /// `dns_policy::Windows`, except in tests.
+    dns: &'a dyn System,
     /// The text of the last failure, for the final line.
     last_error: Option<String>,
 }
@@ -723,7 +728,7 @@ impl Carrier<'_> {
             }
             Step::ClearProfiles => self.change_profiles(Profiles::Clear),
 
-            Step::DetachDns => match dns_policy::remove_rules(&dns_policy::Windows)? {
+            Step::DetachDns => match dns_policy::remove_rules(self.dns)? {
                 left if left.is_empty() => self.flush_dns(),
                 left => Err(io::Error::other(format!(
                     "DNS rules remain: {}",
@@ -739,7 +744,7 @@ impl Carrier<'_> {
                 if !exists(&backup)? {
                     return Ok(());
                 }
-                dns_policy::restore(&dns_policy::Windows, &backup)
+                dns_policy::restore(self.dns, &backup)
                     .map_err(|left| io::Error::other(left.join(", ")))
             }
             Step::RemoveTasks => {
@@ -807,7 +812,7 @@ impl Carrier<'_> {
                 write_file(&self.backup(name), &bytes)?;
             }
         }
-        let rules = System::rules(&dns_policy::Windows)?;
+        let rules = self.dns.rules()?;
         let ours = rules
             .iter()
             .filter(|rule| rule.comment.eq_ignore_ascii_case("VasleshKon"));
@@ -1046,7 +1051,7 @@ impl Carrier<'_> {
     fn route_dns(&self) -> io::Result<()> {
         self.ui.heading("Service DNS rules");
         let services = &Service::connected(&self.request.config.services);
-        let system = &dns_policy::Windows;
+        let system = self.dns;
         let number = (random() % 1_000_000) as u32;
         let works = dns_policy::set_rules(system, services)
             .and_then(|()| self.flush_dns())
@@ -1071,7 +1076,7 @@ impl Carrier<'_> {
         let saved = read(&self.backup("rules.txt"))?.ok_or_else(|| unreadable("DNS rules"))?;
         let saved = String::from_utf8_lossy(&saved).into_owned();
         let old: Vec<Rule> = saved.split("\n\n").filter_map(parse_rule).collect();
-        let system = &dns_policy::Windows;
+        let system = self.dns;
         let left = dns_policy::remove_rules(system)?;
         if !left.is_empty() {
             return Err(io::Error::other(format!(
@@ -1087,7 +1092,7 @@ impl Carrier<'_> {
 
     fn flush_dns(&self) -> io::Result<()> {
         // A stale cache entry ends by itself.
-        let _ = System::flush(&dns_policy::Windows);
+        let _ = self.dns.flush();
         Ok(())
     }
 
@@ -1220,7 +1225,7 @@ impl Carrier<'_> {
 
     fn set_system_dns(&self, cloudflare: bool) -> Result<(), Trouble> {
         self.ui.heading("Cloudflare DNS");
-        let system = &dns_policy::Windows;
+        let system = self.dns;
         let backup = self.target.system_dns_backup();
         if !cloudflare {
             return match dns_policy::restore(system, &backup) {
@@ -1959,6 +1964,7 @@ mod tests {
             target,
             request,
             ui: &ui,
+            dns: &dns_policy::Windows,
             last_error: None,
         });
     }
@@ -2294,6 +2300,51 @@ mod tests {
         let back: Vec<_> = text.split("\n\n").filter_map(parse_rule).collect();
         assert_eq!(back, [rule.clone(), rule]);
         assert_eq!("".split("\n\n").filter_map(parse_rule).count(), 0);
+    }
+
+    /// A Windows whose WMI has no class for DNS rules, as in the reports of 0x80041002.
+    struct NoProvider;
+
+    impl System for NoProvider {
+        fn rules(&self) -> io::Result<Vec<Rule>> {
+            Err(io::Error::other("WMI 0x80041002: "))
+        }
+        fn add_rule(&self, _: &Rule) -> io::Result<()> {
+            self.rules().map(drop)
+        }
+        fn remove_rule(&self, _: &str) -> io::Result<()> {
+            self.rules().map(drop)
+        }
+        fn adapters(&self) -> io::Result<Vec<dns_policy::Adapter>> {
+            Ok(Vec::new())
+        }
+        fn set_servers(&self, _: &str, _: bool, _: &[std::net::IpAddr]) -> io::Result<()> {
+            Ok(())
+        }
+        fn register_doh(&self, _: std::net::IpAddr, _: &str) -> io::Result<()> {
+            Ok(())
+        }
+        fn flush(&self) -> io::Result<()> {
+            Ok(())
+        }
+        fn resolve(&self, _: &str) -> Vec<std::net::IpAddr> {
+            Vec::new()
+        }
+        fn pause(&self) {}
+    }
+
+    /// Setup works with hosts entries alone, so a PC without DNS rules must get past the backup,
+    /// back again, and through an uninstall.
+    #[test]
+    fn a_pc_without_dns_rules_can_install_undo_and_remove() {
+        with_carrier("no-provider", |setup| {
+            setup.dns = &NoProvider;
+            setup.apply(Step::BackUp).unwrap();
+            for _ in 0..2 {
+                setup.restore_rules().unwrap();
+                setup.apply(Step::DetachDns).unwrap();
+            }
+        });
     }
 
     #[test]
