@@ -538,13 +538,11 @@ void main() {
 
     final accepted = Reply(accepted: Accepted(operationId: 'op1'));
     var seq = 1;
-    Event event() =>
-        Event(epoch: 'w1', seq: Int64(++seq), operationId: 'op1');
+    Event event() => Event(epoch: 'w1', seq: Int64(++seq), operationId: 'op1');
     engine.answer(Command_Action.apply, accepted);
     await tester.pump();
     engine._events.add(
-      event()
-        ..failed = Failure(code: ErrorCode.ERROR_CODE_WINDOWS_COMPONENT),
+      event()..failed = Failure(code: ErrorCode.ERROR_CODE_WINDOWS_COMPONENT),
     );
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

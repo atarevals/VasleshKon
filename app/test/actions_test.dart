@@ -504,10 +504,7 @@ void main() {
     ),
     (ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE, 'VasleshKon could not start'),
     (ErrorCode.ERROR_CODE_FILES_MISSING, 'Files are missing'),
-    (
-      ErrorCode.ERROR_CODE_PERMISSION_DENIED,
-      'Administrator rights are needed',
-    ),
+    (ErrorCode.ERROR_CODE_PERMISSION_DENIED, 'Administrator rights are needed'),
     (ErrorCode.ERROR_CODE_SETUP_FAILED, 'Setup could not be completed'),
     (ErrorCode.ERROR_CODE_SETUP_UNFINISHED, 'Setup did not finish'),
     (ErrorCode.ERROR_CODE_UNSUPPORTED, 'Unsupported PC'),
@@ -568,11 +565,7 @@ void main() {
       ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE,
       'VasleshKon could not start',
     ),
-    (
-      Command_Action.start,
-      ErrorCode.ERROR_CODE_PORT_BUSY,
-      'Port 443 is busy',
-    ),
+    (Command_Action.start, ErrorCode.ERROR_CODE_PORT_BUSY, 'Port 443 is busy'),
     (
       Command_Action.stop,
       ErrorCode.ERROR_CODE_SERVICE_UNAVAILABLE,

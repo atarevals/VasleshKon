@@ -244,10 +244,7 @@ class DiagnosticsView extends StatelessWidget {
         ),
       Semantics(
         liveRegion: true,
-        child: Text(
-          hint,
-          style: TextStyle(fontSize: 13, color: context.muted),
-        ),
+        child: Text(hint, style: TextStyle(fontSize: 13, color: context.muted)),
       ),
     ],
   );

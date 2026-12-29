@@ -360,8 +360,7 @@ class StatusController extends ChangeNotifier {
     _send();
   }
 
-  TestRun? _runOf(Command? command) =>
-      command == null || !command.hasDiagnose()
+  TestRun? _runOf(Command? command) => command == null || !command.hasDiagnose()
       ? null
       : command.diagnose.system
       ? check
