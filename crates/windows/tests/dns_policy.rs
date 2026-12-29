@@ -9,6 +9,7 @@ use std::net::{IpAddr, Ipv4Addr};
 use std::path::PathBuf;
 
 use vk_core::services::Service;
+use vk_core::wmi::WmiError;
 use vk_windows::dns_policy::*;
 
 const DHCP: Ipv4Addr = Ipv4Addr::new(192, 168, 1, 1);
@@ -23,6 +24,10 @@ struct Machine {
     /// Names the system resolver can answer.
     resolves: bool,
     loopback_after: usize,
+    /// WMI fails with this code, as on a PC without the class for DNS rules.
+    broken: Option<u32>,
+    /// The registry holds a rule of ours. `None` when it cannot be read.
+    stored: Option<bool>,
     /// Rules with these names and adapters with these ids refuse changes.
     stuck: Vec<String>,
 }
@@ -48,7 +53,18 @@ impl Fake {
 
 impl System for Fake {
     fn rules(&self) -> io::Result<Vec<Rule>> {
-        Ok(self.0.borrow().rules.clone())
+        match self.0.borrow().broken {
+            Some(code) => Err(io::Error::other(WmiError {
+                code,
+                ..WmiError::default()
+            })),
+            None => Ok(self.0.borrow().rules.clone()),
+        }
+    }
+
+    fn has_stored_rule(&self) -> io::Result<bool> {
+        let stored = self.0.borrow().stored;
+        stored.ok_or_else(|| io::Error::other("unreadable"))
     }
 
     fn add_rule(&self, rule: &Rule) -> io::Result<()> {
@@ -396,4 +412,59 @@ fn without_a_backup_only_cloudflare_adapters_are_reset() {
     restore(&fake, &backup("absent")).unwrap();
     assert_eq!(fake.0.borrow().adapters[0].v4, [DHCP]);
     assert_eq!(fake.0.borrow().adapters[1].v4, [OWN]);
+}
+
+const FAILURES: [u32; 7] = [
+    0x8004_1002, // not found
+    0x8004_100E, // no namespace
+    0x8004_1010, // no class
+    0x8004_102E, // no method
+    0x8004_1003, // access denied
+    0x8007_0422, // service disabled
+    0x0004_0004, // timed out
+];
+
+/// The registry proves that there is no rule of ours, so there is nothing to keep or remove.
+#[test]
+fn a_pc_that_cannot_list_rules_and_has_none_is_clean() {
+    for code in FAILURES {
+        let system = Fake::new(vec![]);
+        system.0.borrow_mut().broken = Some(code);
+        system.0.borrow_mut().stored = Some(false);
+        assert_eq!(own_rules(&system).unwrap(), []);
+        for _ in 0..2 {
+            assert!(remove_rules(&system).unwrap().is_empty());
+        }
+    }
+}
+
+/// A rule that is or may be there is never forgotten, and the reason survives.
+#[test]
+fn a_rule_that_cannot_be_listed_is_an_error_with_its_code() {
+    for (code, stored) in FAILURES
+        .into_iter()
+        .flat_map(|code| [(code, Some(true)), (code, None)])
+    {
+        let system = Fake::new(vec![]);
+        system.0.borrow_mut().broken = Some(code);
+        system.0.borrow_mut().stored = stored;
+        for error in [
+            own_rules(&system).unwrap_err(),
+            remove_rules(&system).unwrap_err(),
+            set_rules(&system, &[Service::Discord]).unwrap_err(),
+        ] {
+            assert_eq!(wmi_cause(&error).unwrap().code, code);
+        }
+    }
+}
+
+#[test]
+fn a_rule_that_is_already_gone_or_foreign_is_not_removed() {
+    let system = Fake::new(vec![]);
+    system.0.borrow_mut().rules = vec![foreign()];
+    for _ in 0..2 {
+        assert!(remove_rules(&system).unwrap().is_empty());
+        assert_eq!(own_rules(&system).unwrap(), []);
+    }
+    assert_eq!(system.rules().unwrap(), [foreign()]);
 }

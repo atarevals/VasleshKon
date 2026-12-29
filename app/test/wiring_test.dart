@@ -527,6 +527,46 @@ void main() {
     expect(find.text('Report copied.'), findsNothing);
   });
 
+  testWidgets('a debug report waits for the state after a failure', (
+    tester,
+  ) async {
+    final ready = _snapshot()..actions.canApply = true;
+    final engine = await _launch(tester, snapshot: ready);
+    engine.answer(_evaluate, _draft(SetupAction.SETUP_ACTION_INSTALL));
+    await tester.pump();
+    await _press(tester, find.widgetWithText(FilledButton, 'Install'));
+
+    final accepted = Reply(accepted: Accepted(operationId: 'op1'));
+    var seq = 1;
+    Event event() => Event(epoch: 'w1', seq: Int64(++seq), operationId: 'op1');
+    engine.answer(Command_Action.apply, accepted);
+    await tester.pump();
+    engine._events.add(
+      event()..failed = Failure(code: ErrorCode.ERROR_CODE_WINDOWS_COMPONENT),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await _press(tester, find.text('Copy debug report'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(engine.of(Command_Action.diagnose), isEmpty);
+
+    engine.answer(_status, Reply(snapshot: ready.deepCopy()..seq = Int64(2)));
+    await tester.pump();
+    expect(engine.of(Command_Action.diagnose).single.diagnose.system, isTrue);
+    engine.answer(Command_Action.diagnose, accepted);
+    engine._events.add(event()..finished = Finished());
+    await tester.pump();
+    await tester.pump();
+    expect(
+      engine.of(_report).single.getReport.kind,
+      ReportKind.REPORT_KIND_SYSTEM,
+    );
+    engine.answer(_report, Reply(report: 'masked report'));
+    await tester.pump();
+    expect(_copied, 'masked report');
+    expect(find.text('Debug report copied.'), findsOneWidget);
+  });
+
   testWidgets('maintenance stays off except restoring the draft', (
     tester,
   ) async {

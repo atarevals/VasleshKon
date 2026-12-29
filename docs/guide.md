@@ -82,6 +82,7 @@ Run `VasleshKon.bat <command> [options]`. With no command it opens the window. `
 | `status` | Show the current state | 0 |
 | `statusjson` | Show the same state as one line of JSON | 0 |
 | `test` | Test each selected service | 0, 1, 6 |
+| `diagnose` | Check Windows and the installation without changing anything | 0, 6 |
 | `log` | Show the last 40 lines of the log | 0 |
 | `clearlog` | Empty the log | 0 |
 | `fixdiscord` | Repair the Discord setting while the proxy runs | 0, 1 |
@@ -112,17 +113,32 @@ Options you leave out keep their saved values.
 - `2`: a route, the hosts block or the DNS rule, could not be changed. Install rolls back. Uninstall puts the other route back.
 - `3`: Windows is older than 1809.
 - `4`: port 443 is in use by another program. Setup names it.
-- `6`: `test` found that a selected service failed.
+- `6`: `test` found that a selected service failed, or `diagnose` found a problem.
 - `7`: the proxy did not start.
+
+## Check Windows and share a report
+
+If setup fails or VasleshKon does not start, let it check Windows. The check only reads. It works without administrator rights and also after a failed setup.
+
+1. Open **Advanced settings → Connection test** and click **Check Windows**. When a setup, start or stop fails, **Run diagnostics** in the error window does the same.
+2. Each line shows a part of Windows or of the installation and how its check ended: `PASS`, `WARN`, `FAIL`, `SKIPPED`, `UNSUPPORTED` or `UNKNOWN`.
+3. Click **Copy debug report** to paste the result into an issue, or **Export report** to save it. The report also has the last change that failed.
+
+Export writes `VasleshKon-diagnostics-<date>-<time>.txt` and a `.json` file with the same content to your Downloads folder. Without that folder they go to `%LOCALAPPDATA%\VasleshKon`.
+
+Personal data, such as your Windows user name, is masked. Nothing is uploaded: the report stays on your PC until you share it. Read it first.
+
+Console: `VasleshKon.bat diagnose`. Exit code 6 means that a check failed.
 
 ## If it does not work
 
-1. Run `VasleshKon.bat status`, then `VasleshKon.bat test`. Exit code 6 means a selected service failed; read the lines printed above it.
-2. Run `VasleshKon.bat log` for the last 40 lines. The full log is in `%ProgramFiles%\VasleshKon\Data\VasleshKon.log`.
-3. Exit code 4: stop the program that holds port 443, such as XAMPP or Apache, IIS or VMware, then try again. Setup asks before it stops that program. To let setup stop it without questions, run `install` with `-FreePort`.
-4. Discord does not update or connect: start the proxy with Discord selected and `-Bridge on`, then run `VasleshKon.bat fixdiscord`.
-5. Discord not found: install it from discord.com/download, then run `install` again.
-6. Roblox is running during install or start: close it and open it again.
-7. Automatic mode fails: try one named method with `-Mode`, then run `test`.
-8. A network proxy that presents its own certificate authority as a server is refused by VasleshKon. Such a proxy blocks some of its checks, including the DNS over HTTPS and update bridge checks.
-9. Discord voice or a live stream stays on "No Route": run `VasleshKon.bat voice-check`. It names the media servers that did not answer. Discord picks the server, so change Edit Channel > Region Override and try again.
+1. Setup, start or stop fails: read the error window and open its **Technical details**, then run `VasleshKon.bat diagnose` or click **Check Windows**.
+2. It runs, but a service does not open: run `VasleshKon.bat status`, then `VasleshKon.bat test`. Exit code 6 means a selected service failed; read the lines printed above it.
+3. Run `VasleshKon.bat log` for the last 40 lines. The full log is in `%ProgramFiles%\VasleshKon\Data\VasleshKon.log`.
+4. Exit code 4: stop the program that holds port 443, such as XAMPP or Apache, IIS or VMware, then try again. Setup asks before it stops that program. To let setup stop it without questions, run `install` with `-FreePort`.
+5. Discord does not update or connect: start the proxy with Discord selected and `-Bridge on`, then run `VasleshKon.bat fixdiscord`.
+6. Discord not found: install it from discord.com/download, then run `install` again.
+7. Roblox is running during install or start: close it and open it again.
+8. Automatic mode fails: try one named method with `-Mode`, then run `test`.
+9. A network proxy that presents its own certificate authority as a server is refused by VasleshKon. Such a proxy blocks some of its checks, including the DNS over HTTPS and update bridge checks.
+10. Discord voice or a live stream stays on "No Route": run `VasleshKon.bat voice-check`. It names the media servers that did not answer. Discord picks the server, so change Edit Channel > Region Override and try again.

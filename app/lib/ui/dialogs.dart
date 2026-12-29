@@ -61,7 +61,7 @@ Future<bool> confirmFreePort(
 }) => _confirm(
   context,
   'Port 443 is busy',
-  '${_portIntro(owner)}'
+  'VasleshKon needs port 443. Another program is using it:\n$owner\n\n'
       '${isService ? 'VasleshKon can stop this service and disable automatic '
                 'startup. You can restart it later from Windows Services.' : 'VasleshKon can close this app. It may take the port again when '
                 'it restarts. To use both apps, change the port in the other '
@@ -71,38 +71,109 @@ Future<bool> confirmFreePort(
   closed: closed,
 );
 
-/// True when the user wants to try again.
-Future<bool> showSharedPortBusy(BuildContext context, String owner) => _retry(
-  context,
-  'Port 443 is busy',
-  '${_portIntro(owner)}'
-      'This is a shared Windows process. VasleshKon will leave it running. '
-      'Turn off the feature using this port and try again.',
-);
+/// The failed changes that get a dialog, and what it says. A [text] never names
+/// a cause that the engine did not find. That is what its reason is for.
+enum FailureDialog {
+  portBusy(
+    'Port 443 is busy',
+    'VasleshKon needs port 443, but another program is using it. Close that '
+        'program or turn off the feature that uses the port, then try again.',
+  ),
+  hostsFile(
+    'Could not write to the hosts file',
+    'Windows did not accept the change to the hosts file. Close programs that '
+        'edit or lock this file and try again. On a managed PC, contact your '
+        'administrator.',
+  ),
+  dns(
+    'Windows DNS configuration failed',
+    'Windows did not accept the DNS change that VasleshKon needs. Restart the '
+        'PC and try again. On a managed PC, contact your administrator.',
+  ),
+  windowsComponent(
+    'A Windows component is not available',
+    'A part of Windows that VasleshKon needs is missing, blocked or not '
+        'answering. Restart the PC and try again. If it fails again, run '
+        'diagnostics to see which part it is.',
+  ),
+  notStarted(
+    'VasleshKon could not start',
+    'The VasleshKon service did not start. Try again. If it fails again, run '
+        'diagnostics to look for the cause.',
+  ),
+  notStopped(
+    'VasleshKon could not stop',
+    'The VasleshKon service did not stop. Try again. If it fails again, '
+        'restart the PC.',
+  ),
+  filesMissing(
+    'Files are missing',
+    'A file that VasleshKon needs is not there. Download VasleshKon again from '
+        'our GitHub page, extract or install all of it and try again.',
+  ),
+  permission(
+    'Administrator rights are needed',
+    'Windows did not allow this change. Try again and choose Yes when Windows '
+        'asks. On a managed PC, contact your administrator.',
+  ),
+  setupFailed(
+    'Setup could not be completed',
+    'One step failed, so everything was put back as it was. Try again. If it '
+        'fails again, run diagnostics to look for the cause.',
+  ),
+  setupUnfinished(
+    'Setup did not finish',
+    'VasleshKon could neither finish the setup nor undo all of it. Restart the '
+        'PC and try again to repair it.',
+  ),
+  unsupportedPc(
+    'Unsupported PC',
+    'VasleshKon needs Windows 10 version 1809 or later, or Windows 11.',
+    canRetry: false,
+  );
 
-/// True when the user wants to try again. [reason] is what the engine saw.
-Future<bool> showHostsFileError(BuildContext context, {String reason = ''}) =>
-    _retry(
+  const FailureDialog(this.title, this.text, {this.canRetry = true});
+
+  final String title;
+  final String text;
+  final bool canRetry;
+}
+
+enum FailureChoice { close, diagnose, copyReport, retry }
+
+/// [reason] is what the engine saw, and [detail] its technical text.
+Future<FailureChoice> showFailure(
+  BuildContext context,
+  FailureDialog failure, {
+  String reason = '',
+  String detail = '',
+}) async =>
+    await _show<FailureChoice>(
       context,
-      'Could not write to the hosts file',
-      'Check Protection history in Windows Security and review file '
-          'permissions.\n\nCompare the package SHA-256 hash with the official '
-          'release. On a managed PC, contact your administrator.'
-          '${_because(reason)}',
-    );
-
-/// True when the user wants to try again.
-Future<bool> showProxyFailed(BuildContext context, {String reason = ''}) =>
-    _retry(
-      context,
-      'Proxy failed to start',
-      'Check the log for the process using port 443 and review Protection '
-          'history in Windows Security.\n\nCompare the package SHA-256 hash '
-          'with the official release.${_because(reason)}',
-    );
-
-Future<void> showUnsupportedPc(BuildContext context, List<String> reasons) =>
-    _tell(context, 'Unsupported PC', reasons.join('\n'));
+      failure.title,
+      reason.isEmpty ? failure.text : '${failure.text}\n\n$reason',
+      [
+        _Button(
+          'Close',
+          FailureChoice.close,
+          tone: failure.canRetry ? _Tone.plain : _Tone.primary,
+          focused: !failure.canRetry,
+        ),
+        if (failure.canRetry)
+          const _Button(
+            'Try again',
+            FailureChoice.retry,
+            tone: _Tone.primary,
+            focused: true,
+          ),
+      ],
+      detail: detail,
+      inside: const [
+        _Button('Run diagnostics', FailureChoice.diagnose),
+        _Button('Copy debug report', FailureChoice.copyReport),
+      ],
+    ) ??
+    FailureChoice.close;
 
 Future<bool> confirmRepairDiscord(BuildContext context) => _confirm(
   context,
@@ -171,11 +242,6 @@ Future<void> showStillWorking(BuildContext context) => _tell(
   'Please wait for the operation to finish. It should only take a few seconds.',
 );
 
-String _because(String reason) => reason.isEmpty ? '' : '\n\n$reason';
-
-String _portIntro(String owner) =>
-    'VasleshKon needs port 443. Another program is using it:\n$owner\n\n';
-
 enum _Tone { plain, primary, danger }
 
 class _Button<T> {
@@ -211,9 +277,6 @@ Future<bool> _confirm(
     ], closed: closed) ??
     false;
 
-Future<bool> _retry(BuildContext context, String title, String body) =>
-    _confirm(context, title, body, 'Try again', dismiss: 'Close');
-
 Future<void> _tell(BuildContext context, String title, String body) =>
     _show<void>(context, title, body, const [
       _Button('OK', null, tone: _Tone.primary, focused: true),
@@ -225,6 +288,8 @@ Future<T?> _show<T>(
   String body,
   List<_Button<T>> buttons, {
   Future<void>? closed,
+  String detail = '',
+  List<_Button<T>> inside = const [],
 }) {
   Route<Object?>? route;
   return showDialog<T>(
@@ -237,16 +302,19 @@ Future<T?> _show<T>(
           if (route!.isActive) route!.navigator!.removeRoute(route!);
         });
       }
-      return _dialog(context, title, body, buttons);
+      return _dialog(context, title, body, buttons, detail, inside);
     },
   );
 }
 
+/// The [inside] buttons scroll with the text, so they never crowd it out.
 Widget _dialog<T>(
   BuildContext context,
   String title,
   String body,
   List<_Button<T>> buttons,
+  String detail,
+  List<_Button<T>> inside,
 ) => AlertDialog(
   backgroundColor: context.panel,
   shape: RoundedRectangleBorder(
@@ -281,6 +349,48 @@ Widget _dialog<T>(
           ),
           const SizedBox(height: 10),
           Text(body, style: TextStyle(fontSize: 13.5, color: context.muted)),
+          if (detail.isNotEmpty)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(bottom: 8),
+              // A short text would otherwise sit in the middle.
+              expandedAlignment: Alignment.centerLeft,
+              shape: const Border(),
+              collapsedShape: const Border(),
+              textColor: context.ink,
+              iconColor: context.orangeInk,
+              title: const Text(
+                'Technical details',
+                style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+              ),
+              children: [
+                Text(
+                  detail,
+                  style: TextStyle(fontSize: 12.5, color: context.muted),
+                ),
+              ],
+            ),
+          if (inside.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final button in inside)
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: context.ink,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      onPressed: () => Navigator.pop(context, button.value),
+                      child: Text(button.label),
+                    ),
+                ],
+              ),
+            ),
         ],
       ),
     ),

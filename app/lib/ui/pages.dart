@@ -41,6 +41,7 @@ class Pages extends StatefulWidget {
 
 class _PagesState extends State<Pages> {
   final _shell = GlobalKey<AppShellState>();
+  final _systemCheck = GlobalKey();
   late final AppLifecycleListener _lifecycle;
   StatusController? _status;
   DraftController? _draft;
@@ -132,26 +133,51 @@ class _PagesState extends State<Pages> {
   }
 
   Future<void> _explain(FailedChange failed) async {
-    final reason = failed.reason;
-    final again = await switch (failed.dialog) {
-      FailureDialog.hostsFile => showHostsFileError(context, reason: reason),
-      FailureDialog.proxyFailed => showProxyFailed(context, reason: reason),
-      FailureDialog.sharedPort => showSharedPortBusy(context, _owner(reason)),
-      FailureDialog.unsupportedPc => showUnsupportedPc(context, [
-        reason.isEmpty ? 'This PC is not supported.' : reason,
-      ]).then((_) => false),
-    };
-    if (!again || !mounted) return;
+    final dialog = failed.dialog;
+    final choice = await showFailure(
+      context,
+      dialog,
+      reason: dialog == FailureDialog.portBusy
+          ? _owner(failed.reason)
+          : failed.reason,
+      detail: failed.detail,
+    );
+    if (!mounted) return;
+    switch (choice) {
+      case FailureChoice.close:
+        break;
+      case FailureChoice.diagnose:
+        _showSystemCheck();
+        _diagnostics?.checkSystem();
+      case FailureChoice.copyReport:
+        _showSystemCheck();
+        _diagnostics?.copyDebugReport(again: true);
+      case FailureChoice.retry:
+        _tryAgain(failed);
+    }
+  }
+
+  void _tryAgain(FailedChange failed) {
     final command = failed.command;
     if (command.hasApply()) {
       _draft?.apply();
     } else if (command.hasStart()) {
-      _status?.start();
+      // Only a repair gets past an unfinished setup.
+      failed.dialog == FailureDialog.setupUnfinished
+          ? _draft?.apply()
+          : _status?.start();
     } else if (command.hasStop()) {
       _status?.stop();
     } else {
       _status?.remove();
     }
+  }
+
+  void _showSystemCheck() {
+    _shell.currentState?.show(AppPage.diagnostics);
+    // It is below the connection test. Hidden pages have a layout too.
+    final section = _systemCheck.currentContext;
+    if (section != null) Scrollable.ensureVisible(section);
   }
 
   String _owner(String reason) {
@@ -297,6 +323,12 @@ class _PagesState extends State<Pages> {
         _discordDiagnostics();
       case DiagnosticsAction.report:
         _reportIssue();
+      case DiagnosticsAction.check:
+        _diagnostics?.checkSystem();
+      case DiagnosticsAction.copyDebug:
+        _diagnostics?.copyDebugReport();
+      case DiagnosticsAction.export:
+        _diagnostics?.exportReport();
     }
   }
 
@@ -304,7 +336,7 @@ class _PagesState extends State<Pages> {
   Future<void> _reportIssue() async {
     final diagnostics = _diagnostics!;
     // The original only offers this once a test has run.
-    if (!(_status?.testRan ?? false)) return showTestFirst(context);
+    if (!(_status?.test.ran ?? false)) return showTestFirst(context);
     if (!await diagnostics.copyReport() || !mounted) return;
     if (await confirmOpenIssueForm(context)) await diagnostics.openIssueForm();
   }
@@ -363,6 +395,7 @@ class _PagesState extends State<Pages> {
         return DiagnosticsView(
           model: _diagnostics?.model ?? const DiagnosticsViewModel(),
           onAction: _diagnosticsAction,
+          checkKey: _systemCheck,
         );
       }),
       _listen([_log], () {

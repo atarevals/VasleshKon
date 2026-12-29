@@ -9,7 +9,10 @@ use std::thread::sleep;
 use std::time::{Duration, Instant};
 
 use prost::Message;
-use vk_client::{Diagnosis, Dispatcher, INVALID_ARGUMENT, Machine, OK, next_event, vk_free};
+use vk_client::{
+    Diagnosis, Dispatcher, INVALID_ARGUMENT, Machine, OK, SystemCheck, next_event, vk_free,
+};
+use vk_core::health::{Check, NETWORK, Status};
 use vk_core::ports::Observer;
 use vk_core::services::Service;
 use vk_core::status::Facts;
@@ -67,6 +70,18 @@ impl Observer for Fake {
 }
 
 impl Machine for Fake {
+    fn system_check(&self) -> SystemCheck {
+        Box::new(|print| {
+            let check = Check::new(NETWORK, "Port 443", Status::Fail);
+            let check = check.note("In use by nginx on MY-PC at 203.0.113.7.");
+            print("[!] Port 443: FAIL").then_some(vec![check])
+        })
+    }
+
+    fn private_names(&self) -> Vec<String> {
+        vec!["MY-PC".into()]
+    }
+
     fn diagnosis(&self, services: Vec<Service>) -> Diagnosis {
         let (steps, heard, asked) = self.next.lock().unwrap().pop_front().unwrap();
         asked.send(services).unwrap();
@@ -120,6 +135,7 @@ fn send(owner: &Dispatcher<Fake>, action: Action) -> Answer {
 fn diagnose(owner: &Dispatcher<Fake>) -> Answer {
     let request = v1::Diagnose {
         services: vec![v1::Service::Discord.into(), v1::Service::Wattpad.into()],
+        system: false,
     };
     send(owner, Action::Diagnose(request))
 }
@@ -310,6 +326,7 @@ fn a_test_needs_a_known_service() {
     for services in [vec![], vec![0], vec![1, 9]] {
         let request = v1::Diagnose {
             services: services.clone(),
+            system: false,
         };
         let Answer::Failure(failure) = send(&owner, Action::Diagnose(request)) else {
             panic!("accepted {services:?}");
@@ -345,4 +362,47 @@ fn events_cross_the_boundary_one_at_a_time() {
     // SAFETY: a null output is rejected before anything is written.
     let status = unsafe { next_event(Some(&owner), null_mut(), &mut len) };
     assert_eq!(status, INVALID_ARGUMENT);
+}
+
+fn report_of(owner: &Dispatcher<Fake>, kind: v1::ReportKind) -> String {
+    match send(
+        owner,
+        Action::GetReport(v1::GetReport { kind: kind.into() }),
+    ) {
+        Answer::Report(text) => text,
+        other => panic!("no report: {other:?}"),
+    }
+}
+
+/// It works in the state after an interrupted setup, which `Fake` is in, and leaves the output of
+/// the connection test alone.
+#[test]
+fn a_system_check_runs_on_its_own_and_ends_in_a_masked_report() {
+    let (owner, _) = owner(0);
+    let before = report_of(&owner, v1::ReportKind::System);
+    assert!(before.contains("No system check has run."), "{before}");
+
+    let request = v1::Diagnose {
+        services: vec![],
+        system: true,
+    };
+    assert!(matches!(
+        send(&owner, Action::Diagnose(request)),
+        Answer::Accepted(_)
+    ));
+    assert!(matches!(event(&owner).payload, Some(Payload::Line(_))));
+    assert_eq!(event(&owner).payload, finished(6));
+
+    let text = report_of(&owner, v1::ReportKind::System);
+    let json = report_of(&owner, v1::ReportKind::SystemJson);
+    let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(value["checks"][0]["status"], "FAIL");
+    assert!(value["lastFailure"].is_null());
+    for report in [&text, &json] {
+        assert!(report.contains("Port 443"), "{report}");
+        assert!(!report.contains("MY-PC"), "{report}");
+        assert!(!report.contains("203.0.113.7"), "{report}");
+    }
+    let connection = report_of(&owner, v1::ReportKind::Connection);
+    assert!(!connection.contains("Port 443: FAIL"), "{connection}");
 }

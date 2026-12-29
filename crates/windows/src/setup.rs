@@ -28,7 +28,9 @@ use vk_core::preflight::{
 };
 use vk_core::resolver::build_query;
 use vk_core::services::Service;
-use vk_core::status::{BridgeState, Fact, Facts, Process, Startup, Unreadable, evaluate};
+use vk_core::status::{
+    BridgeState, Fact, Facts, Process, Startup, Unreadable, evaluate, port_conflict,
+};
 use windows_sys::Win32::Foundation::{
     ERROR_ACCESS_DENIED, ERROR_SERVICE_ALREADY_RUNNING, ERROR_SERVICE_DOES_NOT_EXIST,
     ERROR_SERVICE_MARKED_FOR_DELETE, ERROR_SHARING_VIOLATION, LocalFree,
@@ -252,9 +254,11 @@ pub trait Ui {
     fn is_cancelled(&self) -> bool;
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Moment {
+#[derive(Clone, Copy, Debug)]
+pub enum Moment<'a> {
     Before,
+    /// Comes before `After` when the action did not work.
+    Failed(&'a io::Error),
     After,
 }
 
@@ -290,6 +294,7 @@ pub fn carry_out(
         target,
         request,
         ui,
+        dns: &dns_policy::Windows,
         last_error: None,
     };
     if let Some(outcome) = carrier.resume(watch)?
@@ -314,6 +319,7 @@ pub fn resume(
         target,
         request,
         ui,
+        dns: &dns_policy::Windows,
         last_error: None,
     };
     carrier.resume(watch)
@@ -337,6 +343,8 @@ pub enum Trouble {
     /// An interrupted setup has to be finished first.
     SetupOpen,
     NotStarted,
+    /// The service did not start because another program holds port 443.
+    PortTaken,
     NotStopped,
     /// The system DNS is as it was, because there is no adapter or Cloudflare does not answer.
     DnsUnchanged,
@@ -348,7 +356,7 @@ impl Trouble {
     pub fn exit_code(self) -> u8 {
         match self {
             Self::Refused(refusal) => Outcome::Refused(refusal).exit_code(),
-            Self::NotStarted => 7,
+            Self::NotStarted | Self::PortTaken => 7,
             Self::DnsUnchanged => 0,
             Self::SetupOpen | Self::NotStopped | Self::DnsNotRestored => 1,
         }
@@ -374,6 +382,7 @@ pub fn change(target: Target, change: Change, ui: &dyn Ui) -> Result<(), Trouble
             change_profiles: false,
         },
         ui,
+        dns: &dns_policy::Windows,
         last_error: None,
     };
     match change {
@@ -387,6 +396,8 @@ struct Carrier<'a> {
     target: Target,
     request: Request,
     ui: &'a dyn Ui,
+    /// `dns_policy::Windows`, except in tests.
+    dns: &'a dyn System,
     /// The text of the last failure, for the final line.
     last_error: Option<String>,
 }
@@ -441,7 +452,7 @@ impl Carrier<'_> {
             }
             let action = run.next(event);
             watch(Moment::Before, &action);
-            event = match &action {
+            let result = match &action {
                 Action::Finish(outcome) => {
                     self.report(outcome, run.kind());
                     if run.kind() == Kind::Remove && matches!(outcome, Outcome::Done { .. }) {
@@ -450,26 +461,21 @@ impl Carrier<'_> {
                     return outcome.clone();
                 }
                 Action::Check(check) => self.check(*check, run.kind()),
-                Action::Begin(text) => self.result(|s| s.begin(text)),
-                Action::Append(text) => self.result(|s| append(&s.journal(), text)),
-                Action::Do(step) => self.result(|s| s.apply(*step)),
+                Action::Begin(text) => self.begin(text).map(|()| Event::Ok),
+                Action::Append(text) => append(&self.journal(), text).map(|()| Event::Ok),
+                Action::Do(step) => self.apply(*step).map(|()| Event::Ok),
                 Action::Undo(step) => match run.before() {
-                    Some(before) => self.result(|s| s.undo(*step, before)),
-                    None => Event::Failed,
+                    Some(before) => self.undo(*step, before).map(|()| Event::Ok),
+                    None => Err(unreadable("setup journal")),
                 },
-                Action::Discard => self.result(Self::discard),
+                Action::Discard => self.discard().map(|()| Event::Ok),
             };
-            watch(Moment::After, &action);
-        }
-    }
-
-    fn result(&mut self, act: impl FnOnce(&mut Self) -> io::Result<()>) -> Event {
-        match act(self) {
-            Ok(()) => Event::Ok,
-            Err(e) => {
+            event = result.unwrap_or_else(|e| {
+                watch(Moment::Failed(&e), &action);
                 self.last_error = Some(reason(&e));
                 Event::Failed
-            }
+            });
+            watch(Moment::After, &action);
         }
     }
 
@@ -483,8 +489,8 @@ impl Carrier<'_> {
 
     // Checks
 
-    fn check(&mut self, check: Check, kind: Kind) -> Event {
-        match check {
+    fn check(&mut self, check: Check, kind: Kind) -> io::Result<Event> {
+        Ok(match check {
             Check::Preflight => {
                 self.ui.heading("Checks");
                 self.preflight(Operation::Install)
@@ -493,16 +499,10 @@ impl Carrier<'_> {
                 let facts = self.target.observer().observe();
                 match check_owner(kind, &facts, self.is_redirected()) {
                     Err(refusal) => Event::Refused(refusal),
-                    Ok(()) => match self.before(&facts) {
-                        Ok(before) => Event::Observed(before),
-                        Err(e) => {
-                            self.last_error = Some(reason(&e));
-                            Event::Failed
-                        }
-                    },
+                    Ok(()) => Event::Observed(self.before(&facts)?),
                 }
             }
-        }
+        })
     }
 
     fn preflight(&mut self, operation: Operation) -> Event {
@@ -657,7 +657,8 @@ impl Carrier<'_> {
     fn new_program(&self) -> io::Result<Vec<u8>> {
         // The case after a removal by the window from `App`, which is still open.
         read(&self.target.program)?.ok_or_else(|| {
-            io::Error::other("The program files are missing. Extract the ZIP again.")
+            let text = "The program files are missing. Extract the ZIP again.";
+            io::Error::new(ErrorKind::NotFound, text)
         })
     }
 
@@ -723,7 +724,7 @@ impl Carrier<'_> {
             }
             Step::ClearProfiles => self.change_profiles(Profiles::Clear),
 
-            Step::DetachDns => match dns_policy::remove_rules(&dns_policy::Windows)? {
+            Step::DetachDns => match dns_policy::remove_rules(self.dns)? {
                 left if left.is_empty() => self.flush_dns(),
                 left => Err(io::Error::other(format!(
                     "DNS rules remain: {}",
@@ -739,7 +740,7 @@ impl Carrier<'_> {
                 if !exists(&backup)? {
                     return Ok(());
                 }
-                dns_policy::restore(&dns_policy::Windows, &backup)
+                dns_policy::restore(self.dns, &backup)
                     .map_err(|left| io::Error::other(left.join(", ")))
             }
             Step::RemoveTasks => {
@@ -807,11 +808,8 @@ impl Carrier<'_> {
                 write_file(&self.backup(name), &bytes)?;
             }
         }
-        let rules = System::rules(&dns_policy::Windows)?;
-        let ours = rules
-            .iter()
-            .filter(|rule| rule.comment.eq_ignore_ascii_case("VasleshKon"));
-        let rules: String = ours.map(format_rule).collect();
+        let rules = dns_policy::own_rules(self.dns)?;
+        let rules: String = rules.iter().map(format_rule).collect();
         write_file(&self.backup("rules.txt"), rules.as_bytes())?;
         if let Some(saved) = registration::save(&self.target.service)? {
             write_file(&self.backup("service.txt"), &saved)?;
@@ -958,7 +956,14 @@ impl Carrier<'_> {
             }
             thread::sleep(START_PAUSE);
         }
-        Err(io::Error::other("Could not start the new service."))
+        // Port 443 is only to blame if someone else has it.
+        Err(match port_conflict(&self.target.observer().observe()) {
+            Some(owner) => io::Error::new(
+                ErrorKind::AddrInUse,
+                format!("Port 443 is in use by: {owner}"),
+            ),
+            None => io::Error::other("The service did not get ready in time."),
+        })
     }
 
     fn route_hosts(&self) -> io::Result<()> {
@@ -990,6 +995,12 @@ impl Carrier<'_> {
 
     fn hosts_blocked(&self, error: &routing::HostsError) -> io::Error {
         self.bad("Could not write to the Windows hosts file.");
+        self.name_security_software();
+        io::Error::other(format!("hosts file: {error:?}"))
+    }
+
+    /// Only a hint, and only where there is something to point at.
+    fn name_security_software(&self) {
         let names = security_software();
         if !names.is_empty() {
             self.info(&format!(
@@ -997,7 +1008,6 @@ impl Carrier<'_> {
                 names.join(", ")
             ));
         }
-        io::Error::other(format!("hosts file: {error:?}"))
     }
 
     fn restore_hosts(&self) -> io::Result<()> {
@@ -1046,32 +1056,32 @@ impl Carrier<'_> {
     fn route_dns(&self) -> io::Result<()> {
         self.ui.heading("Service DNS rules");
         let services = &Service::connected(&self.request.config.services);
-        let system = &dns_policy::Windows;
+        let system = self.dns;
         let number = (random() % 1_000_000) as u32;
-        let works = dns_policy::set_rules(system, services)
-            .and_then(|()| self.flush_dns())
-            .is_ok()
-            && dns_policy::test_rules(system, services, number);
-        if works {
-            let text = "VasleshKon will resolve DNS queries for the selected services.";
-            self.ui.line(&Line::Ok(text.into()));
-            return Ok(());
-        }
+        let set = dns_policy::set_rules(system, services).and_then(|()| self.flush_dns());
+        let error = match set {
+            Ok(()) if dns_policy::test_rules(system, services, number) => {
+                let text = "VasleshKon will resolve DNS queries for the selected services.";
+                self.ui.line(&Line::Ok(text.into()));
+                return Ok(());
+            }
+            Ok(()) => io::Error::other("The DNS rule has no effect."),
+            Err(error) => error,
+        };
         // A rule that does not work would break the names it covers.
         let left = dns_policy::remove_rules(system)?;
         self.info("DNS rules are unavailable on this PC. Using hosts entries.");
-        Err(io::Error::other(if left.is_empty() {
-            "DNS rules are unavailable.".to_owned()
-        } else {
-            format!("DNS rules remain: {}", left.join(", "))
-        }))
+        Err(match left.is_empty() {
+            true => error,
+            false => io::Error::other(format!("DNS rules remain: {}", left.join(", "))),
+        })
     }
 
     fn restore_rules(&self) -> io::Result<()> {
         let saved = read(&self.backup("rules.txt"))?.ok_or_else(|| unreadable("DNS rules"))?;
         let saved = String::from_utf8_lossy(&saved).into_owned();
         let old: Vec<Rule> = saved.split("\n\n").filter_map(parse_rule).collect();
-        let system = &dns_policy::Windows;
+        let system = self.dns;
         let left = dns_policy::remove_rules(system)?;
         if !left.is_empty() {
             return Err(io::Error::other(format!(
@@ -1087,7 +1097,7 @@ impl Carrier<'_> {
 
     fn flush_dns(&self) -> io::Result<()> {
         // A stale cache entry ends by itself.
-        let _ = System::flush(&dns_policy::Windows);
+        let _ = self.dns.flush();
         Ok(())
     }
 
@@ -1190,12 +1200,12 @@ impl Carrier<'_> {
             self.bad(&format!("Could not start the proxy: {}", reason(&e)));
             return Err(Trouble::NotStarted);
         }
-        self.confirm_ready().map_err(|_| {
-            self.bad("Proxy failed to start.");
-            self.info(
-                "Check Protection history in Windows Security and see what is using port 443. \
-                 Verify the package against the official SHA-256 hash.",
-            );
+        self.confirm_ready().map_err(|e| {
+            self.bad(&format!("Could not start the proxy: {}", reason(&e)));
+            if e.kind() == ErrorKind::AddrInUse {
+                return Trouble::PortTaken;
+            }
+            self.name_security_software();
             Trouble::NotStarted
         })
     }
@@ -1220,7 +1230,7 @@ impl Carrier<'_> {
 
     fn set_system_dns(&self, cloudflare: bool) -> Result<(), Trouble> {
         self.ui.heading("Cloudflare DNS");
-        let system = &dns_policy::Windows;
+        let system = self.dns;
         let backup = self.target.system_dns_backup();
         if !cloudflare {
             return match dns_policy::restore(system, &backup) {
@@ -1903,6 +1913,8 @@ mod registration {
 mod tests {
     use std::cell::RefCell;
 
+    use vk_core::wmi::WmiError;
+
     use super::*;
 
     #[derive(Default)]
@@ -1959,6 +1971,7 @@ mod tests {
             target,
             request,
             ui: &ui,
+            dns: &dns_policy::Windows,
             last_error: None,
         });
     }
@@ -2194,7 +2207,7 @@ mod tests {
         let ui = Recorder::default();
         let mut actions = Vec::new();
         let outcome = carry_out(target, request, &ui, &mut |moment, action| {
-            if moment == Moment::Before {
+            if matches!(moment, Moment::Before) {
                 actions.push(action.clone());
             }
         });
@@ -2294,6 +2307,67 @@ mod tests {
         let back: Vec<_> = text.split("\n\n").filter_map(parse_rule).collect();
         assert_eq!(back, [rule.clone(), rule]);
         assert_eq!("".split("\n\n").filter_map(parse_rule).count(), 0);
+    }
+
+    /// A Windows whose WMI has no class for DNS rules, as in the reports of 0x80041002.
+    struct NoProvider;
+
+    impl System for NoProvider {
+        fn rules(&self) -> io::Result<Vec<Rule>> {
+            Err(io::Error::other(WmiError {
+                code: 0x8004_1002,
+                ..WmiError::default()
+            }))
+        }
+        fn has_stored_rule(&self) -> io::Result<bool> {
+            Ok(false)
+        }
+        fn add_rule(&self, _: &Rule) -> io::Result<()> {
+            self.rules().map(drop)
+        }
+        fn remove_rule(&self, _: &str) -> io::Result<()> {
+            self.rules().map(drop)
+        }
+        fn adapters(&self) -> io::Result<Vec<dns_policy::Adapter>> {
+            Ok(Vec::new())
+        }
+        fn set_servers(&self, _: &str, _: bool, _: &[std::net::IpAddr]) -> io::Result<()> {
+            Ok(())
+        }
+        fn register_doh(&self, _: std::net::IpAddr, _: &str) -> io::Result<()> {
+            Ok(())
+        }
+        fn flush(&self) -> io::Result<()> {
+            Ok(())
+        }
+        fn resolve(&self, _: &str) -> Vec<std::net::IpAddr> {
+            Vec::new()
+        }
+        fn pause(&self) {}
+    }
+
+    /// Setup works with hosts entries alone, so a PC without DNS rules must get past the backup,
+    /// back again, and through an uninstall.
+    #[test]
+    fn a_pc_without_dns_rules_can_install_undo_and_remove() {
+        with_carrier("no-provider", |setup| {
+            setup.dns = &NoProvider;
+            setup.apply(Step::BackUp).unwrap();
+            for _ in 0..2 {
+                setup.restore_rules().unwrap();
+                setup.apply(Step::DetachDns).unwrap();
+            }
+        });
+    }
+
+    /// The failed route keeps its reason, for the case that the hosts file fails as well.
+    #[test]
+    fn a_dns_rule_that_cannot_be_made_keeps_its_code() {
+        with_carrier("no-route", |setup| {
+            setup.dns = &NoProvider;
+            let error = setup.apply(Step::RouteDns).unwrap_err();
+            assert_eq!(dns_policy::wmi_cause(&error).unwrap().code, 0x8004_1002);
+        });
     }
 
     #[test]

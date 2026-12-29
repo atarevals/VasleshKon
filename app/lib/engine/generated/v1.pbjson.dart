@@ -57,6 +57,8 @@ const ReportKind$json = {
     {'1': 'REPORT_KIND_CONNECTION', '2': 1},
     {'1': 'REPORT_KIND_DISCORD', '2': 2},
     {'1': 'REPORT_KIND_LOG', '2': 3},
+    {'1': 'REPORT_KIND_SYSTEM', '2': 4},
+    {'1': 'REPORT_KIND_SYSTEM_JSON', '2': 5},
   ],
 };
 
@@ -64,7 +66,8 @@ const ReportKind$json = {
 final $typed_data.Uint8List reportKindDescriptor = $convert.base64Decode(
     'CgpSZXBvcnRLaW5kEhsKF1JFUE9SVF9LSU5EX1VOU1BFQ0lGSUVEEAASGgoWUkVQT1JUX0tJTk'
     'RfQ09OTkVDVElPThABEhcKE1JFUE9SVF9LSU5EX0RJU0NPUkQQAhITCg9SRVBPUlRfS0lORF9M'
-    'T0cQAw==');
+    'T0cQAxIWChJSRVBPUlRfS0lORF9TWVNURU0QBBIbChdSRVBPUlRfS0lORF9TWVNURU1fSlNPTh'
+    'AF');
 
 @$core.Deprecated('Use severityDescriptor instead')
 const Severity$json = {
@@ -105,6 +108,11 @@ const ErrorCode$json = {
     {'1': 'ERROR_CODE_SERVICE_UNAVAILABLE', '2': 14},
     {'1': 'ERROR_CODE_INTERNAL', '2': 15},
     {'1': 'ERROR_CODE_CANCELLED', '2': 16},
+    {'1': 'ERROR_CODE_WINDOWS_COMPONENT', '2': 17},
+    {'1': 'ERROR_CODE_DNS_FAILED', '2': 18},
+    {'1': 'ERROR_CODE_FILES_MISSING', '2': 19},
+    {'1': 'ERROR_CODE_SETUP_FAILED', '2': 20},
+    {'1': 'ERROR_CODE_SETUP_UNFINISHED', '2': 21},
   ],
 };
 
@@ -119,7 +127,10 @@ final $typed_data.Uint8List errorCodeDescriptor = $convert.base64Decode(
     'Q09ERV9PV05FUl9NSVNNQVRDSBAKEh8KG0VSUk9SX0NPREVfUk9VVEVfSU5DT01QTEVURRALEh'
     'YKEkVSUk9SX0NPREVfT0ZGTElORRAMEhoKFkVSUk9SX0NPREVfVEVTVF9GQUlMRUQQDRIiCh5F'
     'UlJPUl9DT0RFX1NFUlZJQ0VfVU5BVkFJTEFCTEUQDhIXChNFUlJPUl9DT0RFX0lOVEVSTkFMEA'
-    '8SGAoURVJST1JfQ09ERV9DQU5DRUxMRUQQEA==');
+    '8SGAoURVJST1JfQ09ERV9DQU5DRUxMRUQQEBIgChxFUlJPUl9DT0RFX1dJTkRPV1NfQ09NUE9O'
+    'RU5UEBESGQoVRVJST1JfQ09ERV9ETlNfRkFJTEVEEBISHAoYRVJST1JfQ09ERV9GSUxFU19NSV'
+    'NTSU5HEBMSGwoXRVJST1JfQ09ERV9TRVRVUF9GQUlMRUQQFBIfChtFUlJPUl9DT0RFX1NFVFVQ'
+    'X1VORklOSVNIRUQQFQ==');
 
 @$core.Deprecated('Use questionKindDescriptor instead')
 const QuestionKind$json = {
@@ -564,12 +575,14 @@ const Diagnose$json = {
       '6': '.vk.v1.Service',
       '10': 'services'
     },
+    {'1': 'system', '3': 2, '4': 1, '5': 8, '10': 'system'},
   ],
 };
 
 /// Descriptor for `Diagnose`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List diagnoseDescriptor = $convert.base64Decode(
-    'CghEaWFnbm9zZRIqCghzZXJ2aWNlcxgBIAMoDjIOLnZrLnYxLlNlcnZpY2VSCHNlcnZpY2Vz');
+    'CghEaWFnbm9zZRIqCghzZXJ2aWNlcxgBIAMoDjIOLnZrLnYxLlNlcnZpY2VSCHNlcnZpY2VzEh'
+    'YKBnN5c3RlbRgCIAEoCFIGc3lzdGVt');
 
 @$core.Deprecated('Use fixDiscordDescriptor instead')
 const FixDiscord$json = {

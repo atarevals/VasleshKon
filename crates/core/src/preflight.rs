@@ -28,6 +28,13 @@ pub struct Version {
     pub revision: u32,
 }
 
+impl Version {
+    /// Windows 10 version 1809 or later.
+    pub fn is_supported(self) -> bool {
+        self.major >= 10 && self.build >= 17763
+    }
+}
+
 impl fmt::Display for Version {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let Self {
@@ -273,7 +280,7 @@ impl Preflight {
             return self.port(lines, facts, started);
         }
         let windows = self.windows;
-        if windows.major < 10 || windows.build < 17763 {
+        if !windows.is_supported() {
             lines.push(Line::Bad(format!(
                 "Unsupported Windows version ({windows}). You need Windows 10 version 1809 or \
                  later, or Windows 11."

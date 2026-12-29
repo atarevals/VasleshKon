@@ -444,7 +444,24 @@ impl Key {
     }
 }
 
-fn dns_rules() -> Fact<Vec<DnsRule>> {
+/// The edition and release of Windows and the kind of processor. An empty part could not be read.
+pub(crate) fn windows_edition() -> (String, String) {
+    let read = |key: &str, value: &str| {
+        let key = Key::open(key).ok().flatten();
+        key.and_then(|key| key.text("", value).ok())
+            .unwrap_or_default()
+    };
+    let windows = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
+    let edition = ["EditionID", "DisplayVersion", "InstallationType"].map(|v| read(windows, v));
+    // The variable of this process would name the processor that Windows pretends to have.
+    let machine = r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment";
+    (
+        edition.join(" ").trim().to_owned(),
+        read(machine, "PROCESSOR_ARCHITECTURE"),
+    )
+}
+
+pub(crate) fn dns_rules() -> Fact<Vec<DnsRule>> {
     let mut rules = Vec::new();
     for path in DNS_RULE_KEYS {
         rules.extend(dns_rules_in(path)?);

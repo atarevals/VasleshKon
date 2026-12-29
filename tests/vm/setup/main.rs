@@ -178,7 +178,7 @@ fn try_setup(
     let target = Target::real()?;
     let journal = journal_path(&target);
     let request = request(kind.unwrap_or(Kind::Install), installed)?;
-    let mut hook = |moment, action: &Action| watch(death, &journal, moment, action);
+    let mut hook = |moment: Moment<'_>, action: &Action| watch(death, &journal, moment, action);
     match kind {
         Some(_) => carry_out(target, request, &Console, &mut hook).map(Some),
         None => resume(target, request, &Console, &mut hook),

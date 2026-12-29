@@ -109,6 +109,10 @@ pub struct Answer {
 pub struct Diagnose {
     #[prost(enumeration = "Service", repeated, tag = "1")]
     pub services: ::prost::alloc::vec::Vec<i32>,
+    /// Checks Windows and the installation instead of the connection, so it needs no service. Reads
+    /// only. Ends with code 6 when a check failed.
+    #[prost(bool, tag = "2")]
+    pub system: bool,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FixDiscord {}
@@ -247,7 +251,8 @@ pub struct Failure {
     pub field: ::prost::alloc::string::String,
     #[prost(uint64, tag = "4")]
     pub last_revision: u64,
-    /// Sanitized detail for logs and support. The UI translates the code instead.
+    /// Sanitized detail for logs and support. The UI translates the code instead, and may show this
+    /// as technical details.
     #[prost(string, tag = "5")]
     pub detail: ::prost::alloc::string::String,
 }
@@ -500,6 +505,10 @@ pub enum ReportKind {
     Discord = 2,
     /// The newest log entries, as the log page shows them.
     Log = 3,
+    /// The last system check of this window, and the last change that failed, if any.
+    System = 4,
+    /// The same as JSON.
+    SystemJson = 5,
 }
 impl ReportKind {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -512,6 +521,8 @@ impl ReportKind {
             Self::Connection => "REPORT_KIND_CONNECTION",
             Self::Discord => "REPORT_KIND_DISCORD",
             Self::Log => "REPORT_KIND_LOG",
+            Self::System => "REPORT_KIND_SYSTEM",
+            Self::SystemJson => "REPORT_KIND_SYSTEM_JSON",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -521,6 +532,8 @@ impl ReportKind {
             "REPORT_KIND_CONNECTION" => Some(Self::Connection),
             "REPORT_KIND_DISCORD" => Some(Self::Discord),
             "REPORT_KIND_LOG" => Some(Self::Log),
+            "REPORT_KIND_SYSTEM" => Some(Self::System),
+            "REPORT_KIND_SYSTEM_JSON" => Some(Self::SystemJson),
             _ => None,
         }
     }
@@ -581,6 +594,16 @@ pub enum ErrorCode {
     Internal = 15,
     /// The user stopped it, and everything is as before.
     Cancelled = 16,
+    /// A part of Windows that this change needs, such as a WMI class, is missing or does not answer.
+    WindowsComponent = 17,
+    /// The DNS rule or the DNS servers could not be changed.
+    DnsFailed = 18,
+    /// A file of the package is missing.
+    FilesMissing = 19,
+    /// Another step failed. Everything is as before.
+    SetupFailed = 20,
+    /// The setup could neither finish nor undo everything. A repair tries again.
+    SetupUnfinished = 21,
 }
 impl ErrorCode {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -606,6 +629,11 @@ impl ErrorCode {
             Self::ServiceUnavailable => "ERROR_CODE_SERVICE_UNAVAILABLE",
             Self::Internal => "ERROR_CODE_INTERNAL",
             Self::Cancelled => "ERROR_CODE_CANCELLED",
+            Self::WindowsComponent => "ERROR_CODE_WINDOWS_COMPONENT",
+            Self::DnsFailed => "ERROR_CODE_DNS_FAILED",
+            Self::FilesMissing => "ERROR_CODE_FILES_MISSING",
+            Self::SetupFailed => "ERROR_CODE_SETUP_FAILED",
+            Self::SetupUnfinished => "ERROR_CODE_SETUP_UNFINISHED",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -628,6 +656,11 @@ impl ErrorCode {
             "ERROR_CODE_SERVICE_UNAVAILABLE" => Some(Self::ServiceUnavailable),
             "ERROR_CODE_INTERNAL" => Some(Self::Internal),
             "ERROR_CODE_CANCELLED" => Some(Self::Cancelled),
+            "ERROR_CODE_WINDOWS_COMPONENT" => Some(Self::WindowsComponent),
+            "ERROR_CODE_DNS_FAILED" => Some(Self::DnsFailed),
+            "ERROR_CODE_FILES_MISSING" => Some(Self::FilesMissing),
+            "ERROR_CODE_SETUP_FAILED" => Some(Self::SetupFailed),
+            "ERROR_CODE_SETUP_UNFINISHED" => Some(Self::SetupUnfinished),
             _ => None,
         }
     }

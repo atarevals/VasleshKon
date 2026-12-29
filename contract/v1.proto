@@ -63,6 +63,9 @@ message Answer {
 }
 message Diagnose {
   repeated Service services = 1;
+  // Checks Windows and the installation instead of the connection, so it needs no service. Reads
+  // only. Ends with code 6 when a check failed.
+  bool system = 2;
 }
 message FixDiscord {}
 message SetSystemDns {
@@ -115,6 +118,10 @@ enum ReportKind {
   REPORT_KIND_DISCORD = 2;
   // The newest log entries, as the log page shows them.
   REPORT_KIND_LOG = 3;
+  // The last system check of this window, and the last change that failed, if any.
+  REPORT_KIND_SYSTEM = 4;
+  // The same as JSON.
+  REPORT_KIND_SYSTEM_JSON = 5;
 }
 
 message Reply {
@@ -182,7 +189,8 @@ message Failure {
   bool retryable = 2;
   string field = 3;
   uint64 last_revision = 4;
-  // Sanitized detail for logs and support. The UI translates the code instead.
+  // Sanitized detail for logs and support. The UI translates the code instead, and may show this
+  // as technical details.
   string detail = 5;
 }
 
@@ -205,6 +213,16 @@ enum ErrorCode {
   ERROR_CODE_INTERNAL = 15;
   // The user stopped it, and everything is as before.
   ERROR_CODE_CANCELLED = 16;
+  // A part of Windows that this change needs, such as a WMI class, is missing or does not answer.
+  ERROR_CODE_WINDOWS_COMPONENT = 17;
+  // The DNS rule or the DNS servers could not be changed.
+  ERROR_CODE_DNS_FAILED = 18;
+  // A file of the package is missing.
+  ERROR_CODE_FILES_MISSING = 19;
+  // Another step failed. Everything is as before.
+  ERROR_CODE_SETUP_FAILED = 20;
+  // The setup could neither finish nor undo everything. A repair tries again.
+  ERROR_CODE_SETUP_UNFINISHED = 21;
 }
 
 message Event {

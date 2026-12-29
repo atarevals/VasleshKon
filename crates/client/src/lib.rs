@@ -9,12 +9,14 @@ mod operations;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::ptr::{null_mut, slice_from_raw_parts_mut};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 
 use prost::Message;
-use serde_json::Value;
+use serde_json::{Value, json};
 use vk_core::{
-    draft, log,
+    draft,
+    health::{Check, Report, Status as Health},
+    log,
     reports::{JsonEntry, connection_report, discord_summary},
     status::{AvailableActions, Status, evaluate},
     updates,
@@ -28,12 +30,14 @@ use vk_wire::{
 pub use helper::{Changer, Ended, Job};
 #[cfg(windows)]
 pub use helper::{Desktop, Elevated};
-pub use machine::Machine;
+pub use machine::{Machine, SystemCheck};
 pub use operations::Diagnosis;
 
 use operations::{Last, State};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
+/// The commit, in a build by GitHub Actions.
+const COMMIT: Option<&str> = option_env!("GITHUB_SHA");
 
 /// A development build compares as the release it is heading for.
 fn current_release() -> &'static str {
@@ -50,6 +54,8 @@ pub const INTERNAL: i32 = 2;
 pub struct Dispatcher<O> {
     observer: Arc<O>,
     state: Arc<State>,
+    /// The results of the last system check.
+    checks: Arc<Mutex<Vec<Check>>>,
     /// `None` in a build or test that only reads.
     changer: Option<Arc<dyn Changer>>,
 }
@@ -59,6 +65,7 @@ impl<O: Machine> Dispatcher<O> {
         Self {
             observer: Arc::new(observer),
             state: Arc::new(State::new(epoch)),
+            checks: Arc::default(),
             changer: None,
         }
     }
@@ -91,6 +98,7 @@ impl<O: Machine> Dispatcher<O> {
             Some(Action::GetReport(request)) => self.report(request.kind()),
             Some(Action::CheckUpdate(_)) => Answer::NewerRelease(self.newer_release()),
             Some(Action::OpenLink(request)) => self.open_link(request.link()),
+            Some(Action::Diagnose(request)) if request.system => self.check_system(),
             Some(Action::Diagnose(request)) => self.diagnose(request.services),
             Some(Action::Cancel(request)) => self.cancel(request.operation_id),
             Some(Action::Answer(request)) => self.answer(request),
@@ -216,7 +224,38 @@ impl<O: Machine> Dispatcher<O> {
                 json_entry,
             ),
             v1::ReportKind::Log => log::copy_text(&rows),
+            v1::ReportKind::System => self.system_report().text(),
+            v1::ReportKind::SystemJson => to_json(&self.system_report()),
         })
+    }
+
+    /// Masked, so it may leave the program.
+    fn system_report(&self) -> Report {
+        let status = evaluate(&self.observer.observe());
+        let mut about = vec![("VasleshKon", VERSION.to_owned())];
+        about.extend(COMMIT.map(|commit| ("Build", commit.to_owned())));
+        about.extend(self.observer.about());
+        about.push(("Installation", format!("{:?}", status.phase)));
+        let checks = self.checks.lock().unwrap_or_else(PoisonError::into_inner);
+        let report = Report {
+            about,
+            checks: checks.clone(),
+            failure: self.state.last_failure(),
+        };
+        report.masked(&self.observer.private_names())
+    }
+
+    fn check_system(&self) -> Answer {
+        let checks = self.checks.clone();
+        self.started(self.state.start(false, || {
+            let check = self.observer.system_check();
+            Box::new(move |print| {
+                let found = check(print)?;
+                let failed = found.iter().any(|check| check.status == Health::Fail);
+                *checks.lock().unwrap_or_else(PoisonError::into_inner) = found;
+                Some(if failed { 6 } else { 0 })
+            })
+        }))
     }
 
     fn open_link(&self, link: v1::Link) -> Answer {
@@ -248,10 +287,14 @@ impl<O: Machine> Dispatcher<O> {
             let code = v1::ErrorCode::InvalidSelection;
             return failure(code, "services", "choose at least one known service");
         };
-        match self
-            .state
-            .start(|| self.observer.diagnosis(chosen.services))
-        {
+        self.started(
+            self.state
+                .start(true, || self.observer.diagnosis(chosen.services)),
+        )
+    }
+
+    fn started(&self, operation: Option<String>) -> Answer {
+        match operation {
             Some(operation_id) => Answer::Accepted(v1::Accepted { operation_id }),
             None => Answer::Failure(v1::Failure {
                 code: v1::ErrorCode::ServiceUnavailable.into(),
@@ -364,6 +407,47 @@ fn failure(code: v1::ErrorCode, field: &str, detail: &str) -> Answer {
         detail: detail.into(),
         ..Default::default()
     })
+}
+
+/// The same content as the text, for tools.
+fn to_json(report: &Report) -> String {
+    let about: serde_json::Map<_, _> = report
+        .about
+        .iter()
+        .map(|(name, value)| ((*name).to_owned(), Value::from(value.as_str())))
+        .collect();
+    let checks: Vec<_> = report
+        .checks
+        .iter()
+        .map(|check| {
+            let error = check.error.as_ref().map(|error| {
+                let fields = error.fields().into_iter();
+                let fields = fields.map(|(name, value)| (name.to_owned(), Value::from(value)));
+                fields.collect::<serde_json::Map<_, _>>()
+            });
+            json!({
+                "group": check.group,
+                "name": check.name,
+                "status": check.status.name(),
+                "note": check.note,
+                "error": error,
+            })
+        })
+        .collect();
+    let failure = report.failure.as_ref().map(|failure| {
+        json!({
+            "operation": failure.operation,
+            "code": failure.code,
+            "detail": failure.detail,
+        })
+    });
+    let all = json!({
+        "about": about,
+        "checks": checks,
+        "lastFailure": failure,
+        "advice": report.advice(),
+    });
+    format!("{all:#}")
 }
 
 fn json_entry(line: &str) -> Option<JsonEntry> {

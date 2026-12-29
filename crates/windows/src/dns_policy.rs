@@ -12,7 +12,7 @@ use serde_json::{Map, Value};
 use vk_core::services::Service;
 use vk_core::status::is_active_adapter;
 
-pub use crate::dns_windows::Windows;
+pub use crate::dns_windows::{Windows, probes, wmi_cause};
 
 /// Where the rule sends the selected names: the local DNS listener.
 pub const RULE_SERVER: Ipv4Addr = Ipv4Addr::new(127, 53, 53, 53);
@@ -59,6 +59,8 @@ pub struct Adapter {
 /// What the rules need from Windows.
 pub trait System {
     fn rules(&self) -> io::Result<Vec<Rule>>;
+    /// Whether the place where Windows keeps the rules holds one of ours. Needs no WMI.
+    fn has_stored_rule(&self) -> io::Result<bool>;
     fn add_rule(&self, rule: &Rule) -> io::Result<()>;
     fn remove_rule(&self, name: &str) -> io::Result<()>;
     fn adapters(&self) -> io::Result<Vec<Adapter>>;
@@ -75,8 +77,23 @@ pub trait System {
     }
 }
 
-fn is_ours(rule: &Rule) -> bool {
-    rule.comment.eq_ignore_ascii_case(COMMENT)
+pub(crate) fn is_own_comment(comment: &str) -> bool {
+    comment.eq_ignore_ascii_case(COMMENT)
+}
+
+/// Our own rules. DNS rules are a second route beside the hosts entries, and some PCs have no WMI
+/// class for them. If the rules cannot be listed, but Windows provably keeps none of ours, there
+/// are none. Any doubt is an error, because a rule of ours must not be forgotten.
+pub fn own_rules(system: &dyn System) -> io::Result<Vec<Rule>> {
+    let mut rules = match system.rules() {
+        Err(error) => match system.has_stored_rule() {
+            Ok(false) => return Ok(Vec::new()),
+            _ => return Err(error),
+        },
+        Ok(rules) => rules,
+    };
+    rules.retain(|rule| is_own_comment(&rule.comment));
+    Ok(rules)
 }
 
 /// The one rule for these services, as the original writes it.
@@ -103,17 +120,17 @@ pub fn rule_for(services: &[Service]) -> Rule {
 }
 
 /// Removes every rule of ours and no other. Returns the names of those still there.
-pub fn remove_rules(system: &impl System) -> io::Result<Vec<String>> {
-    for rule in system.rules()?.iter().filter(|rule| is_ours(rule)) {
+pub fn remove_rules(system: &dyn System) -> io::Result<Vec<String>> {
+    for rule in own_rules(system)? {
         // What could not be removed is found again below.
         let _ = system.remove_rule(&rule.name);
     }
-    let left = system.rules()?.into_iter().filter(is_ours);
-    Ok(left.map(|rule| rule.name).collect())
+    let left = own_rules(system)?;
+    Ok(left.into_iter().map(|rule| rule.name).collect())
 }
 
 /// Replaces whatever rules of ours there are with the one for `services`.
-pub fn set_rules(system: &impl System, services: &[Service]) -> io::Result<()> {
+pub fn set_rules(system: &dyn System, services: &[Service]) -> io::Result<()> {
     let left = remove_rules(system)?;
     if !left.is_empty() {
         return Err(io::Error::other(format!(
@@ -126,7 +143,7 @@ pub fn set_rules(system: &impl System, services: &[Service]) -> io::Result<()> {
 
 /// Whether the rule answers: a name under the first zone, absent from hosts, has to resolve to
 /// this computer. `number` should be random, so that no cache holds the name.
-pub fn test_rules(system: &impl System, services: &[Service], number: u32) -> bool {
+pub fn test_rules(system: &dyn System, services: &[Service], number: u32) -> bool {
     let Some(zone) = services.first().and_then(|service| service.zones().first()) else {
         return false;
     };
@@ -154,7 +171,7 @@ pub fn active(adapter: &Adapter) -> bool {
     )
 }
 
-fn active_adapters(system: &impl System) -> io::Result<Vec<Adapter>> {
+fn active_adapters(system: &dyn System) -> io::Result<Vec<Adapter>> {
     let adapters = system.adapters()?;
     Ok(adapters.into_iter().filter(active).collect())
 }
@@ -189,7 +206,7 @@ struct Saved {
 
 /// Points the active adapters at Cloudflare. `backup` keeps what they had, and is written only
 /// if it does not exist: an earlier one still holds the real settings.
-pub fn set_cloudflare(system: &impl System, backup: &Path) -> io::Result<Cloudflare> {
+pub fn set_cloudflare(system: &dyn System, backup: &Path) -> io::Result<Cloudflare> {
     let adapters = active_adapters(system)?;
     if adapters.is_empty() {
         return Ok(Cloudflare::NoAdapter);
@@ -236,7 +253,7 @@ pub fn set_cloudflare(system: &impl System, backup: &Path) -> io::Result<Cloudfl
 
 /// Puts the earlier settings back. Without a backup, adapters that use Cloudflare return to
 /// automatic. Anything not restored is an error that names it, and keeps the backup.
-pub fn restore(system: &impl System, backup: &Path) -> Result<(), Vec<String>> {
+pub fn restore(system: &dyn System, backup: &Path) -> Result<(), Vec<String>> {
     let problems = match fs::read(backup) {
         Ok(bytes) => restore_saved(system, &bytes),
         Err(error) if error.kind() == ErrorKind::NotFound => reset_cloudflare(system),
@@ -254,7 +271,7 @@ pub fn restore(system: &impl System, backup: &Path) -> Result<(), Vec<String>> {
     }
 }
 
-fn reset_cloudflare(system: &impl System) -> Vec<String> {
+fn reset_cloudflare(system: &dyn System) -> Vec<String> {
     let adapters = match active_adapters(system) {
         Ok(adapters) => adapters,
         Err(error) => return vec![format!("The network adapters could not be read: {error}")],
@@ -273,7 +290,7 @@ fn reset_cloudflare(system: &impl System) -> Vec<String> {
     problems
 }
 
-fn restore_saved(system: &impl System, bytes: &[u8]) -> Vec<String> {
+fn restore_saved(system: &dyn System, bytes: &[u8]) -> Vec<String> {
     let Some(saved) = parse_backup(bytes) else {
         return vec!["The DNS backup is damaged.".to_owned()];
     };

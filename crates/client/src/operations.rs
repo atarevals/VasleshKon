@@ -8,6 +8,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
 
 use prost::Message;
+use vk_core::health::LastFailure;
 use vk_core::status::Status;
 use vk_wire::{
     to_line,
@@ -52,6 +53,8 @@ struct Work {
     events: VecDeque<v1::Event>,
     /// What the last finished test printed, for the report.
     output: Vec<String>,
+    /// The last change, if it failed.
+    failure: Option<LastFailure>,
     /// The last change: its command, without the id, and its operation. The window may not have
     /// got the reply and ask again.
     asked: Option<(String, Vec<u8>, String)>,
@@ -100,7 +103,12 @@ impl State {
     }
 
     /// Returns the operation id, or `None` while another test runs, when `job` is not built.
-    pub fn start(self: &Arc<Self>, job: impl FnOnce() -> Diagnosis) -> Option<String> {
+    /// `is_connection` keeps the output for the connection report.
+    pub fn start(
+        self: &Arc<Self>,
+        is_connection: bool,
+        job: impl FnOnce() -> Diagnosis,
+    ) -> Option<String> {
         let mut work = lock(&self.work);
         if work.running.is_some() {
             return None;
@@ -119,11 +127,11 @@ impl State {
             phase: None,
         });
         let (state, operation) = (self.clone(), id.clone());
-        thread::spawn(move || state.run(&operation, &cancelled, job));
+        thread::spawn(move || state.run(&operation, &cancelled, is_connection, job));
         Some(id)
     }
 
-    fn run(&self, operation: &str, cancelled: &AtomicBool, job: Diagnosis) {
+    fn run(&self, operation: &str, cancelled: &AtomicBool, is_connection: bool, job: Diagnosis) {
         let mut output = Vec::new();
         let code = catch_unwind(AssertUnwindSafe(|| {
             job(&mut |line| {
@@ -145,7 +153,9 @@ impl State {
         self.last().active = None;
         let end = match code {
             Ok(code) => {
-                work.output = output;
+                if is_connection {
+                    work.output = output;
+                }
                 Payload::Finished(v1::Finished {
                     code: code.map_or(1, u32::from),
                 })
@@ -223,10 +233,19 @@ impl State {
             id: operation.clone(),
             cancelled,
         };
+        let name = match &command.action {
+            Some(Action::Apply(_)) => "Setup",
+            Some(Action::Remove(_)) => "Uninstall",
+            Some(Action::Start(_)) => "Start",
+            Some(Action::Stop(_)) => "Stop",
+            Some(Action::SetSystemDns(_)) => "System DNS",
+            Some(Action::FixDiscord(_)) => "Discord repair",
+            _ => "Change",
+        };
         thread::spawn(move || {
             let change = AssertUnwindSafe(|| changer.change(&command, &job));
             let result = catch_unwind(change).unwrap_or(Err(Ended::Unknown));
-            job.state.finish_change(&job.id, result, confirm);
+            job.state.finish_change(&job.id, name, result, confirm);
         });
         Ok(operation)
     }
@@ -234,6 +253,7 @@ impl State {
     fn finish_change(
         &self,
         operation: &str,
+        name: &str,
         result: Result<(), Ended>,
         confirm: impl FnOnce(&mut Last) -> v1::Snapshot,
     ) {
@@ -241,6 +261,19 @@ impl State {
         let mut last = self.last();
         work.running = None;
         last.active = None;
+        work.failure = match &result {
+            Ok(()) => None,
+            Err(Ended::Failed(failure)) => Some(LastFailure {
+                operation: name.to_owned(),
+                code: failure.code().as_str_name().to_owned(),
+                detail: failure.detail.clone(),
+            }),
+            Err(Ended::Unknown) => Some(LastFailure {
+                operation: name.to_owned(),
+                code: "UNCONFIRMED".to_owned(),
+                detail: "The setup helper ended before it said how the change went.".to_owned(),
+            }),
+        };
         let end = match result {
             Ok(()) => Payload::Confirmed(Box::new(confirm(&mut last))),
             Err(Ended::Failed(failure)) => Payload::Failed(v1::Failure {
@@ -310,6 +343,10 @@ impl State {
 
     pub fn next_event(&self) -> Option<v1::Event> {
         lock(&self.work).events.pop_front()
+    }
+
+    pub fn last_failure(&self) -> Option<LastFailure> {
+        lock(&self.work).failure.clone()
     }
 
     pub fn last_output(&self) -> String {

@@ -505,6 +505,12 @@ fn port_owner(facts: &Facts) -> Fact<Option<String>> {
     Ok(port_blocker(facts)?.map(|pid| process_label(facts, pid)))
 }
 
+/// Names what verifiably keeps the proxy from port 443. `None` also when that is unknown.
+pub fn port_conflict(facts: &Facts) -> Option<String> {
+    let pid = port_blocker(facts).ok()??;
+    Some(process_label(facts, pid))
+}
+
 /// The first process other than ours that keeps the proxy from listening on port 443.
 pub(crate) fn port_blocker(facts: &Facts) -> Fact<Option<u32>> {
     for listener in facts.listeners.as_ref()? {

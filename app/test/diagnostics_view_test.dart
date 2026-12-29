@@ -12,6 +12,12 @@ const _rows = [
   Entry(EntryKind.info, 'Finished.'),
 ];
 
+const _checkRows = [
+  Entry(EntryKind.heading, 'Windows'),
+  Entry(EntryKind.ok, 'WMI service', value: 'PASS'),
+  Entry(EntryKind.bad, 'DNS rule provider', value: 'FAIL'),
+];
+
 const _states =
     <String, ({DiagnosticsViewModel model, String start, List<String> on})>{
       'empty': (model: DiagnosticsViewModel(), start: 'Start test', on: []),
@@ -25,6 +31,12 @@ const _states =
           canDiscord: true,
           rows: _rows,
           hint: 'Report copied.',
+          check: CheckViewModel(
+            hasRun: true,
+            canReport: true,
+            rows: _checkRows,
+            hint: 'Debug report copied.',
+          ),
         ),
         start: 'Try again',
         on: [
@@ -32,6 +44,9 @@ const _states =
           'Copy report',
           'Report an issue',
           'Discord diagnostics',
+          'Check again',
+          'Copy debug report',
+          'Export report',
         ],
       ),
       'busy': (
@@ -54,7 +69,33 @@ const _states =
           error: 'Test failed: the engine stopped responding.',
         ),
         start: 'Try again',
-        on: ['Try again', 'Discord diagnostics'],
+        on: ['Try again', 'Discord diagnostics', 'Check Windows'],
+      ),
+      'checking': (
+        model: DiagnosticsViewModel(
+          available: true,
+          canStart: true,
+          check: CheckViewModel(
+            running: true,
+            canCancel: true,
+            rows: _checkRows,
+          ),
+        ),
+        start: 'Start test',
+        on: ['Cancel'],
+      ),
+      'check error': (
+        model: DiagnosticsViewModel(
+          available: true,
+          canStart: true,
+          check: CheckViewModel(
+            hasRun: true,
+            canReport: true,
+            error: 'The operation did not finish successfully.',
+          ),
+        ),
+        start: 'Start test',
+        on: ['Start test', 'Check again', 'Copy debug report', 'Export report'],
       ),
     };
 
@@ -104,13 +145,19 @@ void main() {
             find.textContaining('Results will appear here.'),
             state.model.rows.isEmpty ? findsOneWidget : findsNothing,
           );
-          expect(find.byType(EntryRow), findsNWidgets(state.model.rows.length));
+          final check = state.model.check;
+          expect(
+            find.byType(EntryRow),
+            findsNWidgets(state.model.rows.length + check.rows.length),
+          );
           expect(
             find.byType(LinearProgressIndicator),
-            state.model.running ? findsOneWidget : findsNothing,
+            state.model.running || check.running
+                ? findsOneWidget
+                : findsNothing,
           );
-          if (state.model.error.isNotEmpty) {
-            expect(find.text(state.model.error), findsOneWidget);
+          for (final text in [state.model.error, check.error, check.hint]) {
+            if (text.isNotEmpty) expect(find.text(text), findsOneWidget);
           }
         });
       }
@@ -120,13 +167,13 @@ void main() {
   for (final width in [360.0, 1100.0]) {
     testWidgets('keyboard reaches actions in order at $width', (tester) async {
       await _pump(tester, _states['filled']!.model, width: width);
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < 7; i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
         await tester.pump();
       }
-      // Cancel only exists while a test runs.
+      // Cancel only exists while something runs.
       expect(_calls, [
         for (final action in DiagnosticsAction.values)
           if (action != DiagnosticsAction.cancel) action,
