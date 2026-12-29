@@ -11,9 +11,10 @@ use std::time::Duration;
 use tokio::sync::{broadcast, watch};
 use vk_core::config::{Dns, LogLevel, Mode, ServiceConfig};
 use vk_core::draft::Draft;
-use vk_core::install::{Cause, Kind, Outcome, Refusal};
+use vk_core::install::{Action as Move, Cause, Kind, Outcome, Refusal, Step};
 use vk_core::ports::Observer;
 use vk_core::preflight::{Flags, Line, PortOwner, Reply};
+use vk_core::reports::redact;
 use vk_core::status::{Status, evaluate};
 use vk_wire::from_draft;
 use vk_wire::v1::{self, command::Action};
@@ -24,11 +25,12 @@ use windows_sys::Win32::System::Threading::{
     PROCESS_SYNCHRONIZE, WaitForSingleObject,
 };
 
+use crate::dns_policy::wmi_cause;
 use crate::observe::WindowsObserver;
 use crate::owner::{Operation, OperationOwner, Worker, failure};
 use crate::pipe::{Host, Security};
 use crate::reason;
-use crate::setup::{self, Change, Request, Target, Trouble, Ui, user_of};
+use crate::setup::{self, Change, Moment, Request, Target, Trouble, Ui, user_of};
 
 /// The window adds 32 random hexadecimal digits.
 pub const PIPE_PREFIX: &str = r"\\.\pipe\VasleshKon-setup-";
@@ -223,9 +225,12 @@ impl Setup {
         let unavailable = |e: io::Error| failure(v1::ErrorCode::PermissionDenied, &reason(&e));
         let target = Target::real().map_err(unavailable)?;
         let request = request(kind, config, self.user.clone());
-        let outcome = setup::carry_out(target, request, operation, &mut |_, _| {})
-            .map_err(|e| failure(v1::ErrorCode::Internal, &reason(&e)))?;
-        failure_of(&outcome).map_or(Ok(()), Err)
+        let mut trail = Trail::default();
+        let outcome = setup::carry_out(target, request, operation, &mut |moment, action| {
+            trail.note(moment, action);
+        })
+        .map_err(|e| failure(v1::ErrorCode::Internal, &redact(&reason(&e))))?;
+        failure_of(&outcome, &trail).map_or(Ok(()), Err)
     }
 
     fn change(&self, change: Change, operation: &Operation) -> Result<(), v1::Failure> {
@@ -241,9 +246,10 @@ fn trouble(trouble: Trouble) -> v1::Failure {
         Trouble::Refused(refusal) => return refused(refusal),
         Trouble::SetupOpen => (Code::ServiceUnavailable, "the last setup did not finish"),
         Trouble::NotStarted => (Code::ServiceUnavailable, "the service did not start"),
+        Trouble::PortTaken => (Code::PortBusy, "port 443 is in use"),
         Trouble::NotStopped => (Code::ServiceUnavailable, "the service did not stop"),
         Trouble::DnsUnchanged => (Code::Offline, "the system DNS is unchanged"),
-        Trouble::DnsNotRestored => (Code::Internal, "the system DNS could not be restored"),
+        Trouble::DnsNotRestored => (Code::DnsFailed, "the system DNS could not be restored"),
     };
     failure(code, detail)
 }
@@ -264,17 +270,121 @@ fn refused(refusal: Refusal) -> v1::Failure {
 }
 
 /// How the window hears about an outcome. `None` means that it worked.
-fn failure_of(outcome: &Outcome) -> Option<v1::Failure> {
+fn failure_of(outcome: &Outcome, trail: &Trail) -> Option<v1::Failure> {
     use v1::ErrorCode as Code;
-    let (code, detail) = match outcome {
+    let (code, end) = match outcome {
         Outcome::Done { .. } => return None,
+        Outcome::Refused(Refusal::Unreadable | Refusal::NoJournal) if !trail.failed.is_empty() => {
+            (Code::PermissionDenied, "nothing was changed")
+        }
         Outcome::Refused(refusal) => return Some(refused(*refusal)),
         Outcome::RolledBack(Cause::Cancelled) => (Code::Cancelled, "cancelled"),
-        outcome if outcome.exit_code() == 2 => (Code::RouteIncomplete, "routing failed"),
-        Outcome::RolledBack(_) => (Code::ServiceUnavailable, "setup failed and was undone"),
-        Outcome::Unfinished(_) => (Code::Internal, "setup could not finish"),
+        Outcome::RolledBack(Cause::Failed(step)) => (trail.code(*step), "everything was undone"),
+        Outcome::RolledBack(Cause::Interrupted) => (Code::SetupFailed, "everything was undone"),
+        Outcome::Unfinished(step) => (
+            route_code(*step).unwrap_or(Code::SetupUnfinished),
+            "not finished, and a repair is needed",
+        ),
     };
-    Some(failure(code, detail))
+    let detail = redact(&trail.describe(end));
+    Some(failure(code, &detail))
+}
+
+/// A step that failed at the hosts file or the DNS rule. When installing, the DNS rule is the
+/// second route, and its failure only counts because the hosts file failed as well.
+fn route_code(step: Step) -> Option<v1::ErrorCode> {
+    match step {
+        Step::RouteHosts | Step::RouteDns | Step::DetachHosts => {
+            Some(v1::ErrorCode::RouteIncomplete)
+        }
+        Step::DetachDns => Some(v1::ErrorCode::DnsFailed),
+        _ => None,
+    }
+}
+
+/// What a setup did, for the technical details of a failure.
+#[derive(Default)]
+struct Trail {
+    last_done: Option<Step>,
+    failed: Vec<Failed>,
+}
+
+struct Failed {
+    action: String,
+    /// `None` for anything but a step on the way forward.
+    step: Option<Step>,
+    code: v1::ErrorCode,
+    text: String,
+}
+
+impl Trail {
+    fn note(&mut self, moment: Moment, action: &Move) {
+        match (moment, action) {
+            // `Failed` came first if it did not work.
+            (Moment::After, Move::Do(step))
+                if self.failed.last().is_none_or(|f| f.step != Some(*step)) =>
+            {
+                self.last_done = Some(*step);
+            }
+            (Moment::Failed(error), action) => {
+                let (action, step) = match action {
+                    Move::Do(step) => (step.name().to_owned(), Some(*step)),
+                    Move::Undo(step) => (format!("undo {}", step.name()), None),
+                    Move::Check(_) => ("checks".to_owned(), None),
+                    _ => ("journal".to_owned(), None),
+                };
+                let cause = wmi_cause(error).map(|wmi| {
+                    let fields = wmi.fields().into_iter();
+                    let fields = fields.map(|(name, value)| format!("\n  {name}: {value}"));
+                    fields.collect::<String>()
+                });
+                self.failed.push(Failed {
+                    action,
+                    step,
+                    code: code_of(step, error),
+                    text: cause.unwrap_or_else(|| reason(error)),
+                });
+            }
+            _ => {}
+        }
+    }
+
+    fn code(&self, step: Step) -> v1::ErrorCode {
+        let found = self.failed.iter().rev().find(|f| f.step == Some(step));
+        found.map_or(v1::ErrorCode::SetupFailed, |failed| failed.code)
+    }
+
+    fn describe(&self, end: &str) -> String {
+        let mut lines: Vec<_> = self
+            .failed
+            .iter()
+            .map(|failed| format!("Failed at {}: {}", failed.action, failed.text))
+            .collect();
+        let last = self.last_done.map_or("none", Step::name);
+        lines.push(format!("Last finished step: {last}"));
+        lines.push(format!("Result: {end}"));
+        lines.join("\n")
+    }
+}
+
+/// What the person has to know about a step that failed.
+fn code_of(step: Option<Step>, error: &io::Error) -> v1::ErrorCode {
+    use v1::ErrorCode as Code;
+    if let Some(code) = step.and_then(route_code) {
+        return code;
+    }
+    if wmi_cause(error).is_some() {
+        return Code::WindowsComponent;
+    }
+    match (error.kind(), step) {
+        (ErrorKind::AddrInUse, _) => Code::PortBusy,
+        (ErrorKind::PermissionDenied, _) => Code::PermissionDenied,
+        (ErrorKind::NotFound, Some(Step::Stage | Step::ReplaceProgram)) => Code::FilesMissing,
+        (_, Some(Step::StopOwner | Step::StartService | Step::ConfirmReady)) => {
+            Code::ServiceUnavailable
+        }
+        _ => Code::SetupFailed,
+    }
 }
 
 impl Worker for Setup {
@@ -361,8 +471,8 @@ impl Ui for Operation {
 
 #[cfg(test)]
 mod tests {
-    use vk_core::install::Step;
     use vk_core::services::Service;
+    use vk_core::wmi::WmiError;
 
     use super::*;
 
@@ -438,12 +548,10 @@ mod tests {
     #[test]
     fn every_outcome_but_done_is_a_failure() {
         use v1::ErrorCode as Code;
-        assert!(
-            failure_of(&Outcome::Done {
-                warnings: vec![Step::SetTray]
-            })
-            .is_none()
-        );
+        let done = Outcome::Done {
+            warnings: vec![Step::SetTray],
+        };
+        assert!(failure_of(&done, &Trail::default()).is_none());
         for (outcome, code) in [
             (Outcome::Refused(Refusal::Preflight(4)), Code::PortBusy),
             (Outcome::Refused(Refusal::Preflight(3)), Code::Unsupported),
@@ -454,18 +562,80 @@ mod tests {
                 Code::OwnerMismatch,
             ),
             (
-                Outcome::RolledBack(Cause::Failed(Step::RouteDns)),
-                Code::RouteIncomplete,
-            ),
-            (
                 Outcome::RolledBack(Cause::Failed(Step::Stage)),
-                Code::ServiceUnavailable,
+                Code::SetupFailed,
             ),
             (Outcome::Unfinished(Step::RouteHosts), Code::RouteIncomplete),
-            (Outcome::Unfinished(Step::DeleteFiles), Code::Internal),
+            (Outcome::Unfinished(Step::DetachDns), Code::DnsFailed),
+            (Outcome::Unfinished(Step::DeleteFiles), Code::SetupUnfinished),
         ] {
-            assert_eq!(failure_of(&outcome).unwrap().code(), code, "{outcome:?}");
+            let failure = failure_of(&outcome, &Trail::default()).unwrap();
+            assert_eq!(failure.code(), code, "{outcome:?}");
         }
+    }
+
+    /// Every one of these used to reach the window as "the proxy failed to start", with advice
+    /// about port 443.
+    #[test]
+    fn a_failed_step_says_what_really_failed() {
+        use v1::ErrorCode as Code;
+        let wmi = || {
+            io::Error::other(WmiError {
+                code: 0x8004_1002,
+                operation: "read the class",
+                namespace: r"ROOT\Microsoft\Windows\DNS".into(),
+                class: "PS_DnsClientNrptRule".into(),
+                member: "Get".into(),
+            })
+        };
+        let kind = |kind: ErrorKind| io::Error::new(kind, "why");
+        for (step, error, code) in [
+            (Step::BackUp, wmi(), Code::WindowsComponent),
+            (Step::DetachDns, wmi(), Code::DnsFailed),
+            (Step::RouteDns, wmi(), Code::RouteIncomplete),
+            (Step::Stage, kind(ErrorKind::NotFound), Code::FilesMissing),
+            (Step::Register, kind(ErrorKind::PermissionDenied), Code::PermissionDenied),
+            (Step::Register, kind(ErrorKind::Other), Code::SetupFailed),
+            (Step::StartService, kind(ErrorKind::Other), Code::ServiceUnavailable),
+            (Step::ConfirmReady, kind(ErrorKind::Other), Code::ServiceUnavailable),
+            (Step::ConfirmReady, kind(ErrorKind::AddrInUse), Code::PortBusy),
+        ] {
+            let mut trail = Trail::default();
+            trail.note(Moment::Failed(&error), &Move::Do(step));
+            trail.note(Moment::After, &Move::Do(step));
+            let outcome = Outcome::RolledBack(Cause::Failed(step));
+            let failure = failure_of(&outcome, &trail).unwrap();
+            assert_eq!(failure.code(), code, "{step:?}");
+        }
+    }
+
+    #[test]
+    fn the_details_name_the_step_the_code_and_the_way_back() {
+        let mut trail = Trail::default();
+        trail.note(Moment::After, &Move::Do(Step::BackUp));
+        let error = io::Error::other(WmiError {
+            code: 0x8004_1002,
+            operation: "read the class",
+            class: "PS_DnsClientNrptRule".into(),
+            ..WmiError::default()
+        });
+        trail.note(Moment::Failed(&error), &Move::Do(Step::Stage));
+        trail.note(Moment::After, &Move::Do(Step::Stage));
+        let undone = io::Error::other(r"C:\Users\Someone\file is locked");
+        trail.note(Moment::Failed(&undone), &Move::Undo(Step::Stage));
+        let failure = failure_of(&Outcome::Unfinished(Step::Stage), &trail).unwrap();
+        for part in [
+            "Failed at stage:",
+            "HRESULT: 0x80041002",
+            "Symbol: WBEM_E_NOT_FOUND",
+            "Class: PS_DnsClientNrptRule",
+            "Failed at undo stage:",
+            "Last finished step: back-up",
+            "Result: not finished",
+        ] {
+            assert!(failure.detail.contains(part), "{part}: {}", failure.detail);
+        }
+        assert!(!failure.detail.contains("Someone"), "{}", failure.detail);
     }
 
     #[test]
