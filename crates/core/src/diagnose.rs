@@ -53,9 +53,13 @@ pub fn voice_report(log: &str) -> Option<String> {
     ))
 }
 
+const REGION_ADVICE: &str = "[!] Discord chose a voice or live server that does not answer on this connection. In Discord, change Edit Channel > Region Override and try again.";
+
 /// How often each Discord media server answered the first UDP packet. "No route" in Discord means
 /// that it did not. The log names the server only when an attempt starts, and an attempt fails by
 /// timing out, so a failure belongs to the oldest open attempt and a success to the newest.
+/// Ends with advice when a server never answered: Discord picks the server, and only a different
+/// region makes it pick again.
 pub fn media_report(log: &str) -> Vec<String> {
     let mut open: Vec<&str> = Vec::new();
     let mut servers: Vec<(&str, u32, u32)> = Vec::new();
@@ -88,7 +92,12 @@ pub fn media_report(log: &str) -> Vec<String> {
         let mark = if failed == 0 { "[+]" } else { "[!]" };
         format!("{mark} Discord media server {server}: {ok} connected, {failed} without a reply")
     };
-    servers.into_iter().map(line).collect()
+    let unreachable = servers.iter().any(|&(_, ok, failed)| ok == 0 && failed > 0);
+    let mut lines: Vec<String> = servers.into_iter().map(line).collect();
+    if unreachable {
+        lines.push(REGION_ADVICE.to_string());
+    }
+    lines
 }
 
 /// The status alone is not enough. Reject error pages and truncated public PNGs.

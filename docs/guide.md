@@ -125,3 +125,4 @@ Options you leave out keep their saved values.
 6. Roblox is running during install or start: close it and open it again.
 7. Automatic mode fails: try one named method with `-Mode`, then run `test`.
 8. A network proxy that presents its own certificate authority as a server is refused by VasleshKon. Such a proxy blocks some of its checks, including the DNS over HTTPS and update bridge checks.
+9. Discord voice or a live stream stays on "No Route": run `VasleshKon.bat voice-check`. It names the media servers that did not answer. Discord picks the server, so change Edit Channel > Region Override and try again.

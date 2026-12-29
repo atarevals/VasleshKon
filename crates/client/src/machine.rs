@@ -62,6 +62,7 @@ mod windows {
     use std::path::{Path, PathBuf};
     use std::time::{SystemTime, UNIX_EPOCH};
 
+    use vk_core::diagnose::media_report;
     use vk_core::draft::Draft;
     use vk_core::{config::Dns, links::Link, log::TAIL_BYTES, reports::Clock, services::Service};
     use vk_windows::diagnose::{self, Reach};
@@ -72,6 +73,8 @@ mod windows {
 
     /// Far more than the 400 lines a summary reads.
     const DISCORD_TAIL: u64 = 512 * 1024;
+    /// As the `voice-check` command.
+    const VOICE_TAIL: u64 = 2 * 1024 * 1024;
 
     impl Machine for WindowsObserver {
         fn latest_release(&self) -> Option<String> {
@@ -92,8 +95,15 @@ mod windows {
                 own.clone()
             };
             let note = own.join("VasleshKon-setup.txt");
+            let discord = services.contains(&Service::Discord);
             Box::new(move |print| match Reach::real(Dns::Auto, data, note) {
-                Ok(reach) => diagnose::run(&reach, diagnose::setup(services), |line| print(line)),
+                Ok(reach) => {
+                    let code = diagnose::run(&reach, diagnose::setup(services), |line| print(line));
+                    if discord && code.is_some() {
+                        silent_media_servers().iter().all(|line| print(line));
+                    }
+                    code
+                }
                 Err(error) => {
                     print(&format!("[!] {}", vk_windows::reason(&error)));
                     Some(1)
@@ -156,6 +166,17 @@ mod windows {
         fn open(&self, link: Link) -> io::Result<()> {
             links::open(link)
         }
+    }
+
+    /// What Discord's own voice log says about media servers that did not answer.
+    fn silent_media_servers() -> Vec<String> {
+        let log = std::env::var_os("APPDATA")
+            .map(|roaming| Path::new(&roaming).join(r"discord\logs\discord-webrtc_0"))
+            .and_then(|path| tail(&path, VOICE_TAIL))
+            .unwrap_or_default();
+        let mut lines = media_report(&String::from_utf8_lossy(&log));
+        lines.retain(|line| line.starts_with("[!]"));
+        lines
     }
 
     /// The last `limit` bytes. `None` when the file cannot be read.

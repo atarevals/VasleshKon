@@ -25,8 +25,15 @@ fn a_media_server_without_a_reply_is_named() {
         [
             "[+] Discord media server 104.29.0.2:19335: 1 connected, 0 without a reply",
             "[!] Discord media server 104.29.0.1:19318: 0 connected, 1 without a reply",
+            "[!] Discord chose a voice or live server that does not answer on this connection. In Discord, change Edit Channel > Region Override and try again.",
         ]
     );
+    let recovered = format!(
+        "{log}[t] (udp_socket.cpp:116): TryConnect: 104.29.0.1:19318 with ssrc: 3
+[t] (udp_socket.cpp:443): ConnectionAttemptFinished: succeeded, local address: 192.0.2.1:5
+"
+    );
+    assert_eq!(vk_core::diagnose::media_report(&recovered).len(), 2);
 }
 
 #[test]
