@@ -50,11 +50,7 @@ const CODES: [(u32, &str, &str); 28] = [
         "WBEM_E_INVALID_NAMESPACE",
         "WMI has no such namespace",
     ),
-    (
-        0x8004_1010,
-        "WBEM_E_INVALID_CLASS",
-        "WMI has no such class",
-    ),
+    (0x8004_1010, "WBEM_E_INVALID_CLASS", "WMI has no such class"),
     (
         0x8004_1011,
         "WBEM_E_PROVIDER_NOT_FOUND",
@@ -95,11 +91,7 @@ const CODES: [(u32, &str, &str); 28] = [
         "WBEM_E_INVALID_METHOD_PARAMETERS",
         "the WMI method did not accept its parameters",
     ),
-    (
-        0x8004_1033,
-        "WBEM_E_SHUTTING_DOWN",
-        "WMI is shutting down",
-    ),
+    (0x8004_1033, "WBEM_E_SHUTTING_DOWN", "WMI is shutting down"),
     (
         0x8004_1069,
         "WBEM_E_TIMED_OUT",

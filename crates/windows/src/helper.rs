@@ -244,7 +244,7 @@ fn trouble(trouble: Trouble) -> v1::Failure {
     use v1::ErrorCode as Code;
     let (code, detail) = match trouble {
         Trouble::Refused(refusal) => return refused(refusal),
-        Trouble::SetupOpen => (Code::ServiceUnavailable, "the last setup did not finish"),
+        Trouble::SetupOpen => (Code::SetupUnfinished, "the last setup did not finish"),
         Trouble::NotStarted => (Code::ServiceUnavailable, "the service did not start"),
         Trouble::PortTaken => (Code::PortBusy, "port 443 is in use"),
         Trouble::NotStopped => (Code::ServiceUnavailable, "the service did not stop"),
@@ -567,7 +567,10 @@ mod tests {
             ),
             (Outcome::Unfinished(Step::RouteHosts), Code::RouteIncomplete),
             (Outcome::Unfinished(Step::DetachDns), Code::DnsFailed),
-            (Outcome::Unfinished(Step::DeleteFiles), Code::SetupUnfinished),
+            (
+                Outcome::Unfinished(Step::DeleteFiles),
+                Code::SetupUnfinished,
+            ),
         ] {
             let failure = failure_of(&outcome, &Trail::default()).unwrap();
             assert_eq!(failure.code(), code, "{outcome:?}");
@@ -594,11 +597,27 @@ mod tests {
             (Step::DetachDns, wmi(), Code::DnsFailed),
             (Step::RouteDns, wmi(), Code::RouteIncomplete),
             (Step::Stage, kind(ErrorKind::NotFound), Code::FilesMissing),
-            (Step::Register, kind(ErrorKind::PermissionDenied), Code::PermissionDenied),
+            (
+                Step::Register,
+                kind(ErrorKind::PermissionDenied),
+                Code::PermissionDenied,
+            ),
             (Step::Register, kind(ErrorKind::Other), Code::SetupFailed),
-            (Step::StartService, kind(ErrorKind::Other), Code::ServiceUnavailable),
-            (Step::ConfirmReady, kind(ErrorKind::Other), Code::ServiceUnavailable),
-            (Step::ConfirmReady, kind(ErrorKind::AddrInUse), Code::PortBusy),
+            (
+                Step::StartService,
+                kind(ErrorKind::Other),
+                Code::ServiceUnavailable,
+            ),
+            (
+                Step::ConfirmReady,
+                kind(ErrorKind::Other),
+                Code::ServiceUnavailable,
+            ),
+            (
+                Step::ConfirmReady,
+                kind(ErrorKind::AddrInUse),
+                Code::PortBusy,
+            ),
         ] {
             let mut trail = Trail::default();
             trail.note(Moment::Failed(&error), &Move::Do(step));

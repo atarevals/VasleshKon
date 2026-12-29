@@ -19,10 +19,10 @@ use windows::Win32::System::Variant::{
     VariantToStringAlloc,
 };
 use windows::Win32::System::Wmi::{
-    IEnumWbemClassObject, IWbemCallResult, IWbemClassObject, IWbemContext, IWbemLocator, IWbemServices,
-    WBEM_FLAG_CONNECT_USE_MAX_WAIT, WBEM_FLAG_CREATE_OR_UPDATE, WBEM_FLAG_FORWARD_ONLY,
-    WBEM_FLAG_RETURN_IMMEDIATELY, WBEM_FLAG_UPDATE_ONLY, WBEM_GENERIC_FLAG_TYPE, WbemContext,
-    WbemLocator,
+    IEnumWbemClassObject, IWbemCallResult, IWbemClassObject, IWbemContext, IWbemLocator,
+    IWbemServices, WBEM_FLAG_CONNECT_USE_MAX_WAIT, WBEM_FLAG_CREATE_OR_UPDATE,
+    WBEM_FLAG_FORWARD_ONLY, WBEM_FLAG_RETURN_IMMEDIATELY, WBEM_FLAG_UPDATE_ONLY,
+    WBEM_GENERIC_FLAG_TYPE, WbemContext, WbemLocator,
 };
 use windows::core::{BSTR, HSTRING, IUnknown, Interface, PCWSTR};
 use windows_sys::Win32::Foundation::{ERROR_BUFFER_OVERFLOW, ERROR_FILE_NOT_FOUND, ERROR_SUCCESS};
@@ -505,9 +505,7 @@ impl System for Windows {
             ("Namespace", string_array(&rule.namespaces)?),
             ("NameServers", string_array(&rule.servers)?),
         ];
-        wmi.call(NRPT, "Add", &arguments)
-            .map(drop)
-            .map_err(place)
+        wmi.call(NRPT, "Add", &arguments).map(drop).map_err(place)
     }
 
     fn remove_rule(&self, name: &str) -> io::Result<()> {

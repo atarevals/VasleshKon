@@ -13,16 +13,9 @@ use crate::{control, dns_policy, setup};
 const LIMIT: Duration = Duration::from_secs(20);
 
 /// Gives `print` each line as it is known. `None` once `print` returns false, which cancels.
-pub fn run(
-    observer: &WindowsObserver,
-    print: &mut dyn FnMut(&str) -> bool,
-) -> Option<Vec<Check>> {
+pub fn run(observer: &WindowsObserver, print: &mut dyn FnMut(&str) -> bool) -> Option<Vec<Check>> {
     let is_supported = control::windows_version().is_supported();
-    let known = health::from_facts(
-        &observer.observe(),
-        is_supported,
-        setup::is_elevated().ok(),
-    );
+    let known = health::from_facts(&observer.observe(), is_supported, setup::is_elevated().ok());
     health::run(known, dns_policy::probes(), LIMIT, print)
 }
 

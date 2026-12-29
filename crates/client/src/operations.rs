@@ -131,13 +131,7 @@ impl State {
         Some(id)
     }
 
-    fn run(
-        &self,
-        operation: &str,
-        cancelled: &AtomicBool,
-        is_connection: bool,
-        job: Diagnosis,
-    ) {
+    fn run(&self, operation: &str, cancelled: &AtomicBool, is_connection: bool, job: Diagnosis) {
         let mut output = Vec::new();
         let code = catch_unwind(AssertUnwindSafe(|| {
             job(&mut |line| {

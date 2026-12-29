@@ -110,7 +110,10 @@ pub fn run(
         .into_iter()
         .map(|probe| {
             let (sender, answer) = channel();
-            thread::spawn(move || sender.send((probe.run)()));
+            thread::spawn(move || {
+                // Nobody waits any more after the time limit.
+                let _ = sender.send((probe.run)());
+            });
             (probe.group, probe.name, answer)
         })
         .collect();
@@ -186,7 +189,11 @@ pub fn from_facts(facts: &Facts, is_supported: bool, elevated: Option<bool>) -> 
                 .iter()
                 .filter(|a| is_active_adapter(a.up, a.hardware, &a.name, &a.description))
                 .count();
-            let status = if active > 0 { Status::Pass } else { Status::Warn };
+            let status = if active > 0 {
+                Status::Pass
+            } else {
+                Status::Warn
+            };
             Check::new(NETWORK, "Network adapters", status)
                 .note(format!("{active} active of {}.", adapters.len()))
         }
@@ -217,8 +224,10 @@ pub fn from_facts(facts: &Facts, is_supported: bool, elevated: Option<bool>) -> 
         Phase::RepairNeeded => Check::new(INSTALLATION, "Installation", Status::Fail)
             .note("Incomplete.")
             .advice(REPAIR),
-        Phase::Unknown => Check::new(INSTALLATION, "Installation", Status::Unknown)
-            .note(format!("Could not read: {}.", status.unknown_facts.join(", "))),
+        Phase::Unknown => Check::new(INSTALLATION, "Installation", Status::Unknown).note(format!(
+            "Could not read: {}.",
+            status.unknown_facts.join(", ")
+        )),
         Phase::NotInstalled => state.note("Not installed."),
         Phase::Stopped => state.note("Installed and stopped."),
         Phase::Running => state.note("Installed and running."),
@@ -229,8 +238,9 @@ pub fn from_facts(facts: &Facts, is_supported: bool, elevated: Option<bool>) -> 
         Ok(None) if is_installed => Check::new(INSTALLATION, "VasleshKon service", Status::Fail)
             .note("Missing.")
             .advice(REPAIR),
-        Ok(None) => Check::new(INSTALLATION, "VasleshKon service", Status::Skipped)
-            .note("Not installed."),
+        Ok(None) => {
+            Check::new(INSTALLATION, "VasleshKon service", Status::Skipped).note("Not installed.")
+        }
         Ok(Some(service)) if !is_owned(facts, service) || !is_local_service(service) => {
             Check::new(INSTALLATION, "VasleshKon service", Status::Fail)
                 .note("The service runs another program or uses another account.")

@@ -218,8 +218,8 @@ fn report() -> Report {
             .note("Asked by Someone on MY-PC.")
             .advice("Use hosts entries.")
     };
-    let same = Check::new(WMI, "DNS rules can be read", Status::Unsupported)
-        .advice("Use hosts entries.");
+    let same =
+        Check::new(WMI, "DNS rules can be read", Status::Unsupported).advice("Use hosts entries.");
     Report {
         about: vec![("VasleshKon", "3.0.0".into())],
         checks: vec![failed, same, Check::new(NETWORK, "Port 443", Status::Pass)],

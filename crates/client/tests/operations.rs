@@ -365,7 +365,10 @@ fn events_cross_the_boundary_one_at_a_time() {
 }
 
 fn report_of(owner: &Dispatcher<Fake>, kind: v1::ReportKind) -> String {
-    match send(owner, Action::GetReport(v1::GetReport { kind: kind.into() })) {
+    match send(
+        owner,
+        Action::GetReport(v1::GetReport { kind: kind.into() }),
+    ) {
         Answer::Report(text) => text,
         other => panic!("no report: {other:?}"),
     }
@@ -383,7 +386,10 @@ fn a_system_check_runs_on_its_own_and_ends_in_a_masked_report() {
         services: vec![],
         system: true,
     };
-    assert!(matches!(send(&owner, Action::Diagnose(request)), Answer::Accepted(_)));
+    assert!(matches!(
+        send(&owner, Action::Diagnose(request)),
+        Answer::Accepted(_)
+    ));
     assert!(matches!(event(&owner).payload, Some(Payload::Line(_))));
     assert_eq!(event(&owner).payload, finished(6));
 
