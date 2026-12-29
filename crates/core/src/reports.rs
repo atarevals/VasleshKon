@@ -69,14 +69,32 @@ pub fn connection_report(
     )
 }
 
-/// Replaces user profile paths, the user names in them and IP addresses. Loopback, ports and
-/// the addresses of the fixed DNS resolvers stay.
-pub(crate) fn redact(text: &str) -> String {
+/// Replaces user profile paths, the user names in them, IP addresses, and the ids of accounts,
+/// network cards and the like. Loopback, ports and the addresses of the fixed DNS resolvers stay.
+pub fn redact(text: &str) -> String {
     let (text, names) = redact_profiles(text);
     let text = names
         .iter()
         .fold(text, |text, name| replace_word(&text, name, "<user>"));
-    redact_ipv4(&redact_ipv6(&text))
+    redact_ipv4(&redact_ipv6(&redact_ids(&text)))
+}
+
+/// GUIDs, MAC addresses and the SIDs of accounts.
+fn redact_ids(text: &str) -> String {
+    let part = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == ':';
+    redact_runs(text, part, "<id>", |text, run| {
+        let word = text[run.clone()].trim_matches(':');
+        let start = run.start + text[run].find(word)?;
+        let hex = |lengths: &[usize], mark: char| {
+            word.split(mark).map(str::len).eq(lengths.iter().copied())
+                && word.chars().all(|c| c == mark || c.is_ascii_hexdigit())
+        };
+        let found = hex(&[8, 4, 4, 4, 12], '-')
+            || hex(&[2; 6], '-')
+            || hex(&[2; 6], ':')
+            || word.starts_with("S-1-5-21-");
+        found.then(|| start..start + word.len())
+    })
 }
 
 /// `X:\Users\name` becomes `<user>`. Also returns the names.
@@ -138,7 +156,7 @@ fn spelled(text: &str, word: &str) -> Option<usize> {
     Some(text.len() - chars.as_str().len())
 }
 
-fn replace_word(text: &str, word: &str, with: &str) -> String {
+pub(crate) fn replace_word(text: &str, word: &str, with: &str) -> String {
     let (mut clean, mut copied) = (String::new(), 0);
     for (at, _) in text.char_indices() {
         if at < copied || text[..at].chars().next_back().is_some_and(is_word) {
@@ -166,10 +184,11 @@ fn keeps(ip: IpAddr) -> bool {
             .any(|r| r.name.split(' ').any(|part| part.parse() == Ok(ip)))
 }
 
-/// Replaces each run of `part` characters that `find` recognizes as an address to hide.
+/// Replaces what `find` recognizes in each run of `part` characters.
 fn redact_runs(
     text: &str,
     part: impl Fn(char) -> bool,
+    with: &str,
     find: impl Fn(&str, Range<usize>) -> Option<Range<usize>>,
 ) -> String {
     let (mut clean, mut copied, mut at) = (String::new(), 0, 0);
@@ -179,7 +198,7 @@ fn redact_runs(
             .map_or(text.len(), |offset| start + offset);
         if let Some(found) = find(text, start..at) {
             clean.push_str(&text[copied..found.start]);
-            clean.push_str("<ip>");
+            clean.push_str(with);
             copied = found.end;
         }
     }
@@ -189,7 +208,7 @@ fn redact_runs(
 
 fn redact_ipv6(text: &str) -> String {
     let part = |c: char| c.is_ascii_hexdigit() || c == ':' || c == '.';
-    redact_runs(text, part, |text, mut run| {
+    redact_runs(text, part, "<ip>", |text, mut run| {
         // Drop punctuation around the address, but keep a leading or trailing "::".
         let slice = |run: &Range<usize>| &text[run.clone()];
         while slice(&run).starts_with('.')
@@ -219,7 +238,7 @@ fn redact_ipv6(text: &str) -> String {
 
 fn redact_ipv4(text: &str) -> String {
     let part = |c: char| c.is_ascii_digit() || c == '.';
-    redact_runs(text, part, |text, run| {
+    redact_runs(text, part, "<ip>", |text, run| {
         let trimmed = text[run.clone()].trim_matches('.');
         let start = run.start + text[run].find(trimmed)?;
         // Leading zeros are still an address, so `Ipv4Addr::from_str` is too strict.

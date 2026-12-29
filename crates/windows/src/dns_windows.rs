@@ -6,6 +6,8 @@ use std::mem::{size_of_val, zeroed};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, ToSocketAddrs};
 use std::ptr::{null, null_mut};
 
+use vk_core::health::{Check, Probe, Status, WMI};
+use vk_core::wmi::{STILL_RUNNING, WmiError};
 use windows::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx,
     CoSetProxyBlanket, CoTaskMemFree, CoUninitialize, EOAC_NONE, RPC_C_AUTHN_LEVEL_CALL,
@@ -17,7 +19,7 @@ use windows::Win32::System::Variant::{
     VariantToStringAlloc,
 };
 use windows::Win32::System::Wmi::{
-    IWbemCallResult, IWbemClassObject, IWbemContext, IWbemLocator, IWbemServices,
+    IEnumWbemClassObject, IWbemCallResult, IWbemClassObject, IWbemContext, IWbemLocator, IWbemServices,
     WBEM_FLAG_CONNECT_USE_MAX_WAIT, WBEM_FLAG_CREATE_OR_UPDATE, WBEM_FLAG_FORWARD_ONLY,
     WBEM_FLAG_RETURN_IMMEDIATELY, WBEM_FLAG_UPDATE_ONLY, WBEM_GENERIC_FLAG_TYPE, WbemContext,
     WbemLocator,
@@ -34,7 +36,8 @@ use windows_sys::Win32::Networking::WinSock::{
 };
 use windows_sys::Win32::System::Registry::{HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ, RegGetValueW};
 
-use crate::dns_policy::{Adapter, Rule, System};
+use crate::dns_policy::{Adapter, Rule, System, is_own_comment};
+use crate::observe::dns_rules;
 
 const NRPT_NAMESPACE: &str = r"ROOT\Microsoft\Windows\DNS";
 const CIM_NAMESPACE: &str = r"ROOT\StandardCimv2";
@@ -44,8 +47,7 @@ const CACHE: &str = "MSFT_DNSClientCache";
 const SERVERS: &str = "MSFT_DNSClientServerAddress";
 /// The longest any one WMI call is waited for, in milliseconds.
 const WAIT: i32 = 30_000;
-/// WBEM_S_TIMEDOUT, which counts as success.
-const STILL_RUNNING: i32 = 0x0004_0004;
+const LIST: &str = "read or make a list";
 /// Values of `vt` in a VARIANT.
 const VT_ARRAY: u16 = 0x2000;
 const VT_UNKNOWN: u16 = 13;
@@ -86,9 +88,30 @@ struct Wmi {
     _com: Com,
 }
 
-fn failed(error: windows::core::Error) -> io::Error {
-    let code = error.code().0;
-    io::Error::other(format!("WMI 0x{code:08X}: {}", error.message()))
+/// Turns the error of a call into one that says what was tried.
+fn failed(operation: &'static str) -> impl Fn(windows::core::Error) -> io::Error {
+    move |error| wmi_error(error.code().0 as u32, operation)
+}
+
+fn wmi_error(code: u32, operation: &'static str) -> io::Error {
+    io::Error::other(WmiError {
+        code,
+        operation,
+        ..WmiError::default()
+    })
+}
+
+/// Adds where it happened.
+fn at(namespace: &str, class: &str, member: &str) -> impl Fn(io::Error) -> io::Error {
+    move |error| match error.downcast::<WmiError>() {
+        Ok(error) => io::Error::other(error.at(namespace, class, member)),
+        Err(error) => error,
+    }
+}
+
+/// The WMI failure inside an error, if it is one.
+pub fn wmi_cause(error: &io::Error) -> Option<&WmiError> {
+    error.get_ref()?.downcast_ref()
 }
 
 /// Waits for a call that returned at once, then reports how it ended.
@@ -100,11 +123,12 @@ fn finish(call: Option<IWbemCallResult>) -> io::Result<IWbemCallResult> {
     let waited = unsafe {
         (Interface::vtable(&call).GetCallStatus)(Interface::as_raw(&call), WAIT, &mut status)
     };
-    if waited.0 == STILL_RUNNING {
-        return Err(io::ErrorKind::TimedOut.into());
+    if waited.0 as u32 == STILL_RUNNING {
+        return Err(wmi_error(STILL_RUNNING, "wait for the call"));
     }
-    waited.ok().map_err(failed)?;
-    windows::core::HRESULT(status).ok().map_err(failed)?;
+    waited.ok().map_err(failed("wait for the call"))?;
+    let status = windows::core::HRESULT(status);
+    status.ok().map_err(failed("run the call"))?;
     Ok(call)
 }
 
@@ -119,7 +143,7 @@ impl Wmi {
         let services = unsafe {
             let locator: IWbemLocator =
                 CoCreateInstance(&WbemLocator, None::<&IUnknown>, CLSCTX_INPROC_SERVER)
-                    .map_err(failed)?;
+                    .map_err(failed("start WMI"))?;
             let empty = BSTR::new();
             let services = locator
                 .ConnectServer(
@@ -131,7 +155,7 @@ impl Wmi {
                     &empty,
                     None,
                 )
-                .map_err(failed)?;
+                .map_err(failed("open the namespace"))?;
             CoSetProxyBlanket(
                 &services,
                 NTLM,
@@ -142,7 +166,7 @@ impl Wmi {
                 None,
                 EOAC_NONE,
             )
-            .map_err(failed)?;
+            .map_err(failed("open the namespace"))?;
             services
         };
         Ok(Self {
@@ -158,9 +182,9 @@ impl Wmi {
             self.services
                 .GetObject(&BSTR::from(name), later(), None, None, Some(&mut call))
         }
-        .map_err(failed)?;
+        .map_err(failed("read the class"))?;
         // SAFETY: the call has finished.
-        unsafe { finish(call)?.GetResultObject(WAIT) }.map_err(failed)
+        unsafe { finish(call)?.GetResultObject(WAIT) }.map_err(failed("read the class"))
     }
 
     /// Calls a static method and returns its out parameters. A return value other than zero is
@@ -177,11 +201,13 @@ impl Wmi {
         unsafe {
             definition
                 .GetMethod(&HSTRING::from(method), 0, &mut input, &mut output)
-                .map_err(failed)?;
+                .map_err(failed("find the method"))?;
         }
         let parameters = match input {
-            // SAFETY: `input` describes the parameters of this method.
-            Some(input) => Some(unsafe { input.SpawnInstance(0) }.map_err(failed)?),
+            Some(input) => {
+                // SAFETY: `input` describes the parameters of this method.
+                Some(unsafe { input.SpawnInstance(0) }.map_err(failed("fill in the method"))?)
+            }
             None => None,
         };
         for (name, value) in arguments {
@@ -203,14 +229,14 @@ impl Wmi {
                 Some(&mut call),
             )
         }
-        .map_err(failed)?;
+        .map_err(failed("run the method"))?;
         // SAFETY: the call has finished.
         let result = unsafe { finish(call)?.GetResultObject(WAIT) }.ok();
         if let Some(result) = &result
             && let Ok(code) = i32::try_from(&get(result, "ReturnValue")?)
             && code != 0
         {
-            return Err(io::Error::other(format!("{method} returned {code}")));
+            return Err(wmi_error(code as u32, "run the method"));
         }
         Ok(result)
     }
@@ -228,58 +254,52 @@ pub fn security_software() -> Vec<String> {
 
 fn virus_scanners() -> io::Result<Vec<String>> {
     let wmi = Wmi::connect(r"ROOT\SecurityCenter2")?;
-    let flags = WBEM_GENERIC_FLAG_TYPE(WBEM_FLAG_FORWARD_ONLY.0 | later().0);
-    let query = BSTR::from("SELECT displayName FROM AntiVirusProduct");
-    // SAFETY: both strings live through the call.
-    let found = unsafe {
-        wmi.services
-            .ExecQuery(&BSTR::from("WQL"), &query, flags, None)
-    }
-    .map_err(failed)?;
+    let found = wmi.query("SELECT displayName FROM AntiVirusProduct")?;
     let mut names = Vec::new();
-    loop {
-        let mut objects = [None];
-        // SAFETY: the array and the count are valid for the call.
-        unsafe { found.Next(WAIT, &mut objects, &mut 0) }
-            .ok()
-            .map_err(failed)?;
-        match &objects {
-            [Some(object)] => names.push(text(object, "displayName")?),
-            [None] => return Ok(names),
-        }
+    while let Some(object) = next(&found)? {
+        names.push(text(&object, "displayName")?);
     }
+    Ok(names)
+}
+
+/// `None` after the last object.
+fn next(found: &IEnumWbemClassObject) -> io::Result<Option<IWbemClassObject>> {
+    let mut objects = [None];
+    // SAFETY: the array and the count are valid for the call.
+    let result = unsafe { found.Next(WAIT, &mut objects, &mut 0) };
+    if result.0 as u32 == STILL_RUNNING {
+        return Err(wmi_error(STILL_RUNNING, "read the query"));
+    }
+    result.ok().map_err(failed("read the query"))?;
+    let [object] = objects;
+    Ok(object)
 }
 
 impl Wmi {
-    /// The one instance a query names.
-    fn one(&self, query: &str) -> io::Result<IWbemClassObject> {
+    fn query(&self, query: &str) -> io::Result<IEnumWbemClassObject> {
         let flags = WBEM_GENERIC_FLAG_TYPE(WBEM_FLAG_FORWARD_ONLY.0 | later().0);
         // SAFETY: both strings live through the call.
-        let found = unsafe {
+        unsafe {
             self.services
                 .ExecQuery(&BSTR::from("WQL"), &BSTR::from(query), flags, None)
         }
-        .map_err(failed)?;
-        let mut objects = [None];
-        let mut count = 0;
-        // SAFETY: the array and count are valid for the call.
-        unsafe { found.Next(WAIT, &mut objects, &mut count) }
-            .ok()
-            .map_err(failed)?;
-        let [object] = objects;
-        object.ok_or_else(|| io::ErrorKind::NotFound.into())
+        .map_err(failed("send the query"))
     }
 }
 
 fn put(object: &IWbemClassObject, name: &str, value: &VARIANT) -> io::Result<()> {
     // SAFETY: the name is null-terminated and the value lives through the call.
-    unsafe { object.Put(&HSTRING::from(name), 0, value, 0) }.map_err(failed)
+    unsafe { object.Put(&HSTRING::from(name), 0, value, 0) }
+        .map_err(failed("set a property"))
+        .map_err(at("", "", name))
 }
 
 fn get(object: &IWbemClassObject, name: &str) -> io::Result<VARIANT> {
     let mut value = VARIANT::default();
     // SAFETY: the name is null-terminated and the out pointer is valid.
-    unsafe { object.Get(&HSTRING::from(name), 0, &mut value, None, None) }.map_err(failed)?;
+    unsafe { object.Get(&HSTRING::from(name), 0, &mut value, None, None) }
+        .map_err(failed("read a property"))
+        .map_err(at("", "", name))?;
     Ok(value)
 }
 
@@ -310,7 +330,7 @@ fn texts(object: &IWbemClassObject, name: &str) -> io::Result<Vec<String>> {
     unsafe {
         (0..VariantGetElementCount(&value))
             .map(|index| {
-                let element = VariantGetStringElem(&value, index).map_err(failed)?;
+                let element = VariantGetStringElem(&value, index).map_err(failed(LIST))?;
                 let text = element.to_string().map_err(io::Error::other);
                 CoTaskMemFree(Some(element.0.cast()));
                 text
@@ -329,14 +349,15 @@ fn objects(object: &IWbemClassObject, name: &str) -> io::Result<Vec<IWbemClassOb
     // with its own reference.
     unsafe {
         let array = value.Anonymous.Anonymous.Anonymous.parray;
-        let first = SafeArrayGetLBound(array, 1).map_err(failed)?;
-        let last = SafeArrayGetUBound(array, 1).map_err(failed)?;
+        let first = SafeArrayGetLBound(array, 1).map_err(failed(LIST))?;
+        let last = SafeArrayGetUBound(array, 1).map_err(failed(LIST))?;
         (first..=last)
             .map(|index| {
                 let mut element: Option<IUnknown> = None;
-                SafeArrayGetElement(array, &index, (&raw mut element).cast()).map_err(failed)?;
+                SafeArrayGetElement(array, &index, (&raw mut element).cast())
+                    .map_err(failed(LIST))?;
                 let element = element.ok_or_else(|| io::Error::other("WMI: empty element"))?;
-                element.cast::<IWbemClassObject>().map_err(failed)
+                element.cast::<IWbemClassObject>().map_err(failed(LIST))
             })
             .collect()
     }
@@ -347,7 +368,7 @@ fn string_array(values: &[String]) -> io::Result<VARIANT> {
     let pointers: Vec<PCWSTR> = wide.iter().map(|value| PCWSTR(value.as_ptr())).collect();
     // SAFETY: each pointer is a null-terminated string that lives through the call, which
     // copies them.
-    unsafe { InitVariantFromStringArray(&pointers) }.map_err(failed)
+    unsafe { InitVariantFromStringArray(&pointers) }.map_err(failed(LIST))
 }
 
 fn wide(text: &str) -> Vec<u16> {
@@ -448,42 +469,57 @@ fn adapter_buffer() -> io::Result<Vec<u64>> {
 
 impl System for Windows {
     fn rules(&self) -> io::Result<Vec<Rule>> {
-        let wmi = Wmi::connect(NRPT_NAMESPACE)?;
-        let Some(result) = wmi.call(NRPT, "Get", &[])? else {
-            return Ok(Vec::new());
-        };
-        objects(&result, "cmdletOutput")?
-            .iter()
-            .map(|rule| {
-                Ok(Rule {
-                    name: text(rule, "Name")?,
-                    comment: text(rule, "Comment")?,
-                    display_name: text(rule, "DisplayName")?,
-                    namespaces: texts(rule, "Namespace")?,
-                    servers: texts(rule, "NameServers")?,
+        let read = || -> io::Result<Vec<Rule>> {
+            let wmi = Wmi::connect(NRPT_NAMESPACE)?;
+            let Some(result) = wmi.call(NRPT, "Get", &[])? else {
+                return Ok(Vec::new());
+            };
+            objects(&result, "cmdletOutput")?
+                .iter()
+                .map(|rule| {
+                    Ok(Rule {
+                        name: text(rule, "Name")?,
+                        comment: text(rule, "Comment")?,
+                        display_name: text(rule, "DisplayName")?,
+                        namespaces: texts(rule, "Namespace")?,
+                        servers: texts(rule, "NameServers")?,
+                    })
                 })
-            })
-            .collect()
+                .collect()
+        };
+        read().map_err(at(NRPT_NAMESPACE, NRPT, "Get"))
+    }
+
+    fn has_stored_rule(&self) -> io::Result<bool> {
+        let rules = dns_rules()
+            .map_err(|_| io::Error::other("The DNS rules in the registry could not be read"))?;
+        Ok(rules.iter().any(|rule| is_own_comment(&rule.comment)))
     }
 
     fn add_rule(&self, rule: &Rule) -> io::Result<()> {
-        let wmi = Wmi::connect(NRPT_NAMESPACE)?;
+        let place = at(NRPT_NAMESPACE, NRPT, "Add");
+        let wmi = Wmi::connect(NRPT_NAMESPACE).map_err(&place)?;
         let arguments = [
             ("Comment", VARIANT::from(rule.comment.as_str())),
             ("DisplayName", VARIANT::from(rule.display_name.as_str())),
             ("Namespace", string_array(&rule.namespaces)?),
             ("NameServers", string_array(&rule.servers)?),
         ];
-        wmi.call(NRPT, "Add", &arguments).map(drop)
+        wmi.call(NRPT, "Add", &arguments)
+            .map(drop)
+            .map_err(place)
     }
 
     fn remove_rule(&self, name: &str) -> io::Result<()> {
-        let wmi = Wmi::connect(NRPT_NAMESPACE)?;
+        let place = at(NRPT_NAMESPACE, NRPT, "Remove");
+        let wmi = Wmi::connect(NRPT_NAMESPACE).map_err(&place)?;
         let arguments = [
             ("Name", VARIANT::from(name)),
             ("Force", VARIANT::from(true)),
         ];
-        wmi.call(NRPT, "Remove", &arguments).map(drop)
+        wmi.call(NRPT, "Remove", &arguments)
+            .map(drop)
+            .map_err(place)
     }
 
     fn adapters(&self) -> io::Result<Vec<Adapter>> {
@@ -548,17 +584,22 @@ impl System for Windows {
             .find(|a| a.id == adapter)
             .map(|a| a.index)
             .ok_or(io::ErrorKind::NotFound)?;
-        let wmi = Wmi::connect(CIM_NAMESPACE)?;
+        let place = &at(CIM_NAMESPACE, SERVERS, "");
+        let wmi = Wmi::connect(CIM_NAMESPACE).map_err(place)?;
         // AF_INET or AF_INET6.
         let family = if v6 { 23 } else { 2 };
-        let instance = wmi.one(&format!(
+        let query = format!(
             "SELECT * FROM {SERVERS} WHERE InterfaceIndex={index} AND AddressFamily={family}"
-        ))?;
+        );
+        let found = wmi.query(&query).and_then(|found| next(&found));
+        let instance = found
+            .map_err(place)?
+            .ok_or_else(|| io::Error::other("Windows lists no DNS settings for this adapter"))?;
         // Set-DnsClientServerAddress passes these as options of the change.
         // SAFETY: COM is initialized while `wmi` lives.
         let options: IWbemContext =
             unsafe { CoCreateInstance(&WbemContext, None::<&IUnknown>, CLSCTX_INPROC_SERVER) }
-                .map_err(failed)?;
+                .map_err(failed("start WMI"))?;
         let (name, value) = if servers.is_empty() {
             ("ResetServerAddresses", VARIANT::from(true))
         } else {
@@ -570,13 +611,15 @@ impl System for Windows {
         unsafe {
             options
                 .SetValue(&HSTRING::from(name), 0, &value)
-                .map_err(failed)?;
+                .map_err(failed("set an option"))
+                .map_err(place)?;
             let flags = WBEM_GENERIC_FLAG_TYPE(WBEM_FLAG_UPDATE_ONLY.0 | later().0);
             wmi.services
                 .PutInstance(&instance, flags, &options, Some(&mut call))
-                .map_err(failed)?;
+                .map_err(failed("save the settings"))
+                .map_err(place)?;
         }
-        finish(call)?;
+        finish(call).map_err(place)?;
         // A change that reports success and does nothing is still a failure.
         if configured(adapter, v6)? == servers.is_empty() {
             return Err(io::Error::other("Windows did not apply the DNS change"));
@@ -585,9 +628,11 @@ impl System for Windows {
     }
 
     fn register_doh(&self, server: IpAddr, template: &str) -> io::Result<()> {
-        let wmi = Wmi::connect(CIM_NAMESPACE)?;
+        let place = &at(CIM_NAMESPACE, DOH, "");
+        let wmi = Wmi::connect(CIM_NAMESPACE).map_err(place)?;
+        let class = wmi.class(DOH).map_err(place)?;
         // SAFETY: the class was read from this connection.
-        let entry = unsafe { wmi.class(DOH)?.SpawnInstance(0) }.map_err(failed)?;
+        let entry = unsafe { class.SpawnInstance(0) }.map_err(failed("make an entry"))?;
         put(
             &entry,
             "ServerAddress",
@@ -603,13 +648,14 @@ impl System for Windows {
             wmi.services
                 .PutInstance(&entry, flags, None, Some(&mut call))
         }
-        .map_err(failed)?;
-        finish(call).map(drop)
+        .map_err(failed("save the entry"))
+        .map_err(place)?;
+        finish(call).map(drop).map_err(place)
     }
 
     fn flush(&self) -> io::Result<()> {
-        let wmi = Wmi::connect(CIM_NAMESPACE)?;
-        wmi.call(CACHE, "Clear", &[]).map(drop)
+        let clear = || Wmi::connect(CIM_NAMESPACE)?.call(CACHE, "Clear", &[]);
+        clear().map(drop).map_err(at(CIM_NAMESPACE, CACHE, "Clear"))
     }
 
     fn resolve(&self, name: &str) -> Vec<IpAddr> {
@@ -618,9 +664,125 @@ impl System for Windows {
     }
 }
 
+/// Whether a class with these methods is there. Runs nothing.
+fn offers(namespace: &str, class: &str, methods: &[&str]) -> io::Result<()> {
+    let wmi = Wmi::connect(namespace).map_err(at(namespace, "", ""))?;
+    let definition = wmi.class(class).map_err(at(namespace, class, ""))?;
+    for method in methods {
+        let (mut input, mut output) = (None, None);
+        // SAFETY: the name is null-terminated and the out pointers are valid.
+        unsafe { definition.GetMethod(&HSTRING::from(*method), 0, &mut input, &mut output) }
+            .map_err(failed("find the method"))
+            .map_err(at(namespace, class, method))?;
+    }
+    Ok(())
+}
+
+/// Setup works without any of these, so something that is missing is not a failure. Something that
+/// is there and does not work is.
+fn judge(name: &'static str, result: io::Result<()>, advice: &'static str) -> Check {
+    let Err(error) = result else {
+        return Check::new(WMI, name, Status::Pass);
+    };
+    let cause = wmi_cause(&error).cloned();
+    let status = match &cause {
+        Some(cause) if cause.is_missing() => Status::Unsupported,
+        _ => Status::Fail,
+    };
+    Check {
+        error: cause,
+        ..Check::new(WMI, name, status)
+            .note(error.to_string())
+            .advice(advice)
+    }
+}
+
+/// What the system check asks WMI. All of it only reads.
+pub fn probes() -> Vec<Probe> {
+    const NO_RULES: &str = "Windows cannot manage DNS rules through WMI on this PC. VasleshKon \
+                            works with hosts entries instead.";
+    const NO_SERVERS: &str = "Cloudflare system DNS cannot be set from VasleshKon on this PC. \
+                              Everything else works without it.";
+    const NO_DOH: &str = "This Windows has no DNS over HTTPS list. It came with Windows 11.";
+    let probe = |name, advice, ask: fn() -> io::Result<()>| Probe {
+        group: WMI,
+        name,
+        run: Box::new(move || judge(name, ask(), advice)),
+    };
+    vec![
+        probe("DNS rule provider", NO_RULES, || {
+            offers(NRPT_NAMESPACE, NRPT, &["Get", "Add", "Remove"])
+        }),
+        probe("DNS rules can be read", NO_RULES, || {
+            Windows.rules().map(drop)
+        }),
+        probe("DNS server settings", NO_SERVERS, || {
+            offers(CIM_NAMESPACE, SERVERS, &[])
+        }),
+        probe("DNS cache", NO_SERVERS, || {
+            offers(CIM_NAMESPACE, CACHE, &["Clear"])
+        }),
+        probe("DNS over HTTPS list", NO_DOH, || {
+            offers(CIM_NAMESPACE, DOH, &[])
+        }),
+    ]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The names and numbers in `vk_core::wmi` are those of Windows.
+    #[test]
+    fn known_codes_are_the_ones_of_windows() {
+        use windows::Win32::System::Wmi::*;
+        for (code, symbol) in [
+            (WBEM_E_FAILED, "WBEM_E_FAILED"),
+            (WBEM_E_NOT_FOUND, "WBEM_E_NOT_FOUND"),
+            (WBEM_E_ACCESS_DENIED, "WBEM_E_ACCESS_DENIED"),
+            (WBEM_E_PROVIDER_FAILURE, "WBEM_E_PROVIDER_FAILURE"),
+            (WBEM_E_NOT_AVAILABLE, "WBEM_E_NOT_AVAILABLE"),
+            (WBEM_E_NOT_SUPPORTED, "WBEM_E_NOT_SUPPORTED"),
+            (WBEM_E_INVALID_NAMESPACE, "WBEM_E_INVALID_NAMESPACE"),
+            (WBEM_E_INVALID_CLASS, "WBEM_E_INVALID_CLASS"),
+            (WBEM_E_PROVIDER_NOT_FOUND, "WBEM_E_PROVIDER_NOT_FOUND"),
+            (WBEM_E_PROVIDER_LOAD_FAILURE, "WBEM_E_PROVIDER_LOAD_FAILURE"),
+            (WBEM_E_TRANSPORT_FAILURE, "WBEM_E_TRANSPORT_FAILURE"),
+            (WBEM_E_INVALID_METHOD, "WBEM_E_INVALID_METHOD"),
+            (WBEM_E_SHUTTING_DOWN, "WBEM_E_SHUTTING_DOWN"),
+            (WBEM_E_TIMED_OUT, "WBEM_E_TIMED_OUT"),
+            (WBEM_S_TIMEDOUT, "WBEM_S_TIMEDOUT"),
+        ] {
+            let error = wmi_error(code.0 as u32, "");
+            assert_eq!(wmi_cause(&error).unwrap().symbol(), symbol);
+        }
+    }
+
+    /// Reads only. This is how a missing namespace, class and method look on a real Windows. The
+    /// middle one is the 0x80041002 of the reports.
+    #[test]
+    fn what_is_missing_is_named() {
+        let missing = r"ROOT\VasleshKonMissing";
+        let of = |namespace, class, methods: &[&str]| {
+            let error = offers(namespace, class, methods).unwrap_err();
+            wmi_cause(&error).unwrap().clone()
+        };
+        let namespace = of(missing, NRPT, &[]);
+        assert_eq!(namespace.symbol(), "WBEM_E_INVALID_NAMESPACE");
+        assert_eq!(namespace.namespace, missing);
+        let class = of(NRPT_NAMESPACE, "PS_VasleshKonMissing", &[]);
+        assert_eq!(class.symbol(), "WBEM_E_NOT_FOUND");
+        assert_eq!(class.class, "PS_VasleshKonMissing");
+        let method = of(NRPT_NAMESPACE, NRPT, &["VasleshKonMissing"]);
+        assert_eq!(method.symbol(), "WBEM_E_NOT_FOUND");
+        assert_eq!(method.member, "VasleshKonMissing");
+        assert!([namespace, class, method].iter().all(WmiError::is_missing));
+    }
+
+    #[test]
+    fn the_stored_rules_can_be_read() {
+        Windows.has_stored_rule().unwrap();
+    }
 
     /// Reads only. Every adapter this computer has must come back whole.
     #[test]

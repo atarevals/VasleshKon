@@ -28,7 +28,9 @@ use vk_core::preflight::{
 };
 use vk_core::resolver::build_query;
 use vk_core::services::Service;
-use vk_core::status::{BridgeState, Fact, Facts, Process, Startup, Unreadable, evaluate};
+use vk_core::status::{
+    BridgeState, Fact, Facts, Process, Startup, Unreadable, evaluate, port_conflict,
+};
 use windows_sys::Win32::Foundation::{
     ERROR_ACCESS_DENIED, ERROR_SERVICE_ALREADY_RUNNING, ERROR_SERVICE_DOES_NOT_EXIST,
     ERROR_SERVICE_MARKED_FOR_DELETE, ERROR_SHARING_VIOLATION, LocalFree,
@@ -252,9 +254,11 @@ pub trait Ui {
     fn is_cancelled(&self) -> bool;
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Moment {
+#[derive(Clone, Copy, Debug)]
+pub enum Moment<'a> {
     Before,
+    /// Comes before `After` when the action did not work.
+    Failed(&'a io::Error),
     After,
 }
 
@@ -339,6 +343,8 @@ pub enum Trouble {
     /// An interrupted setup has to be finished first.
     SetupOpen,
     NotStarted,
+    /// The service did not start because another program holds port 443.
+    PortTaken,
     NotStopped,
     /// The system DNS is as it was, because there is no adapter or Cloudflare does not answer.
     DnsUnchanged,
@@ -350,7 +356,7 @@ impl Trouble {
     pub fn exit_code(self) -> u8 {
         match self {
             Self::Refused(refusal) => Outcome::Refused(refusal).exit_code(),
-            Self::NotStarted => 7,
+            Self::NotStarted | Self::PortTaken => 7,
             Self::DnsUnchanged => 0,
             Self::SetupOpen | Self::NotStopped | Self::DnsNotRestored => 1,
         }
@@ -446,7 +452,7 @@ impl Carrier<'_> {
             }
             let action = run.next(event);
             watch(Moment::Before, &action);
-            event = match &action {
+            let result = match &action {
                 Action::Finish(outcome) => {
                     self.report(outcome, run.kind());
                     if run.kind() == Kind::Remove && matches!(outcome, Outcome::Done { .. }) {
@@ -455,26 +461,21 @@ impl Carrier<'_> {
                     return outcome.clone();
                 }
                 Action::Check(check) => self.check(*check, run.kind()),
-                Action::Begin(text) => self.result(|s| s.begin(text)),
-                Action::Append(text) => self.result(|s| append(&s.journal(), text)),
-                Action::Do(step) => self.result(|s| s.apply(*step)),
+                Action::Begin(text) => self.begin(text).map(|()| Event::Ok),
+                Action::Append(text) => append(&self.journal(), text).map(|()| Event::Ok),
+                Action::Do(step) => self.apply(*step).map(|()| Event::Ok),
                 Action::Undo(step) => match run.before() {
-                    Some(before) => self.result(|s| s.undo(*step, before)),
-                    None => Event::Failed,
+                    Some(before) => self.undo(*step, before).map(|()| Event::Ok),
+                    None => Err(unreadable("setup journal")),
                 },
-                Action::Discard => self.result(Self::discard),
+                Action::Discard => self.discard().map(|()| Event::Ok),
             };
-            watch(Moment::After, &action);
-        }
-    }
-
-    fn result(&mut self, act: impl FnOnce(&mut Self) -> io::Result<()>) -> Event {
-        match act(self) {
-            Ok(()) => Event::Ok,
-            Err(e) => {
+            event = result.unwrap_or_else(|e| {
+                watch(Moment::Failed(&e), &action);
                 self.last_error = Some(reason(&e));
                 Event::Failed
-            }
+            });
+            watch(Moment::After, &action);
         }
     }
 
@@ -488,8 +489,8 @@ impl Carrier<'_> {
 
     // Checks
 
-    fn check(&mut self, check: Check, kind: Kind) -> Event {
-        match check {
+    fn check(&mut self, check: Check, kind: Kind) -> io::Result<Event> {
+        Ok(match check {
             Check::Preflight => {
                 self.ui.heading("Checks");
                 self.preflight(Operation::Install)
@@ -498,16 +499,10 @@ impl Carrier<'_> {
                 let facts = self.target.observer().observe();
                 match check_owner(kind, &facts, self.is_redirected()) {
                     Err(refusal) => Event::Refused(refusal),
-                    Ok(()) => match self.before(&facts) {
-                        Ok(before) => Event::Observed(before),
-                        Err(e) => {
-                            self.last_error = Some(reason(&e));
-                            Event::Failed
-                        }
-                    },
+                    Ok(()) => Event::Observed(self.before(&facts)?),
                 }
             }
-        }
+        })
     }
 
     fn preflight(&mut self, operation: Operation) -> Event {
@@ -662,7 +657,8 @@ impl Carrier<'_> {
     fn new_program(&self) -> io::Result<Vec<u8>> {
         // The case after a removal by the window from `App`, which is still open.
         read(&self.target.program)?.ok_or_else(|| {
-            io::Error::other("The program files are missing. Extract the ZIP again.")
+            let text = "The program files are missing. Extract the ZIP again.";
+            io::Error::new(ErrorKind::NotFound, text)
         })
     }
 
@@ -812,11 +808,8 @@ impl Carrier<'_> {
                 write_file(&self.backup(name), &bytes)?;
             }
         }
-        let rules = self.dns.rules()?;
-        let ours = rules
-            .iter()
-            .filter(|rule| rule.comment.eq_ignore_ascii_case("VasleshKon"));
-        let rules: String = ours.map(format_rule).collect();
+        let rules = dns_policy::own_rules(self.dns)?;
+        let rules: String = rules.iter().map(format_rule).collect();
         write_file(&self.backup("rules.txt"), rules.as_bytes())?;
         if let Some(saved) = registration::save(&self.target.service)? {
             write_file(&self.backup("service.txt"), &saved)?;
@@ -963,7 +956,14 @@ impl Carrier<'_> {
             }
             thread::sleep(START_PAUSE);
         }
-        Err(io::Error::other("Could not start the new service."))
+        // Port 443 is only to blame if someone else has it.
+        Err(match port_conflict(&self.target.observer().observe()) {
+            Some(owner) => io::Error::new(
+                ErrorKind::AddrInUse,
+                format!("Port 443 is in use by: {owner}"),
+            ),
+            None => io::Error::other("The service did not get ready in time."),
+        })
     }
 
     fn route_hosts(&self) -> io::Result<()> {
@@ -995,6 +995,12 @@ impl Carrier<'_> {
 
     fn hosts_blocked(&self, error: &routing::HostsError) -> io::Error {
         self.bad("Could not write to the Windows hosts file.");
+        self.name_security_software();
+        io::Error::other(format!("hosts file: {error:?}"))
+    }
+
+    /// Only a hint, and only where there is something to point at.
+    fn name_security_software(&self) {
         let names = security_software();
         if !names.is_empty() {
             self.info(&format!(
@@ -1002,7 +1008,6 @@ impl Carrier<'_> {
                 names.join(", ")
             ));
         }
-        io::Error::other(format!("hosts file: {error:?}"))
     }
 
     fn restore_hosts(&self) -> io::Result<()> {
@@ -1053,23 +1058,23 @@ impl Carrier<'_> {
         let services = &Service::connected(&self.request.config.services);
         let system = self.dns;
         let number = (random() % 1_000_000) as u32;
-        let works = dns_policy::set_rules(system, services)
-            .and_then(|()| self.flush_dns())
-            .is_ok()
-            && dns_policy::test_rules(system, services, number);
-        if works {
-            let text = "VasleshKon will resolve DNS queries for the selected services.";
-            self.ui.line(&Line::Ok(text.into()));
-            return Ok(());
-        }
+        let set = dns_policy::set_rules(system, services).and_then(|()| self.flush_dns());
+        let error = match set {
+            Ok(()) if dns_policy::test_rules(system, services, number) => {
+                let text = "VasleshKon will resolve DNS queries for the selected services.";
+                self.ui.line(&Line::Ok(text.into()));
+                return Ok(());
+            }
+            Ok(()) => io::Error::other("The DNS rule has no effect."),
+            Err(error) => error,
+        };
         // A rule that does not work would break the names it covers.
         let left = dns_policy::remove_rules(system)?;
         self.info("DNS rules are unavailable on this PC. Using hosts entries.");
-        Err(io::Error::other(if left.is_empty() {
-            "DNS rules are unavailable.".to_owned()
-        } else {
-            format!("DNS rules remain: {}", left.join(", "))
-        }))
+        Err(match left.is_empty() {
+            true => error,
+            false => io::Error::other(format!("DNS rules remain: {}", left.join(", "))),
+        })
     }
 
     fn restore_rules(&self) -> io::Result<()> {
@@ -1195,12 +1200,12 @@ impl Carrier<'_> {
             self.bad(&format!("Could not start the proxy: {}", reason(&e)));
             return Err(Trouble::NotStarted);
         }
-        self.confirm_ready().map_err(|_| {
-            self.bad("Proxy failed to start.");
-            self.info(
-                "Check Protection history in Windows Security and see what is using port 443. \
-                 Verify the package against the official SHA-256 hash.",
-            );
+        self.confirm_ready().map_err(|e| {
+            self.bad(&format!("Could not start the proxy: {}", reason(&e)));
+            if e.kind() == ErrorKind::AddrInUse {
+                return Trouble::PortTaken;
+            }
+            self.name_security_software();
             Trouble::NotStarted
         })
     }
@@ -2200,7 +2205,7 @@ mod tests {
         let ui = Recorder::default();
         let mut actions = Vec::new();
         let outcome = carry_out(target, request, &ui, &mut |moment, action| {
-            if moment == Moment::Before {
+            if matches!(moment, Moment::Before) {
                 actions.push(action.clone());
             }
         });
@@ -2308,6 +2313,9 @@ mod tests {
     impl System for NoProvider {
         fn rules(&self) -> io::Result<Vec<Rule>> {
             Err(io::Error::other("WMI 0x80041002: "))
+        }
+        fn has_stored_rule(&self) -> io::Result<bool> {
+            Ok(false)
         }
         fn add_rule(&self, _: &Rule) -> io::Result<()> {
             self.rules().map(drop)

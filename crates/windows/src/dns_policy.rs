@@ -12,7 +12,7 @@ use serde_json::{Map, Value};
 use vk_core::services::Service;
 use vk_core::status::is_active_adapter;
 
-pub use crate::dns_windows::Windows;
+pub use crate::dns_windows::{Windows, probes, wmi_cause};
 
 /// Where the rule sends the selected names: the local DNS listener.
 pub const RULE_SERVER: Ipv4Addr = Ipv4Addr::new(127, 53, 53, 53);
@@ -59,6 +59,8 @@ pub struct Adapter {
 /// What the rules need from Windows.
 pub trait System {
     fn rules(&self) -> io::Result<Vec<Rule>>;
+    /// Whether the place where Windows keeps the rules holds one of ours. Needs no WMI.
+    fn has_stored_rule(&self) -> io::Result<bool>;
     fn add_rule(&self, rule: &Rule) -> io::Result<()>;
     fn remove_rule(&self, name: &str) -> io::Result<()>;
     fn adapters(&self) -> io::Result<Vec<Adapter>>;
@@ -75,8 +77,23 @@ pub trait System {
     }
 }
 
-fn is_ours(rule: &Rule) -> bool {
-    rule.comment.eq_ignore_ascii_case(COMMENT)
+pub(crate) fn is_own_comment(comment: &str) -> bool {
+    comment.eq_ignore_ascii_case(COMMENT)
+}
+
+/// Our own rules. DNS rules are a second route beside the hosts entries, and some PCs have no WMI
+/// class for them. If the rules cannot be listed, but Windows provably keeps none of ours, there
+/// are none. Any doubt is an error, because a rule of ours must not be forgotten.
+pub fn own_rules(system: &dyn System) -> io::Result<Vec<Rule>> {
+    let mut rules = match system.rules() {
+        Err(error) => match system.has_stored_rule() {
+            Ok(false) => return Ok(Vec::new()),
+            _ => return Err(error),
+        },
+        Ok(rules) => rules,
+    };
+    rules.retain(|rule| is_own_comment(&rule.comment));
+    Ok(rules)
 }
 
 /// The one rule for these services, as the original writes it.
@@ -104,12 +121,12 @@ pub fn rule_for(services: &[Service]) -> Rule {
 
 /// Removes every rule of ours and no other. Returns the names of those still there.
 pub fn remove_rules(system: &dyn System) -> io::Result<Vec<String>> {
-    for rule in system.rules()?.iter().filter(|rule| is_ours(rule)) {
+    for rule in own_rules(system)? {
         // What could not be removed is found again below.
         let _ = system.remove_rule(&rule.name);
     }
-    let left = system.rules()?.into_iter().filter(is_ours);
-    Ok(left.map(|rule| rule.name).collect())
+    let left = own_rules(system)?;
+    Ok(left.into_iter().map(|rule| rule.name).collect())
 }
 
 /// Replaces whatever rules of ours there are with the one for `services`.
